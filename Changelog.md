@@ -2,6 +2,41 @@
 
 All notable changes to this project will be documented in this file!
 
+## [16.0.3] ??-Nov-2026
+
+### Added
+
+### Changed
+
+### Removed
+
+### Fixed
+
+### Known Issues
+
+* It is unlikely but possible to have a previous MapTasker browser session preventing the startup of MapTasker.  You will get the error: 'ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8080): address already in use'. If
+you have closed all pre-existing MapTasker browser tabs and you still get this error, then issue the following into the terminal/command to kill all instances of MapTasker:
+
+      `killall_port8080.sh`
+
+* The icon list is built from the configuration you have loaded, so an icon used nowhere in it is not offered; type its name.  The Application list can be topped up from the device ('App not listed?'), but until it is, it likewise holds only what your configuration already names.
+* Applications fetched from the Android device come back without their activity class.  MapTasker asks Tasker for the activity of every installed app as a bulk list, and uses it only if it lines up one-for-one with the packages -- measured against a real device, it does not, so it is discarded rather than pairing every app with some other app's activity.  Names are not affected: those are looked up one app at a time, so they are always the right ones.  The activity is filled in from your own configuration for any app it already names, and an action that needs one for an app it does not (Launch App, say) has to have it typed in.
+
+## Older History Logs
+
+## [16.0.2] 24-Nov-2026
+
+- Added: The right-hand panel has a 'Find a command' box that filters its buttons as you type, matching a button's name or what its tooltip says, and opens the section that holds each match.
+- Added: __Naming Rules__ lets you set your own house style -- a prefix for Profile, Task, Scene and variable names, no leftover default names such as 'Task 12', a label on every action of a long Task, and a longest Task -- and lists every place the loaded file breaks it. A name that only needs its prefix can be renamed after a preview, with the calls to it rewritten, as one press of Undo.
+- Added: __Inbound Inventory__ is the mirror of the Outbound Inventory: it lists, Project by Project, everything that can start your Tasks from outside -- Tasker's own web server (the HTTP Request event), Intents, Commands, shares, text messages and plugin messages -- with the Tasks each one starts. For each it says whether anything checks who sent it (the event only accepts some senders, an If in the Task looks at what was sent, or nothing does), and puts the open ones that can run a shell or root command, send a message or place a call first.
+- Changed: Command-line reports (`-healthcheck`, `-compare`, `-trend` and the others) start about a quarter of a second sooner, because they no longer load the parts of MapTasker that only the window needs. The reports themselves are unchanged.
+- Changed: `maptasker -v` now answers in a fraction of a second instead of about half a second, because it no longer loads the whole program just to print the version. Running it with any other option behaves as before.
+- Changed: The right-hand panel's buttons are regrouped by the question each answers -- Structure & Style, Exposure & Cost, Tasker & Phone, Simulate & Test, and Compare & History -- and opening one section folds the others. Clear now sits under the Display Views buttons, and Import With Dependencies with the Get XML buttons.
+- Fixed: The Scene designer and the properties panel no longer fail to open when a setting holds a value they have no choice for, such as a Run Task that names a Task missing from the open file or a value from a newer Tasker. The value is kept and shown as it is.
+- Fixed: Editing a note whose object is not in the open file (for example after switching to a different backup) no longer fails with an "Invalid value" error; the Name field now offers that note's own object.
+- Fixed: "Update to Latest Version" on Windows no longer fails with "being used by another process". MapTasker now closes first, installs the new version from a helper, and reopens by itself, showing a message if the install fails.
+- Fixed: `maptasker -v` (and every other command-line option) did nothing at all if your settings had last been saved while a Map or Diagram view was on screen, which left a flag set that made MapTasker think a window was waiting for it. It now prints the version, and also leaves out the banner where the console cannot display it, such as a Windows console in a legacy code page, and when the output is piped.
+
 ## [16.0.2] 24-Nov-2026
 
 ### Added
@@ -24,21 +59,6 @@ All notable changes to this project will be documented in this file!
 - Fixed: Editing a note whose object is not in the open file (for example after switching to a different backup) no longer fails with an "Invalid value" error; the Name field now offers that note's own object.
 - Fixed: "Update to Latest Version" on Windows no longer fails with "being used by another process". MapTasker now closes first, installs the new version from a helper, and reopens by itself, showing a message if the install fails.
 - Fixed: `maptasker -v` (and every other command-line option) did nothing at all if your settings had last been saved while a Map or Diagram view was on screen, which left a flag set that made MapTasker think a window was waiting for it. It now prints the version, and also leaves out the banner where the console cannot display it, such as a Windows console in a legacy code page, and when the output is piped.
-
-
-### Known Issues
-
-* It is unlikely but possible to have a previous MapTasker browser session preventing the startup of MapTasker.  You will get the error: 'ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8080): address already in use'. If
-you have closed all pre-existing MapTasker browser tabs and you still get this error, then issue the following into the terminal/command to kill all instances of MapTasker:
-
-      `killall_port8080.sh`
-
-* The icon list is built from the configuration you have loaded, so an icon used nowhere in it is not offered; type its name.  The Application list can be topped up from the device ('App not listed?'), but until it is, it likewise holds only what your configuration already names.
-* Applications fetched from the Android device come back without their activity class.  MapTasker asks Tasker for the activity of every installed app as a bulk list, and uses it only if it lines up one-for-one with the packages -- measured against a real device, it does not, so it is discarded rather than pairing every app with some other app's activity.  Names are not affected: those are looked up one app at a time, so they are always the right ones.  The activity is filled in from your own configuration for any app it already names, and an action that needs one for an app it does not (Launch App, say) has to have it typed in.
-
-
-## Older History Logs
-
 ## [16.0.1] 16-Nov-2026
 
 - Changed: Hovering over 'Task:' in the Map view now also lists the Task's actions, numbered and indented like the Map's own, one title to a line, just below the Project name. A Task with more than 40 actions shows the first 40 and how many more there are.
