@@ -684,6 +684,23 @@ async def test_choosing_a_finding_says_why_and_enables_the_buttons(tmp_path: Pat
     assert "Variables tab" in detail
 
 
+@pytest.mark.asyncio
+async def test_fix_scope_has_close_at_the_lower_left_next_to_show_in_map(tmp_path: Path) -> None:
+    _scope_page(tmp_path)
+
+    async with _open() as user:
+        await user.should_see("Variable Manager")
+        _press(user, _only(user, "Fix Scope"))
+        await user.should_see("Tasker decides whether a variable is local or global")
+        fixer = _fixer_of(user)
+        close = _newest(user, "Close")
+
+        assert fixer.show_button.parent_slot is not None
+        row = fixer.show_button.parent_slot.parent
+        assert list(row) == [fixer.fix_button, fixer.show_button, close], "Close follows Show In Map, nothing between"
+        assert "justify-end" not in row.classes
+
+
 def _fixer_of(user: User) -> Any:
     """The ScopeFixer behind the open window: it is what the Manager's Fix Scope button made."""
     manager = _built["manager"]

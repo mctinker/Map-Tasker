@@ -732,7 +732,6 @@ class ScopeFixer:
             with ui.row().classes("w-full items-center gap-2"):
                 self.fix_button = ui.button(translate_string("Fix..."), icon="spellcheck", on_click=self.fix)
                 self.show_button = ui.button(translate_string("Show In Map"), icon="travel_explore", on_click=self.show)
-                ui.space()
                 ui.button(translate_string("Close"), on_click=self.dialog.close).props("outline")
         self.refresh()
         return self.dialog

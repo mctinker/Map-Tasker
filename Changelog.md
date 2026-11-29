@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file!
 - Changed: The Compatibility Check now knows Tasker 6.8.0-beta and flags the Perform Task and Array Push/Pop behavior changes it brings. It also flags Silent Mode on 6.7.8, where Silent and Vibrate can no longer override Do Not Disturb.
 - Changed: The global variables tables in the Map view are now only as wide as their longest contents, instead of four equal columns across the whole width.
 - Changed: The Variable Manager's Save To Current File and Close buttons are now at the lower left of the window instead of the lower right.
+- Changed: The Variable Manager's Fix Scope window now has its Close button at the lower left, next to Show In Map.
 - Changed: Running the Health Check now shows a "Running the Health Check" notice the moment you click Run, and the window stays responsive while it works.
 
 ### Removed
