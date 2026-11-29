@@ -6,7 +6,12 @@ All notable changes to this project will be documented in this file!
 
 ### Added
 
+- Added: Tasker 6.8.0-beta support
+
 ### Changed
+
+- Changed: The Compatibility Check now knows Tasker 6.8.0-beta and flags the Perform Task and Array Push/Pop behavior changes it brings. It also flags Silent Mode on 6.7.8, where Silent and Vibrate can no longer override Do Not Disturb.
+- Changed:
 
 ### Removed
 

@@ -88,7 +88,7 @@ async def test_asked_about_the_newest_release_it_finds_nothing_newer_than_it() -
         shown = " ".join(_shown(user))
 
         assert "NEWER-TASKER" not in shown
-        assert _window().target == "6.7.8"
+        assert _window().target == "6.8.0"
 
 
 @pytest.mark.asyncio

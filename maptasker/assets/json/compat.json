@@ -445,6 +445,12 @@
       "date": "2026-11-02",
       "min_android": 27,
       "beta": false
+    },
+    {
+      "version": "6.8.0",
+      "date": "2026-11-27",
+      "min_android": 27,
+      "beta": true
     }
   ],
   "target_api": [
@@ -2492,7 +2498,7 @@
     {
       "release": "6.7.8",
       "kind": "changed",
-      "text": "Array Push and Array Pop on a global fire Variable Set for each changed position.",
+      "text": "Array Push and Array Pop on a global fire Variable Set for each changed position, and Array Pop also fires Variable Cleared for the element it removes.",
       "keys": [
         "355t",
         "356t"
@@ -2522,6 +2528,52 @@
       ],
       "named": [
         "Connect To WiFi"
+      ]
+    },
+    {
+      "release": "6.7.8",
+      "kind": "changed",
+      "text": "Silent and Vibrate modes can no longer override Do Not Disturb.",
+      "keys": [
+        "310t"
+      ],
+      "named": [
+        "Silent Mode"
+      ]
+    },
+    {
+      "release": "6.8.0",
+      "kind": "changed",
+      "text": "Perform Task now refuses a Task name that holds a variable, and the name's case has to match.",
+      "keys": [
+        "130t"
+      ],
+      "named": [
+        "Perform Task"
+      ]
+    },
+    {
+      "release": "6.8.0",
+      "kind": "changed",
+      "text": "Perform Task no longer stops the calling Task with an error when the called Task is rejected, such as one already running with Abort New, if Continue Task After Error is on.",
+      "keys": [
+        "130t"
+      ],
+      "named": [
+        "Perform Task"
+      ]
+    },
+    {
+      "release": "6.8.0",
+      "kind": "changed",
+      "text": "Array Push and Array Pop on a global now handle their events in bulk instead of one at a time.",
+      "keys": [
+        "355t",
+        "356t"
+      ],
+      "named": [
+        "Array Push",
+        "Array Pop"
       ]
     }
   ]
