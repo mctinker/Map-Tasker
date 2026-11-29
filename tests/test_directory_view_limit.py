@@ -17,8 +17,8 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 import pytest
-from maptasker.src.core.dirout import do_tasker_element, do_trailing_matters, unreachable_anchors
-from maptasker.src.core.primitem import PrimeItems
+from maptasker.src.core.dirout import collect_anchor_ids, do_tasker_element, do_trailing_matters, unreachable_anchors
+from maptasker.src.core.primitem import PrimeItems, initial_directory_items
 from maptasker.src.core.runcfg import RunConfig
 from maptasker.src.mapgen.lineout import LineOut
 
@@ -33,7 +33,7 @@ def output_lines() -> Iterator[LineOut]:
     """A fresh output queue for the directory to be written into, restored afterwards."""
     saved_lines, saved_items = PrimeItems.output_lines, PrimeItems.directory_items
     PrimeItems.output_lines = LineOut(state=PrimeItems)
-    PrimeItems.directory_items = {"current_item": "", "projects": [], "profiles": [], "tasks": [], "scenes": []}
+    PrimeItems.directory_items = initial_directory_items()
     yield PrimeItems.output_lines
     PrimeItems.output_lines, PrimeItems.directory_items = saved_lines, saved_items
 
@@ -140,3 +140,41 @@ def test_trailing_information_keeps_its_hotlink_when_it_is_written(output_lines:
     output = written(output_lines)
     assert "href=#grand_totals" in output
     assert "href=#unreferenced_variables" in output
+
+
+# ##################################################################################
+# The list of Projects that hold no Profiles
+# ##################################################################################
+def test_the_list_of_projects_without_profiles_has_a_directory_entry(output_lines: LineOut) -> None:
+    """The list is written near the end of the Map, so the directory's Trailing Information links to it."""
+    PrimeItems.directory_items["unprofiled_projects"] = ["Bare One"]
+
+    do_trailing_matters(RunConfig(display_detail_level=3), set(), state=PrimeItems)
+
+    assert "href=#no_profile_projects" in written(output_lines)
+    assert "Projects Without Profiles</a>" in written(output_lines)
+
+
+def test_there_is_no_entry_when_the_map_has_no_such_list(output_lines: LineOut) -> None:
+    do_trailing_matters(RunConfig(display_detail_level=3), set(), state=PrimeItems)
+
+    assert "Projects Without Profiles" not in written(output_lines)
+
+
+def test_the_entry_is_plain_text_when_the_view_limit_cut_the_list_off(output_lines: LineOut) -> None:
+    """It sits near the bottom, so a Map cut short loses it; a link to it would go nowhere."""
+    PrimeItems.directory_items["unprofiled_projects"] = ["Bare One"]
+
+    do_trailing_matters(RunConfig(display_detail_level=3), {"no_profile_projects"}, state=PrimeItems)
+
+    output = written(output_lines)
+    assert "href=#no_profile_projects" not in output
+    assert "Projects Without Profiles" in output
+
+
+def test_the_view_limit_check_knows_the_anchor() -> None:
+    """Without this the anchor would never count as dropped, and the entry would stay a dead link."""
+    lines = [anchor("projects_Home"), "text", anchor("no_profile_projects")]
+
+    assert collect_anchor_ids(lines) == {"projects_Home", "no_profile_projects"}
+    assert unreachable_anchors(lines, 1) == {"no_profile_projects"}

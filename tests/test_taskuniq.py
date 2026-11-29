@@ -51,6 +51,32 @@ def test_projects_without_tasks_or_profiles_are_each_listed() -> None:
     assert "- Project 'Bare Two' has no Profiles" in text
 
 
+def test_the_list_of_projects_without_profiles_gets_an_anchor_for_the_directory_to_link_to() -> None:
+    """With a directory, the list is preceded by its anchor, and the directory is told the list exists."""
+    state = _state()
+    taskuniq.process_missing_tasks_and_profiles([], ["Bare One"], state=state, directory=True)
+
+    assert state.output_lines.lines[0] == (5, '<a id="no_profile_projects"></a>')
+    assert state.directory_items["unprofiled_projects"] == ["Bare One"]
+
+
+def test_without_a_directory_the_list_has_no_anchor() -> None:
+    """Nothing links to the list, so nothing is written for a link to land on."""
+    state = _state()
+    taskuniq.process_missing_tasks_and_profiles([], ["Bare One"], state=state)
+
+    assert "no_profile_projects" not in state.output_lines.text()
+    assert state.directory_items["unprofiled_projects"] == []
+
+
+def test_with_every_project_holding_a_profile_the_directory_has_nothing_to_link_to() -> None:
+    state = _state()
+    taskuniq.process_missing_tasks_and_profiles(["Empty One"], [], state=state, directory=True)
+
+    assert "no_profile_projects" not in state.output_lines.text()
+    assert state.directory_items["unprofiled_projects"] == []
+
+
 def test_nothing_missing_writes_nothing() -> None:
     """A tidy configuration gets no headings at all."""
     state = _state()

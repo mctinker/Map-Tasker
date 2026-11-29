@@ -6,6 +6,7 @@
 #                                                                                      #
 # MIT License   Refer to https://opensource.org/license/mit                            #
 
+from maptasker.src.core.dirout import UNPROFILED_PROJECTS_ANCHOR
 from maptasker.src.core.primitem import RunState
 from maptasker.src.core.runcfg import RunConfig, overridden_config
 from maptasker.src.core.sysconst import NO_PROJECT, NORMAL_TAB, FormatLine
@@ -21,12 +22,16 @@ def process_missing_tasks_and_profiles(
     projects_with_no_tasks: list[str],
     projects_without_profiles: list[str],
     state: RunState,
+    *,
+    directory: bool = False,
 ) -> None:
     """
     Output Projects Without Tasks and Projects Without Profiles
         all Tasker xml root elements, and a list of all output lines.
         :param projects_with_no_tasks: root xml entry for list of Projects with no Tasks
         :param projects_without_profiles: root xml entry for list of Projects with no Profiles
+        :param directory: whether the Map has a directory, which gets an entry linking to the Projects Without
+            Profiles.  (The run's own setting is switched off while this is written: these lines are no directory item.)
         :return: nothing
     """
 
@@ -53,6 +58,14 @@ def process_missing_tasks_and_profiles(
 
     # List all Projects without Profiles
     if projects_without_profiles:
+        # The anchor the directory's Trailing Information links to, and the note for it that there is one.
+        if directory:
+            state.directory_items["unprofiled_projects"] = list(projects_without_profiles)
+            state.output_lines.add_line_to_output(
+                5,
+                f'<a id="{UNPROFILED_PROJECTS_ANCHOR}"></a>',
+                FormatLine.dont_format_line,
+            )
         # Add heading
         state.output_lines.add_line_to_output(
             1,

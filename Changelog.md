@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file!
 ### Added
 
 - Added: Tasker 6.8.0-beta support
+- Added: The Map's directory now has a Projects Without Profiles entry, under Trailing Information, that jumps to the list of Projects holding no Profiles near the end of the Map. It appears only when the Map has such a list.
 
 ### Changed
 

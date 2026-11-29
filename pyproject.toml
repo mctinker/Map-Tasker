@@ -861,6 +861,7 @@ strict = [
     "tests/test_diagram_font_link.py",
     "tests/test_directory_scope.py",
     "tests/test_directory_uncalled_tasks.py",
+    "tests/test_directory_unprofiled_projects.py",
     "tests/test_directory_view_limit.py",
     "tests/test_docs_check.py",
     "tests/test_elemvals.py",

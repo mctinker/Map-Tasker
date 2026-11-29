@@ -156,6 +156,9 @@ def initial_directory_items() -> dict[str, Any]:
         "profiles": [],
         "tasks": [],
         "scenes": [],
+        # The Projects listed under 'Projects Without Profiles' near the end of the Map, which the directory's
+        # Trailing Information links to.  Empty when that list was not written.
+        "unprofiled_projects": [],
     }
 
 

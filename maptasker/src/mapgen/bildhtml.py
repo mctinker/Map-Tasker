@@ -521,7 +521,9 @@ def process_unique_situations(
 
     # Get and output all Projects that don't have any Tasks or Profiles.  These lines are no directory item.
     with overridden_config(state=state, directory=False):
-        special_tasks.process_missing_tasks_and_profiles(projects_with_no_tasks, projects_without_profiles, state=state)
+        special_tasks.process_missing_tasks_and_profiles(
+            projects_with_no_tasks, projects_without_profiles, state=state, directory=config.directory
+        )
     return
 
 

@@ -38,11 +38,17 @@ period = "."
 
 # The id of an anchor the directory can point at: the per-item anchors written by
 # lineout.add_directory_link and proclist.add_task_hyperlink (<a id="tasks_My_Task"></a>)
-# and the two the Trailing Information entries go to.  Deliberately narrower than "any
+# and the ones the Trailing Information entries go to.  Deliberately narrower than "any
 # id": the Map is full of other anchors (mapjump's "mt-" ones, for instance) that no
 # directory entry ever refers to, and there is no point collecting them.
+#
+# The list of Projects Without Profiles is anchored as "no_profile_projects" and not as a
+# "projects_..." id, which a Project named "without profiles" would already have.
+UNPROFILED_PROJECTS_ANCHOR = "no_profile_projects"
 ANCHOR_ID_PATTERN = re.compile(
-    r'id="((?:projects|profiles|tasks|scenes)_[^"]*|grand_totals|unreferenced_variables)"',
+    r'id="((?:projects|profiles|tasks|scenes)_[^"]*|grand_totals|unreferenced_variables|'
+    + UNPROFILED_PROJECTS_ANCHOR
+    + ')"',
 )
 
 
@@ -308,6 +314,17 @@ def do_trailing_matters(config: RunConfig, dropped_anchors: set[str], *, state: 
                 "unreferenced_variables",
                 "unreferenced_variables",
                 "Unreferenced Global Variables",
+                dropped_anchors,
+            ),
+        )
+
+    # The list of Projects that hold no Profiles, if the Map has one: it is written just before the totals.
+    if state.directory_items["unprofiled_projects"]:
+        trailing_matter.append(
+            directory_entry(
+                UNPROFILED_PROJECTS_ANCHOR,
+                UNPROFILED_PROJECTS_ANCHOR,
+                "Projects Without Profiles",
                 dropped_anchors,
             ),
         )
