@@ -235,7 +235,7 @@ class VariableManager:
             self.uses_heading = ui.label("").classes("text-sm font-bold text-orange-500")
             self.uses_area = ui.scroll_area().classes("w-full h-40 shrink-0 border rounded dark:border-gray-700")
 
-            with ui.row().classes("w-full justify-end gap-2"):
+            with ui.row().classes("w-full justify-start gap-2"):
                 ui.button(translate_string("Save To Current File"), on_click=self.save).props("outline")
                 ui.button(translate_string("Close"), on_click=self.dialog.close).props("outline")
 

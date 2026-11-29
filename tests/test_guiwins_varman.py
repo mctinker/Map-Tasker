@@ -435,6 +435,23 @@ async def test_saving_asks_the_window_to_save(tmp_path: Path) -> None:
 
 
 @pytest.mark.asyncio
+async def test_save_and_close_are_at_the_lower_left_of_the_window(tmp_path: Path) -> None:
+    _load(tmp_path)
+
+    async with _open() as user:
+        await user.should_see("Variable Manager")
+        save, close = _only(user, "Save To Current File"), _only(user, "Close")
+
+        assert save.parent_slot is not None
+        assert close.parent_slot is not None
+        row = save.parent_slot.parent
+        assert close.parent_slot.parent is row, "the two buttons are together"
+        assert "justify-start" in row.classes
+        assert "justify-end" not in row.classes
+        assert list(row) == [save, close], "Save To Current File first, then Close"
+
+
+@pytest.mark.asyncio
 async def test_with_nothing_loaded_there_is_no_window() -> None:
     PrimeItems.tasker_root_elements = {"all_tasks": {}, "all_projects": {}, "all_profiles": {}, "all_scenes": {}}
     built: dict[str, Any] = {}
