@@ -146,16 +146,29 @@ class ReportEventHandlers(HandlerGroup):
         remember_setting(self.gui, "health_check_skip", skip)
         save_restore_args(self.state.program_arguments, self.state.colors_to_use, to_save=True, state=self.state)
 
-    def run_health_check_for(self, skip: list[str]) -> None:
+    async def run_health_check_for(self, skip: list[str]) -> None:
         """Run the check for the categories the panel left ticked, and show the report.
 
         Nothing is saved here: the panel has already saved every change as it was made,
         through save_health_check_skip, so what is ticked now is what the settings file holds.
+
+        The check can take a while on a large configuration, so the notice that it is under way goes up first, and
+        the check itself runs on a worker thread: on the GUI's own thread the notice would sit unsent until the
+        check was over, which is when it is no longer any use.  The notice comes down however the check ends.
         """
         gui = self.gui
 
-        rows, counts = run_health_check(skip, state=self.state)
-        file_name = write_health_check_report(rows, state=self.state)
+        working = ui.notification(
+            translate_string("Running the Health Check.  This may take a moment..."),
+            type="ongoing",
+            spinner=True,
+            timeout=None,
+        )
+        try:
+            rows, counts = await run.io_bound(run_health_check, skip, state=self.state)
+            file_name = await run.io_bound(write_health_check_report, rows, state=self.state)
+        finally:
+            working.dismiss()
 
         if file_name:
             gui.display_message_box(f"{translate_string('Health Check saved as')} {file_name}", "Green")

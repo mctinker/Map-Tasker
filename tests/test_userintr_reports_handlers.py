@@ -46,6 +46,7 @@ def seen(monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
     """Everything the buttons reach for outside themselves, replaced and recorded."""
     record = SimpleNamespace(
         notified=[],
+        events=[],
         views=[],
         dialogs=[],
         remembered=[],
@@ -58,8 +59,15 @@ def seen(monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
     def notify(message: str, **kw: Any) -> None:
         record.notified.append((message, kw.get("type")))
 
+    def notification(message: str, **kw: Any) -> MagicMock:
+        record.events.append(("notice up", message, kw.get("type")))
+        notice = MagicMock()
+        notice.dismiss.side_effect = lambda: record.events.append(("notice down",))
+        return notice
+
     ui = MagicMock()
     ui.notify = notify
+    ui.notification = notification
     monkeypatch.setattr(userintr_reports, "ui", ui)
 
     def text_view(gui: object, title: str, the_data: object) -> str:
@@ -111,6 +119,12 @@ def test_the_categories_ticked_off_are_kept_in_the_window_and_the_settings_file(
 
 def _health(monkeypatch: pytest.MonkeyPatch, seen: SimpleNamespace, *, rows: list[Any], counts: dict[str, int]) -> list:
     asked: list[Any] = []
+
+    async def io_bound(function: Any, *args: Any, **kwargs: Any) -> object:
+        seen.events.append(("worker", function.__name__))
+        return function(*args, **kwargs)
+
+    monkeypatch.setattr(userintr_reports.run, "io_bound", io_bound)
     monkeypatch.setattr(
         userintr_reports,
         "run_health_check",
@@ -120,13 +134,14 @@ def _health(monkeypatch: pytest.MonkeyPatch, seen: SimpleNamespace, *, rows: lis
     return asked
 
 
-def test_a_clean_health_check_is_saved_shown_and_said_to_be_clean(
+@pytest.mark.asyncio
+async def test_a_clean_health_check_is_saved_shown_and_said_to_be_clean(
     seen: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     asked = _health(monkeypatch, seen, rows=[SimpleNamespace(target=None)], counts={"ERROR": 0, "WARNING": 0})
     handlers = _handlers()
 
-    handlers.reports.run_health_check_for(["x"])
+    await handlers.reports.run_health_check_for(["x"])
 
     assert asked == [["x"]]
     assert _said(handlers) == [("Health Check saved as /out/report.txt", "Green")]
@@ -134,24 +149,56 @@ def test_a_clean_health_check_is_saved_shown_and_said_to_be_clean(
     assert seen.notified == [("Health Check found no errors or warnings.", "positive")]
 
 
-def test_a_health_check_with_findings_points_at_where_to_click(
+@pytest.mark.asyncio
+async def test_the_health_check_says_it_is_running_before_it_starts_and_stops_saying_so_when_done(
+    seen: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """It can take a while, and a notice that came after the check would be no use."""
+    _health(monkeypatch, seen, rows=[SimpleNamespace(target=None)], counts={"ERROR": 0, "WARNING": 0})
+
+    await _handlers().reports.run_health_check_for([])
+
+    assert seen.events[0] == ("notice up", "Running the Health Check.  This may take a moment...", "ongoing")
+    assert seen.events[1:] == [("worker", "<lambda>"), ("worker", "<lambda>"), ("notice down",)]
+
+
+@pytest.mark.asyncio
+async def test_the_running_notice_comes_down_even_when_the_health_check_fails(
+    seen: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _health(monkeypatch, seen, rows=[], counts={"ERROR": 0, "WARNING": 0})
+
+    def broken(skip: object, state: object) -> object:
+        raise RuntimeError("the check fell over")
+
+    monkeypatch.setattr(userintr_reports, "run_health_check", broken)
+
+    with pytest.raises(RuntimeError, match="fell over"):
+        await _handlers().reports.run_health_check_for([])
+
+    assert seen.events[-1] == ("notice down",)
+
+
+@pytest.mark.asyncio
+async def test_a_health_check_with_findings_points_at_where_to_click(
     seen: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _health(monkeypatch, seen, rows=[SimpleNamespace(target="t")], counts={"ERROR": 1, "WARNING": 0})
 
-    _handlers().reports.run_health_check_for([])
+    await _handlers().reports.run_health_check_for([])
 
     assert seen.notified == [("Click a finding to see it in the Map view.", "info")]
 
 
-def test_a_health_check_whose_report_could_not_be_written_says_so(
+@pytest.mark.asyncio
+async def test_a_health_check_whose_report_could_not_be_written_says_so(
     seen: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     seen.saved_as = ""
     _health(monkeypatch, seen, rows=[], counts={"ERROR": 0, "WARNING": 0})
     handlers = _handlers()
 
-    handlers.reports.run_health_check_for([])
+    await handlers.reports.run_health_check_for([])
 
     assert _said(handlers) == [("Health Check report could not be saved.", "Red")]
 

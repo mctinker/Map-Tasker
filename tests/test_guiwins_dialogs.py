@@ -7,6 +7,7 @@ The reports the dialogs sit in front of are healthck's, timeline's and projedit'
 
 from __future__ import annotations
 
+import asyncio
 from datetime import date, timedelta
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
@@ -141,6 +142,24 @@ async def test_run_closes_the_panel_and_hands_over_what_is_unticked(health: Simp
         await click(user, "Run")
         assert health.run == [[healthck.CATEGORIES[0].tag]]
         assert not dialogs(user)[0].value
+
+
+@pytest.mark.asyncio
+async def test_run_waits_for_a_check_that_takes_a_while(health: SimpleNamespace) -> None:
+    """The caller's check is a coroutine now (it announces itself, then works off the GUI thread); Run waits for it."""
+    finished: list[str] = []
+
+    async def slow_run(skip: list[str]) -> None:
+        await asyncio.sleep(0.3)
+        finished.append("done")
+
+    def page() -> None:
+        guiwins_dialogs.build_health_check_dialog(slow_run, lambda skip: None, cast("Any", "window"), RunState())
+
+    async with open_page(page) as user:
+        await click(user, "Run")
+
+        assert finished == ["done"]
 
 
 @pytest.mark.asyncio

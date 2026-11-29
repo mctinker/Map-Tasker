@@ -19,7 +19,7 @@ from maptasker.src.gui.guiwins_impact import build_impact_panel, wire_impact_cli
 from maptasker.src.gui.guiwins_taskpickers import build_fetch_apps_dialog
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Coroutine, Sequence
+    from collections.abc import Awaitable, Callable, Coroutine, Sequence
 
     from maptasker.src.core.primitem import RunState
     from maptasker.src.edit import projedit
@@ -98,7 +98,7 @@ def _build_app_list_status_row(gui: MyGui) -> None:
 
 
 def build_health_check_dialog(
-    on_run: Callable[[list[str]], None],
+    on_run: Callable[[list[str]], Awaitable[None] | None],
     on_save: Callable[[list[str]], None],
     gui: MyGui,
     state: RunState,
@@ -158,10 +158,11 @@ def build_health_check_dialog(
 
         _fill_health_check_categories(boxes, skip, box_changed)
 
-        def run() -> None:
-            """Close the panel, then run the check for whatever is still ticked."""
+        async def run() -> None:
+            """Close the panel, then run the check for whatever is still ticked, waiting for it if it takes a while."""
             dialog.close()
-            on_run(skipped())
+            if inspect.isawaitable(outcome := on_run(skipped())):
+                await outcome
 
         _build_app_list_status_row(gui)
 
