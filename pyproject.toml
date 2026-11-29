@@ -911,6 +911,7 @@ strict = [
     "tests/test_taskstep_calls.py",
     "tests/test_tndesc.py",
     "tests/test_userintr_tasktests.py",
+    "tests/test_variable_table_width.py",
     "tests/test_view_limit_argument.py",
     "tests/test_webassets.py",
     "tests/test_xmldata_compact.py",

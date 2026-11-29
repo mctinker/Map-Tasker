@@ -170,6 +170,26 @@ body:not(.body--dark) .gap-4.mb-6 {
     word-break: break-word !important;
     white-space: normal !important;
 }
+/* The variables tables are the exception: four short columns, which the equal fixed widths above would stretch
+   to a quarter of the box each.  Let the browser size each column to its widest cell instead, and the table only as
+   wide as those columns need.  A value that cannot break (its spaces are written as &nbsp;) can be wider than the
+   box, and the browser then takes the width back from the other columns, a letter at a time -- so Name, Set and
+   Read keep their one line, and the Value, the second column, is the one that wraps. */
+.q-scrollarea table.mt-vartable {
+    table-layout: auto !important;
+    width: auto !important;
+}
+.q-scrollarea table.mt-vartable td,
+.q-scrollarea table.mt-vartable th {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+.q-scrollarea table.mt-vartable td:nth-child(2) {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
 /* <pre> forces its own white-space:pre in the UA stylesheet, which wins over the
    inherited whitespace-pre-wrap Tailwind class on the scroll area itself (e.g. the
    AI-analysis prompt text embedded in the exported HTML). Force it to wrap too. */
