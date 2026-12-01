@@ -316,6 +316,10 @@ Se dokumentet [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/cavea
 
 - [ ] Forklaringer i almindeligt sprog i Map'en: en AI-skrevet, cachelagret og redigerbar en-linjes opsummering af hver Profile og Task
 
+- [x] Indgående lager, der er analogt med det udgående lager, men for varer, der kommer ind.
+
+- [x] Regler for navngivning og struktur
+
 - [x] Kontrol af manglende ressourcer: bekræft, at de filer, mapper, billeder, lyde, Scenes og apps, dine actions refererer til, stadig findes
 
 - [x] Kompleksitets- og trend-dashboard: følg Task-længde, indlejring, kalde-kædedybde og fund over tid

@@ -306,7 +306,11 @@ Consulte el documento de [Advertencias (Caveats)](https://github.com/mctinker/Ma
 
 - [x] Herramienta para encontrar tareas que han sido copiadas y pegadas con ligeras diferencias, y que ofrece la posibilidad de fusionarlas.
 
+- [x] Gráfico de dependencias del proyecto
+
 - [x] Comprobación de preparación (Readiness Check)
+
+- [x] Proyecto de separación
 
 - [x] Soporte para complementos adicionales
 

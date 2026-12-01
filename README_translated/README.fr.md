@@ -312,6 +312,10 @@ Reportez-vous au document [Caveats](https://github.com/mctinker/Map-Tasker/blob/
 
 - [x] Projet de séparation
 
+- [x] Conseiller pour la mise à la retraite des plugins
+
+- [x] Carte thermique pour visualiser les événements en temps réel sur une période donnée, afin de déterminer quelles sont les sources d'incendie.
+
 - [x] Vérificateur de ressources manquantes : vérifier que les fichiers, dossiers, images, sons, Scenes et applications référencés par vos actions existent toujours
 
 - [ ] Sauvegarder les préférences de Tasker

@@ -316,6 +316,10 @@ Einzelheiten finden Sie im Dokument [Caveats](https://github.com/mctinker/Map-Ta
 
 - [ ] Aufgaben-Einstellungen für Tasker speichern
 
+- [x] Einlagerung, ähnlich der Auslagerung, aber für eingehende Artikel
+
+- [x] Regeln für die Benennung und Struktur
+
 - [ ] Persönliche Snippet-Bibliothek: wiederverwendbare Action-Sequenzen, Tasks und Profile-Vorlagen speichern und mit Parametern einfügen
 
 - [ ] Erklärungen in einfacher Sprache in der Map: eine von KI geschriebene, zwischengespeicherte und bearbeitbare Ein-Zeilen-Zusammenfassung jedes Profile und jeder Task

@@ -317,7 +317,11 @@ Refer the the [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/cavea
 
 - [x] Plugin Retirement Advisor
 
-- [ ] Map remaining Tasker preferences
+- [x] Heat Map to capture live runs over a period show what fires when
+
+- [x] Inbound Inventory, similar to the Outbound Inventory but for incoming items
+
+- [x] Namaing and Structure Rules
 
 - [ ] Personal snippet library: save reusable action sequences, Tasks and Profile templates and insert them with parameters
 
@@ -327,7 +331,7 @@ Refer the the [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/cavea
 
 - [ ] Three-way merge to merge two divergent backups
 
-- [ ] Heat Map to capture live runs over a period show what fires when
+- [ ] Scene V1 to V2 Migration: Convert a legacy Scene into a Scenes V2 draft
 
 
 ## Privacy Statement

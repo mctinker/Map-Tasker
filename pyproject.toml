@@ -36,12 +36,12 @@ dependencies = [
     'darkdetect>=0.8.0',
     'defusedxml>=0.7.1',
     # aiutils imports it directly.  NiceGUI happens to bring it in, but that is not a promise.
-    'httpx>=0.28.1',
+    'httpx>=0.29.0',
     'keyring>=25.7.0',
     'nicegui>=4.1.0',
     'packaging>=26.4',
     'pillow>=13.0.0',
-    "platformdirs>=4.14.8",
+    "platformdirs>=4.14.9",
     'requests>=2.34.2',
     'tomli_w>=1.2.0',
     # Windows has no system time-zone database, so zoneinfo (maputils' time-zone lookup) finds no
@@ -54,10 +54,10 @@ dependencies = [
 # them itself: `pip install "maptasker[ai]"` (or `uv add "maptasker[ai]"`) is how they arrive,
 # and maputil3.AI_EXTRA_INSTALL_COMMAND is what the program tells the user to run.
 ai = [
-    'anthropic>=2.13.0',
+    'anthropic>=2.15.0',
     'google-genai>=3.6.1',
     'ollama>=0.6.3',
-    'openai>=3.58.0',
+    'openai>=3.61.0',
 ]
 
 [project.urls]
@@ -112,7 +112,7 @@ explicit = true
 packages = ["maptasker"]
 # Anything a tool leaves in the package folder is shipped with it unless named here: a .claude settings file with the
 # author's paths in it was (scripts/package_smoke.py checks the wheel holds what git tracks, and nothing else).
-exclude = [".claude"]
+exclude = [".claude", "Thumbs.db", ".DS_Store", "desktop.ini"]
 
 [dependency-groups]
 test = [
@@ -121,7 +121,7 @@ test = [
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
     "pytest-xdist>=3.8",
-    "hypothesis>=6.170.17",
+    "hypothesis>=6.170.27",
 ]
 # 'black' was removed: [tool.ruff.format] is the formatter for this project, and
 # running both against the same files makes them fight over the same lines.

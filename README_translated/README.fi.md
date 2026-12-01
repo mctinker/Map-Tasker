@@ -314,6 +314,10 @@ Katso [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.txt)-
 
 - [x] Lisäosien poistoneuvoja
 
+- [x] Lämpökartta, joka näyttää reaaliaikaiset tulipalot tietyn ajanjakson aikana, paljastaa, milloin tulipalot tapahtuvat.
+
+- [x] Tulossa olevan varaston, joka on samanlainen kuin lähtevän varaston, mutta koskee tullessa olevia tuotteita.
+
 - [x] Muistiinpanot ja tunnisteiden tuki
 
 - [ ] Omat mallikirjastot: Tallenna uudelleenkäytettäviä toimintojaksoja, tehtäviä ja profiilimalleja ja lisää ne parametrien avulla.
