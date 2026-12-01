@@ -2,20 +2,11 @@
 
 All notable changes to this project will be documented in this file!
 
-## [16.0.3] 01-Dec-2026
+## [16.1.0] ??-Dec-2026
 
 ### Added
 
-- Added: Tasker 6.8.0-beta support
-- Added: The Map's directory now has a Projects Without Profiles entry, under Trailing Information, that jumps to the list of Projects holding no Profiles near the end of the Map. It appears only when the Map has such a list.
-
 ### Changed
-
-- Changed: The Compatibility Check now knows Tasker 6.8.0-beta and flags the Perform Task and Array Push/Pop behavior changes it brings. It also flags Silent Mode on 6.7.8, where Silent and Vibrate can no longer override Do Not Disturb.
-- Changed: The global variables tables in the Map view are now only as wide as their longest contents, instead of four equal columns across the whole width.
-- Changed: The Variable Manager's Save To Current File and Close buttons are now at the lower left of the window instead of the lower right.
-- Changed: The Variable Manager's Fix Scope window now has its Close button at the lower left, next to Show In Map.
-- Changed: Running the Health Check now shows a "Running the Health Check" notice the moment you click Run, and the window stays responsive while it works.
 
 ### Removed
 
@@ -32,6 +23,16 @@ you have closed all pre-existing MapTasker browser tabs and you still get this e
 * Applications fetched from the Android device come back without their activity class.  MapTasker asks Tasker for the activity of every installed app as a bulk list, and uses it only if it lines up one-for-one with the packages -- measured against a real device, it does not, so it is discarded rather than pairing every app with some other app's activity.  Names are not affected: those are looked up one app at a time, so they are always the right ones.  The activity is filled in from your own configuration for any app it already names, and an action that needs one for an app it does not (Launch App, say) has to have it typed in.
 
 ## Older History Logs
+
+## [16.0.3] 01-Dec-2026
+
+- Added: Tasker 6.8.0-beta support
+- Added: The Map's directory now has a Projects Without Profiles entry, under Trailing Information, that jumps to the list of Projects holding no Profiles near the end of the Map. It appears only when the Map has such a list.
+- Changed: The Compatibility Check now knows Tasker 6.8.0-beta and flags the Perform Task and Array Push/Pop behavior changes it brings. It also flags Silent Mode on 6.7.8, where Silent and Vibrate can no longer override Do Not Disturb.
+- Changed: The global variables tables in the Map view are now only as wide as their longest contents, instead of four equal columns across the whole width.
+- Changed: The Variable Manager's Save To Current File and Close buttons are now at the lower left of the window instead of the lower right.
+- Changed: The Variable Manager's Fix Scope window now has its Close button at the lower left, next to Show In Map.
+- Changed: Running the Health Check now shows a "Running the Health Check" notice the moment you click Run, and the window stays responsive while it works.
 
 ## [16.0.2] 24-Nov-2026
 
