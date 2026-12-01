@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file!
 
-## [16.0.3] 01-Dec-2026  # FIX
+## [16.0.3] 01-Dec-2026
 
 ### Added
 
