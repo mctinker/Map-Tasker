@@ -668,6 +668,7 @@ strict = [
     "maptasker/src/edit/sceneedit_v2props.py",
     "maptasker/src/edit/sceneedit_v2state.py",
     "maptasker/src/edit/sceneedit_v2tree.py",
+    "maptasker/src/edit/scenemigrate.py",
     "maptasker/src/edit/scenemodel.py",
     "maptasker/src/edit/sessundo.py",
     "maptasker/src/edit/taskedit.py",
@@ -719,6 +720,7 @@ strict = [
     "maptasker/src/gui/guiwins_restore.py",
     "maptasker/src/gui/guiwins_retire.py",
     "maptasker/src/gui/guiwins_scene.py",
+    "maptasker/src/gui/guiwins_scenemigrate.py",
     "maptasker/src/gui/guiwins_sceneprops.py",
     "maptasker/src/gui/guiwins_sceneview.py",
     "maptasker/src/gui/guiwins_search.py",
@@ -875,6 +877,7 @@ strict = [
     "tests/test_getfile.py",
     "tests/test_global_state.py",
     "tests/test_gototop_link.py",
+    "tests/test_guiwins_scenemigrate.py",
     "tests/test_if_condition_rules.py",
     "tests/test_jump_links.py",
     "tests/test_lineout_settings.py",
@@ -902,6 +905,7 @@ strict = [
     "tests/test_readiness_html.py",
     "tests/test_release_scripts.py",
     "tests/test_retire.py",
+    "tests/test_scenemigrate.py",
     "tests/test_scopecheck.py",
     "tests/test_search_crawl.py",
     "tests/test_silent_exceptions.py",
@@ -979,6 +983,8 @@ allowed_importers = [
     "maptasker.src.gui.guiwins_scene",
     "maptasker.src.gui.guiwins_sceneprops",
     "maptasker.src.edit.scenemodel",
+    # Reads a Legacy Scene to build a Version 2 draft of it; it is the one module that has to know both kinds.
+    "maptasker.src.edit.scenemigrate",
     "maptasker.src.gui.userintr_editors_scene",
 ]
 

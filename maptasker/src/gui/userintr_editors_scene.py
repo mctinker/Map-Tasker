@@ -11,6 +11,7 @@ from maptasker.src.core.maputil2 import translate_string, write_full_backup_to_c
 from maptasker.src.edit import (
     sceneedit,
     sceneedit_legacy,
+    scenemigrate,
 )
 from maptasker.src.gui.guiutils import (
     get_xml,
@@ -177,6 +178,38 @@ class SceneEditorHandlers(EditorHandlerBase):
             return
 
         build_edit_scene_dialog(the_view, edited_scene)
+
+    def migrate_scene_event(self, edited_scene: sceneedit.EditableScene, new_name: str) -> str:
+        """Builds the Version 2 draft of a Legacy Scene, registers it and attaches it to the Project that
+        holds the original.  Backs the Migrate dialog's "Create Draft" button.
+
+        Returns the Project the draft went into, or "" when nothing was made -- the dialog stays open on
+        any problem, with the reason in a notification, so the name can be fixed and tried again.
+
+        The Project is the original's own, so the draft sits beside it; a Scene that no Project lists falls
+        back to whatever Project the 'Specific Name' tab implies (see project_for_new_object), and with
+        neither there is nowhere the draft would be visible, so it is not made.
+        """
+        project_name = sceneedit.project_owning_scene(edited_scene.scene_name, state=self.state)
+        if not project_name:
+            project_name, no_project_message = project_for_new_object(self.gui, "Scene")
+            if not project_name:
+                ui.notify(no_project_message, type="warning")
+                return ""
+
+        created = scenemigrate.create_migrated_scene(edited_scene.scene_element, new_name, state=self.state)
+        if isinstance(created, str):
+            ui.notify(created, type="negative")
+            return ""
+
+        draft, result = created
+        finish_new_scene(self.gui, draft, project_name)
+        ui.notify(
+            f"Created '{draft.scene_name}'. {len(result.unmapped)} item(s) have no Version 2 equivalent -- "
+            "see the list in the dialog.",
+            type="positive",
+        )
+        return project_name
 
     def preview_scene_event(
         self,

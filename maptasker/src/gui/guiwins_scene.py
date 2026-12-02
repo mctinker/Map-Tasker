@@ -18,6 +18,7 @@ from maptasker.src.gui.guiwins_designers import designer_for
 from maptasker.src.gui.guiwins_editor import SCENE_REDACT_FIELD, PendingChangesBanner, editor_state, explain
 from maptasker.src.gui.guiwins_impact import build_impact_panel
 from maptasker.src.gui.guiwins_readiness import build_share_checks
+from maptasker.src.gui.guiwins_scenemigrate import build_migrate_scene_dialog
 from maptasker.src.gui.guiwins_sceneview import scene_dialog_closed
 from maptasker.src.mapops import readiness
 
@@ -367,6 +368,20 @@ def _build_edit_scene_buttons(
                 "The Scene Name field above is read-only -- this is the only way to change it.",
             ),
         )
+        if not scenemodel.is_v2_scene(edited_scene.scene_element):
+            migrate_button = ui.button(
+                translate_string("Migrate to V2"),
+                on_click=lambda: build_migrate_scene_dialog(self, edited_scene),
+            ).props("outline")
+            explain(
+                migrate_button,
+                translate_string(
+                    "Builds a Version 2 draft of this Legacy Scene as a new Scene, beside this one, and lists "
+                    "everything that has no Version 2 equivalent.\n\n"
+                    "This Scene is not changed. Tasks that drive its elements by name (Element Text, Element "
+                    "Visibility ...) are named in the list but not rewritten.",
+                ),
+            )
         ui.button(
             translate_string("Ok"),
             on_click=lambda: self.event_handlers.editors.save_edited_scene_event(edited_scene, field_refs, dialog),

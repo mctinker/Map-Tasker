@@ -1643,6 +1643,46 @@ def test_a_new_scene_with_a_taken_name_or_a_bad_size_is_refused(
     dialog.close.assert_not_called()
 
 
+def test_migrating_a_legacy_scene_registers_a_version_two_draft_beside_it(
+    handlers: MapTaskerEventHandlers,
+    notices: _Notices,
+) -> None:
+    edited = expect(sceneedit.load_scene_for_edit("Panel", state=PrimeItems), EditableScene)
+
+    assert handlers.editors.migrate_scene_event(edited, "Panel V2") == "Home"
+
+    scenes = PrimeItems.tasker_root_elements["all_scenes"]
+    assert scenemodel.is_v2_scene(scenes["Panel V2"]["xml"])
+    assert not scenemodel.is_v2_scene(scenes["Panel"]["xml"])
+    assert "Panel V2" in (_live_project("Home").findtext("scenes") or "")
+    assert notices.said("Created 'Panel V2'")
+
+
+def test_a_draft_that_cannot_be_made_is_reported_and_adds_nothing(
+    handlers: MapTaskerEventHandlers,
+    notices: _Notices,
+) -> None:
+    edited = expect(sceneedit.load_scene_for_edit("Panel", state=PrimeItems), EditableScene)
+
+    assert handlers.editors.migrate_scene_event(edited, "Panel") == ""
+
+    assert notices.said("A Scene named 'Panel' already exists")
+    assert list(PrimeItems.tasker_root_elements["all_scenes"]) == ["Panel"]
+
+
+def test_a_scene_no_project_lists_cannot_be_given_a_draft_without_a_project_to_put_it_in(
+    handlers: MapTaskerEventHandlers,
+    notices: _Notices,
+) -> None:
+    required(_live_project("Home").find("scenes")).text = ""
+    edited = expect(sceneedit.load_scene_for_edit("Panel", state=PrimeItems), EditableScene)
+
+    assert handlers.editors.migrate_scene_event(edited, "Panel V2") == ""
+
+    assert notices.of_type("warning")
+    assert "Panel V2" not in PrimeItems.tasker_root_elements["all_scenes"]
+
+
 def test_edit_scene_needs_a_selected_scene_and_a_scene_that_resolves(
     handlers: MapTaskerEventHandlers,
     gui: MagicMock,

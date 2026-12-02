@@ -185,6 +185,9 @@ def _load(xml_text: str) -> None:
     PrimeItems.tasker_root_elements = tables
 
 
+load_backup = _load  # the public name, for tests written strict-clean
+
+
 @pytest.fixture
 def loaded() -> None:
     """The fixture configuration, in the tables mapswap reads."""

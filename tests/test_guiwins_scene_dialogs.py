@@ -225,6 +225,31 @@ async def test_each_edit_button_is_wired_to_its_handler_with_the_scene_and_the_f
 
 
 @pytest.mark.asyncio
+async def test_a_legacy_scene_offers_migrate_to_v2_and_opens_the_dialog_on_it(
+    stubs: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    opened: list[object] = []
+    monkeypatch.setattr(guiwins_scene, "build_migrate_scene_dialog", lambda window, scene: opened.append(scene))
+    window, _handlers = _window()
+    scene = _scene()
+
+    async with open_page(lambda: guiwins_scene.build_edit_scene_dialog(window, scene)) as user:  # type: ignore[arg-type]
+        await click(user, "Migrate to V2")
+
+    assert opened == [scene]
+
+
+@pytest.mark.asyncio
+async def test_a_version_two_scene_has_nothing_to_migrate(stubs: SimpleNamespace) -> None:
+    window, _handlers = _window()
+    scene = _scene()
+    ET.SubElement(scene.scene_element, scenelayout.V2_LAYOUT_TAG)
+
+    async with open_page(lambda: guiwins_scene.build_edit_scene_dialog(window, scene)) as user:  # type: ignore[arg-type]
+        assert "Migrate to V2" not in [e.text for e in found(user, ui.button)]
+
+
+@pytest.mark.asyncio
 async def test_cancel_puts_the_scene_back_closes_and_says_what_it_discarded(stubs: SimpleNamespace) -> None:
     window, _handlers = _window()
     async with open_page(lambda: guiwins_scene.build_edit_scene_dialog(window, _scene())) as user:  # type: ignore[arg-type]

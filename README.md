@@ -331,7 +331,7 @@ Refer the the [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/cavea
 
 - [ ] Three-way merge to merge two divergent backups
 
-- [ ] Scene V1 to V2 Migration: Convert a legacy Scene into a Scenes V2 draft
+- [x] Scene V1 to V2 Migration: Convert a legacy Scene into a Scenes V2 draft
 
 
 ## Privacy Statement
