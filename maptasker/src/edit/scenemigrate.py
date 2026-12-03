@@ -53,7 +53,7 @@ from maptasker.src.core.sysconst import SCENE_TASK_TYPES
 from maptasker.src.edit import sceneedit, sceneedit_legacy, scenemodel
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Callable, Iterator
     from xml.etree.ElementTree import Element
 
     from maptasker.src.core.primitem import RunState
@@ -545,42 +545,52 @@ def _convert_web(arguments: dict[str, str]) -> _Built:
     return built
 
 
-def _convert_element(element: Element) -> _Built:  # noqa: PLR0911 -- one branch per element type, by design.
+def _convert_check(element: Element, arguments: dict[str, str]) -> _Built:
+    """A CheckBox or a Switch: the same on/off choice in V2, as a Checkbox or a Switch."""
+    kind = "Checkbox" if element.tag == "CheckBoxElement" else "Switch"
+    built = _Built(_named(kind, checked=_is_checked(arguments.get("1", ""))))
+    _style_from_background(element, built)
+    return built
+
+
+def _convert_toggle(_element: Element, arguments: dict[str, str]) -> _Built:
+    """A Toggle: a Switch, without its separate On and Off labels."""
+    return _Built(
+        _named("Switch", checked=_is_checked(arguments.get("1", ""))),
+        approximate="A Toggle becomes a Switch; its separate On and Off labels are not carried.",
+    )
+
+
+def _convert_video(_element: Element, _properties: dict[str, str]) -> _Built:
+    """A Video: the component, without a source, which the Scene does not hold in a readable form."""
+    return _Built(
+        _named("Video"),
+        approximate="The Video's source could not be read from the Scene; set it in the Video's properties.",
+    )
+
+
+# The converter for each kind of Legacy element.  The box-like ones are filled in below from _BOX_TAGS.
+_CONVERTERS: dict[str, Callable[[Element, dict[str, str]], _Built]] = {
+    "TextElement": _convert_text,
+    "ButtonElement": _convert_button,
+    "EditTextElement": _convert_edit_text,
+    "CheckBoxElement": _convert_check,
+    "SwitchElement": _convert_check,
+    "ToggleElement": _convert_toggle,
+    "SliderElement": lambda _element, arguments: _convert_slider(arguments),
+    "PickerElement": lambda _element, arguments: _convert_picker(arguments),
+    "ImageElement": _convert_image,
+    "WebElement": lambda _element, arguments: _convert_web(arguments),
+    "VideoElement": _convert_video,
+    **dict.fromkeys(_BOX_TAGS, _convert_shape),
+}
+
+
+def _convert_element(element: Element) -> _Built:
     """The V2 component for one Legacy element, with what was lost on the way."""
-    arguments = _arguments(element)
-    tag = element.tag
-    if tag == "TextElement":
-        return _convert_text(element, arguments)
-    if tag == "ButtonElement":
-        return _convert_button(element, arguments)
-    if tag == "EditTextElement":
-        return _convert_edit_text(element, arguments)
-    if tag in _BOX_TAGS:
-        return _convert_shape(element, arguments)
-    if tag in ("CheckBoxElement", "SwitchElement"):
-        built = _Built(
-            _named("Checkbox" if tag == "CheckBoxElement" else "Switch", checked=_is_checked(arguments.get("1", "")))
-        )
-        _style_from_background(element, built)
-        return built
-    if tag == "ToggleElement":
-        return _Built(
-            _named("Switch", checked=_is_checked(arguments.get("1", ""))),
-            approximate="A Toggle becomes a Switch; its separate On and Off labels are not carried.",
-        )
-    if tag == "SliderElement":
-        return _convert_slider(arguments)
-    if tag == "PickerElement":
-        return _convert_picker(arguments)
-    if tag == "ImageElement":
-        return _convert_image(element, arguments)
-    if tag == "WebElement":
-        return _convert_web(arguments)
-    if tag == "VideoElement":
-        return _Built(
-            _named("Video"),
-            approximate="The Video's source could not be read from the Scene; set it in the Video's properties.",
-        )
+    convert = _CONVERTERS.get(element.tag)
+    if convert is not None:
+        return convert(element, _arguments(element))
     # Spinner, Menu, Doodle, Map -- and whatever a newer Tasker adds.
     return _Built(_named("Placeholder"), placeholder=True)
 
@@ -901,6 +911,40 @@ def _nest(items: list[_Item]) -> None:
             item.parent = min(around, key=lambda one: ((one.box[2] * one.box[3]) if one.box else 0, -one.order))
 
 
+def _convert_items(scene_element: Element, scale: float, state: RunState) -> list[_Item]:
+    """Every drawable element of the Scene as an _Item: converted, bound to its Tasks, and annotated."""
+    items: list[_Item] = []
+    for order, element in enumerate(_drawable_elements(scene_element)):
+        item = _Item(element, order, _label(element), _convert_element(element), _geometry(element, scale))
+        _apply_task_bindings(element, item, state)
+        _limit_lines(item)
+        if _is_hidden(element):
+            _approximate(
+                item.built,
+                "It is hidden in the original until a Task shows it, and is visible in the draft; "
+                "give it a 'Show when' condition to hide it again.",
+            )
+        if item.box is None:
+            _approximate(item.built, "It had no position in the original, so it is added at the end.")
+        items.append(item)
+    return items
+
+
+def _fold_into_background(items: list[_Item], canvas: tuple[int, int], notes: list[MigrationNote]) -> str:
+    """Turn an element that covers the whole canvas into the Scene's background; its colour, or "" if there is none."""
+    folded = _fold_background(items, canvas)
+    if folded is None:
+        return ""
+    items.remove(folded)
+    paint = next((modifier["color"] for modifier in folded.built.style if modifier["type"] == "Background"), "")
+    notes.append(
+        MigrationNote(OUTCOME_MAPPED, folded.subject, "Covers the whole canvas, so it became the Scene's background."),
+    )
+    if folded.built.lost:
+        notes.append(MigrationNote(OUTCOME_NONE, folded.subject, f"Not carried over: {', '.join(folded.built.lost)}."))
+    return paint
+
+
 def migrate_legacy_scene(scene_element: Element, state: RunState, new_name: str = "") -> MigrationResult:
     """Build a Version 2 draft from a Legacy Scene, and the report of how it went.
 
@@ -917,39 +961,13 @@ def migrate_legacy_scene(scene_element: Element, state: RunState, new_name: str 
     scale = REFERENCE_WIDTH_DP / canvas_width if canvas_width > 0 else 1.0
     canvas = (round(canvas_width * scale), round(canvas_height * scale))
 
-    items: list[_Item] = []
-    for order, element in enumerate(_drawable_elements(scene_element)):
-        item = _Item(element, order, _label(element), _convert_element(element), _geometry(element, scale))
-        _apply_task_bindings(element, item, state)
-        _limit_lines(item)
-        if _is_hidden(element):
-            _approximate(
-                item.built,
-                "It is hidden in the original until a Task shows it, and is visible in the draft; "
-                "give it a 'Show when' condition to hide it again.",
-            )
-        if item.box is None:
-            _approximate(item.built, "It had no position in the original, so it is added at the end.")
-        items.append(item)
+    items = _convert_items(scene_element, scale, state)
     result.element_count = len(items)
 
     properties = scene_element.find("PropertiesElement")
     root_style: list[dict[str, Any]] = [{"type": "FillSize"}]
     background = _colour(_arguments(properties).get("2", "")) if properties is not None else ""
-    folded = _fold_background(items, canvas)
-    if folded is not None:
-        items.remove(folded)
-        paint = next((modifier["color"] for modifier in folded.built.style if modifier["type"] == "Background"), "")
-        background = paint or background
-        notes.append(
-            MigrationNote(
-                OUTCOME_MAPPED, folded.subject, "Covers the whole canvas, so it became the Scene's background."
-            ),
-        )
-        if folded.built.lost:
-            notes.append(
-                MigrationNote(OUTCOME_NONE, folded.subject, f"Not carried over: {', '.join(folded.built.lost)}.")
-            )
+    background = _fold_into_background(items, canvas, notes) or background
     if background:
         root_style.append({"type": "Background", "color": background})
 
