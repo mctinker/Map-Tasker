@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file!
 ### Added
 
 - Added: __Migrate to V2__, a new button on the Edit Scene dialog of a Legacy Scene, builds a Scenes V2 draft as a new Scene beside the original, turning its elements into V2 components and its tap and long-tap Tasks into event handlers. It then lists everything that has no V2 equivalent, such as Spinners, Menus, a check-change Task or a font, so you know what is left to finish.
+- Added: The Health Check now finds a Profile whose own Task changes the thing its condition watches, such as a variable, Wi-Fi, the clipboard or a notification, so it fires itself again or switches itself off and on and keeps the phone awake. It tags these SELF-TRIGGER and grades a change the Task always makes as a warning and one that may be guarded as info.
 
 ### Changed
 

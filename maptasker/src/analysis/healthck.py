@@ -20,7 +20,16 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from maptasker.src.analysis import errcheck, plugchk, profconflict, proflint, resrefs, scopecheck, taskflow
+from maptasker.src.analysis import (
+    errcheck,
+    plugchk,
+    profconflict,
+    proflint,
+    resrefs,
+    scopecheck,
+    selftrigger,
+    taskflow,
+)
 from maptasker.src.core import clock, piiscan
 from maptasker.src.core.actionc import action_codes
 from maptasker.src.core.mapjump import (
@@ -199,6 +208,11 @@ CATEGORIES: tuple[Category, ...] = (
         "Two Profiles that can be active together and leave a volume, the brightness, a switch or a variable set two ways.",
     ),
     Category(
+        selftrigger.SELF_TRIGGER,
+        GROUP_BEHAVIOUR,
+        "A Profile whose own Task changes the variable, switch, clipboard or notification its condition watches.",
+    ),
+    Category(
         errcheck.IGNORED_ERROR,
         GROUP_BEHAVIOUR,
         "A web request, shell command, Perform Task or file write that carries on after a failure, with nothing reading %err.",
@@ -230,6 +244,7 @@ _PASS_TAGS = {
     "behaviour": proflint.TAGS,
     "errors": errcheck.TAGS,
     "overlap": profconflict.TAGS,
+    "selftrigger": selftrigger.TAGS,
     "scope": scopecheck.TAGS,
     "plugins": plugchk.TAGS,
     "resources": resrefs.TAGS,
@@ -1006,6 +1021,19 @@ def _check_overlaps(index: ReferenceIndex, state: RunState) -> None:
         index.add(problem.severity, problem.tag, problem.where, problem.detail, related=problem.related)
 
 
+def _check_self_triggers(index: ReferenceIndex, state: RunState) -> None:
+    """Fold the check for Profiles that set themselves off into this report.
+
+    Folded in for _check_overlaps' reason: a question about how the configuration will BEHAVE, answered from the file
+    alone.  profconflict compares two Profiles with each other; this compares a Profile with its OWN Tasks -- the one
+    that fires when %Mode is set and whose Task sets %Mode, or is active while Wi-Fi is on and turns Wi-Fi off.
+
+    The severity and the tag both come from selftrigger unchanged, as proflint's are.
+    """
+    for problem in selftrigger.lint_problems(state=state):
+        index.add(problem.severity, problem.tag, problem.where, problem.detail, related=problem.related)
+
+
 def _check_errors(index: ReferenceIndex, state: RunState) -> None:
     """Fold the check for failures that are thrown away into this report.
 
@@ -1290,6 +1318,28 @@ def _overlaps_note(index: ReferenceIndex) -> list[str]:
     ]
 
 
+def _self_triggers_note(index: ReferenceIndex) -> list[str]:
+    """The closing note on what SELF-TRIGGER cannot know, when there is a finding of that kind to read it against."""
+    if not any(item.tag in selftrigger.TAGS for item in index.findings):
+        return []
+    return [
+        "",
+        "NOTE ON PROFILES THAT SET THEMSELVES OFF",
+        "-" * _REPORT_WIDTH,
+        "A finding tagged SELF-TRIGGER says a Profile's own Task changes what its condition",
+        "watches: a variable, Wi-Fi, Bluetooth, airplane mode, mobile data, NFC, auto-sync,",
+        "the display, the clipboard or a notification.  A WARNING is a change the Task makes",
+        "on every run, so an Event Profile fires itself again each time, or a state Profile's",
+        "entry and exit Tasks undo one another.  An INFO is a change inside an If block or on",
+        "an action with its own condition, or a single-sided change to a state, and may be",
+        "guarded.  What cannot be seen: what a Task decides at run time, a Perform Task whose",
+        "name is built from a variable, and changes made through a plugin, a shell command, a",
+        "Scene or another Profile.  Whether something outside the Task stops the loop is left",
+        "to you.",
+        "",
+    ]
+
+
 def _ignored_errors_note(index: ReferenceIndex) -> list[str]:
     """The closing note on what ERROR-IGNORED cannot know, when there is a finding of that kind to read it against."""
     if not any(item.tag in errcheck.TAGS for item in index.findings):
@@ -1353,6 +1403,7 @@ def _limitations(index: ReferenceIndex) -> list[str]:
 
     notes += _scope_note(index)
     notes += _overlaps_note(index)
+    notes += _self_triggers_note(index)
     notes += _ignored_errors_note(index)
     notes += _device_check_notes(index)
 
@@ -1497,6 +1548,7 @@ def collect_findings(skip: Collection[str] = (), *, state: RunState) -> Referenc
         ("behaviour", _check_behaviour),
         ("scope", _check_scope),
         ("overlap", _check_overlaps),
+        ("selftrigger", _check_self_triggers),
         ("errors", _check_errors),
         ("plugins", _check_plugins),
         ("resources", _check_resources),
