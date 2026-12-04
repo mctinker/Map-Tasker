@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
     from maptasker.src.core.primitem import RunState
 
-from maptasker.src.core import console
+from maptasker.src.core import console, userhome
 from maptasker.src.core.colrmode import color_overrides, effective_colors
 from maptasker.src.core.initparg import ProgramArguments, initialize_runtime_arguments
 from maptasker.src.core.maputil2 import log_startup_values, translate_string
@@ -344,8 +344,7 @@ def save_restore_args(
         :param to_save: True if this is a save request, False is restore request
         :return: program runtime arguments saved/restored, colors to use saved/restored
     """
-    our_path = os.getcwd()
-    new_file = f"{our_path}{state.slash}{ARGUMENTS_FILE}"
+    new_file = str(userhome.user_path(ARGUMENTS_FILE))
 
     # Saving?
     if to_save:

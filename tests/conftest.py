@@ -8,9 +8,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from maptasker.src.core import devicecache, devicewait, objnotes, outdir
+from maptasker.src.core import devicecache, devicewait, outdir, userhome
 from maptasker.src.core.primitem import PrimeItems
-from maptasker.src.core.sysconst import NOTES_FILE
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -65,18 +64,19 @@ def _output_folder_is_the_working_directory(monkeypatch: pytest.MonkeyPatch) -> 
 
 
 @pytest.fixture(autouse=True)
-def _the_users_own_notes_are_not_read(
+def _each_test_has_a_maptasker_folder_of_its_own(
     monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory
 ) -> None:
-    """Keep the notes file of whoever runs the tests out of the Map the tests build.
+    """Give each test its own folder for what MapTasker remembers: the settings, notes, caches and history.
 
-    The notes are read from the working directory, which for a test that does not move to a directory of its own is
-    the project's -- where a developer who uses MapTasker keeps theirs.  A Map built here would then show them, and a
-    test of what the Map holds would pass or fail by who ran it.  Each test gets a notes file of its own instead,
-    empty until the test writes one; objnotes.book_path is what every reader and writer asks, so this is all of them.
+    The real one is the user's (userhome), and a test of what a Map holds must not pass or fail by whose notes
+    are in it -- nor may a test write a settings file or a history of snapshots where a developer who uses
+    MapTasker keeps theirs.  The variable is set for the whole run in tests/__init__ as well, for what is read as a
+    module is imported and written as the interpreter exits; this is the one every test reads and writes, empty
+    until the test puts something in it.  A test that moves to a folder of its own and leaves a file there has it
+    taken in the way a real run does: userhome moves it over the first time it is asked for.
     """
-    where = str(tmp_path_factory.mktemp("notes") / NOTES_FILE)
-    monkeypatch.setattr(objnotes, "book_path", lambda: where)
+    monkeypatch.setenv(userhome.HOME_VARIABLE, str(tmp_path_factory.mktemp("maptasker-home")))
 
 
 @pytest.fixture(autouse=True)

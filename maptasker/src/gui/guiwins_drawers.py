@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 from nicegui import ui
 
+from maptasker.src.core import userhome
 from maptasker.src.core.maputil2 import translate_string
 from maptasker.src.core.sysconst import NOTIFY_TIMEOUT_DEFAULT, logger
 from maptasker.src.gui import webassets
@@ -606,7 +607,7 @@ def _create_history_buttons_section(self: MyGui) -> None:
             "What has changed in your configuration since a moment you choose: today, "
             "this week, this month, everything kept, or a specific date.\n\nNo file to "
             "pick -- every configuration you load is kept, compressed, in a "
-            "MapTasker_Timeline folder in the current directory, and the one from back "
+            "MapTasker_Timeline folder in MapTasker's own folder, and the one from back "
             "then is compared against what you have open now.\n\nResults are displayed "
             "here and saved to a text file in the Output Folder.",
         ),
@@ -1162,8 +1163,14 @@ def _create_task_tests_button(self: MyGui) -> None:
 def _create_main_body(self: MyGui) -> None:
     """The middle of the window: the four tabs, the view underneath them, and the colour picker."""
     with ui.column().classes("p-6 w-full max-w-full mx-auto") as self.gui_main_column:
-        with ui.row().classes("gap-4 mb-6") as self.gui_view_toolbar:
+        with ui.row().classes("gap-4 mb-6 w-full items-center") as self.gui_view_toolbar:
             self.current_file = ui.label(translate_string("No file loaded")).classes("text-gray-500 italic")
+            # Where MapTasker keeps its own files (userhome), on the same line as the file and the font, in the same
+            # type, and at the right end of it for the user who wants to find, back up or move them.  The font label
+            # is added to this row later (see _update_font_labels), which moves this one back to the end.
+            self.user_home_label = ui.label(
+                f"{translate_string('User Home')}: {userhome.home_directory()}",
+            ).classes("text-gray-500 italic ml-auto select-text")
 
         # A tab's *name* -- ui.tab's first argument -- is the value ui.tabs carries, what
         # tab_to_use holds, and what TAB_NAMES and the settings file record, so it has to

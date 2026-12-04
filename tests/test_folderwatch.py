@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 from maptasker.src.analysis import folderwatch
-from maptasker.src.core import timeline
+from maptasker.src.core import timeline, userhome
 
 from tests.doubles import required
 
@@ -288,10 +288,10 @@ def test_the_history_can_be_kept_somewhere_other_than_the_working_directory(
     assert not (tmp_path / timeline.HISTORY_FOLDER).exists(), "it was also written to the working directory"
 
 
-def test_no_override_means_the_working_directory_again(tmp_path: Path) -> None:
+def test_no_override_means_maptaskers_own_folder_again(tmp_path: Path) -> None:
     timeline.use_history_folder(None)
     backup = _backup(tmp_path, "a.xml", _SETTLED)
 
     timeline.record(str(backup))
 
-    assert list((tmp_path / timeline.HISTORY_FOLDER).glob("*.xml.gz"))
+    assert list((userhome.home_directory() / timeline.HISTORY_FOLDER).glob("*.xml.gz"))

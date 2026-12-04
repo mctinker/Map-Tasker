@@ -12,6 +12,8 @@ All notable changes to this project will be documented in this file!
 
 ### Changed
 
+- Changed: MapTasker now keeps its settings, notes, saved Task tests, Naming Rules, New-Phone ticks, caches and Timeline history in one folder of its own (set the MAPTASKER_HOME environment variable to use another), so they no longer differ with the folder you start it from. Files left by an earlier version in the folder you start from are moved there the first time they are needed.
+
 ### Removed
 
 ### Fixed

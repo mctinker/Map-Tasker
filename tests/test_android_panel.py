@@ -13,7 +13,7 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
 
 import pytest
-from maptasker.src.core import maputil2
+from maptasker.src.core import maputil2, userhome
 from maptasker.src.core.initparg import ProgramArguments
 from maptasker.src.core.primitem import PrimeItems
 from maptasker.src.device import devicefiles, devicetask
@@ -436,7 +436,9 @@ async def test_saying_yes_to_the_overwrite_sends_it_and_keeps_a_copy_of_the_old_
     assert phone.files["/Tasker/profiles/Morning.prf.xml"] == _PROFILE
     assert kept == ["kept"]
     assert any(
-        path.read_bytes() == b"<TaskerData>the old one</TaskerData>" for path in Path.cwd().rglob("*") if path.is_file()
+        path.read_bytes() == b"<TaskerData>the old one</TaskerData>"
+        for path in userhome.home_directory().rglob("*")
+        if path.is_file()
     ), "the file it replaced is kept on this computer"
 
 

@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from maptasker.src.core import error
+from maptasker.src.core import error, userhome
 from maptasker.src.core.mtexcept import MapTaskerError
 from maptasker.src.core.primitem import PrimeItems
 from maptasker.src.gui import guiutils
@@ -75,13 +75,13 @@ def test_show_code_false_leaves_the_code_off_the_message() -> None:
 def test_show_code_false_leaves_the_code_out_of_the_saved_file() -> None:
     error.record_error(_raised("Module 'x' not found.", 12, show_code=False), state=PrimeItems)
 
-    assert Path(error.ERROR_FILE).read_text(encoding="utf-8") == "Module 'x' not found.\n"
+    assert userhome.hand_off_path(error.ERROR_FILE).read_text(encoding="utf-8") == "Module 'x' not found.\n"
 
 
 def test_the_saved_file_still_carries_the_code_by_default() -> None:
     error.record_error(_raised("Something failed.", 12), state=PrimeItems)
 
-    assert Path(error.ERROR_FILE).read_text(encoding="utf-8") == "Something failed.\n12\n"
+    assert userhome.hand_off_path(error.ERROR_FILE).read_text(encoding="utf-8") == "Something failed.\n12\n"
 
 
 def test_the_code_is_still_recorded_for_the_caller() -> None:
@@ -118,7 +118,7 @@ def test_a_deliberate_stop_is_not_an_error_and_records_nothing() -> None:
     assert error.record_error(_raised("Goodbye.", 0), state=PrimeItems) == 0
 
     assert PrimeItems.error_code == 0
-    assert not Path(error.ERROR_FILE).exists()
+    assert not userhome.hand_off_path(error.ERROR_FILE).exists()
 
 
 def test_with_no_window_nothing_is_written_for_one_to_find(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -126,7 +126,7 @@ def test_with_no_window_nothing_is_written_for_one_to_find(monkeypatch: pytest.M
 
     error.record_error(_raised("It broke.", 7), state=PrimeItems)
 
-    assert not Path(error.ERROR_FILE).exists()
+    assert not userhome.hand_off_path(error.ERROR_FILE).exists()
     assert PrimeItems.error_code == 0
 
 

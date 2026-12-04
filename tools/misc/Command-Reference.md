@@ -429,7 +429,7 @@ Compare another XML file against the loaded one to see what was added, removed, 
 <a id="cmd-changes-since"></a>
 ### Changes Since...
 
-Show what has changed in your configuration since a moment you choose -- today, this week, this month, everything kept, or a specific date. Every configuration you load is kept, compressed, in the 'MapTasker_Timeline' folder in the current directory, so there is no file to find.
+Show what has changed in your configuration since a moment you choose -- today, this week, this month, everything kept, or a specific date. Every configuration you load is kept, compressed, in the 'MapTasker_Timeline' folder inside MapTasker's own folder, so there is no file to find.
 
 <a id="cmd-restore-from-history"></a>
 ### Restore From History
@@ -1323,7 +1323,7 @@ Keep a Task Stepper run as a named test, and run every test again after each edi
 * Step a Task with the values it starts with and press Save As Test: you choose the name, which of the variables the Task set to keep, whether to keep what it showed, said and sent (the text of each Flash, notification and web request, with the variables filled in), and whether to keep the route it took (off by default, because it also fails when an action is added above a branch).
 * Task Tests lists every saved test and runs them all when it opens; a test that no longer passes says in words what moved -- a variable that is now a different value, an action that no longer happens or has changed.
 * Keep New Result saves what the Task does now in the test's place, for a change you meant, and Delete All removes every test listed, after asking.
-* Tests are found by the Task's name and kept in MapTasker_TaskTests.json in the current directory.
+* Tests are found by the Task's name and kept in MapTasker_TaskTests.json in MapTasker's own folder.
 * A test of a Task that reads a global variable uses the value the backup holds, so it also notices when that moves.
 * Nothing is run on your phone.
 

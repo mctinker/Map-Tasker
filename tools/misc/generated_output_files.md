@@ -2,9 +2,14 @@
 
 The files MapTasker writes, and what each one is for.  XML files are not listed.
 
-'Current folder' is the folder MapTasker was started from.  'Settings folder' is the
-one the operating system sets aside for this user's settings: `Library/Application
-Support` on macOS, `APPDATA` on Windows, `XDG_CONFIG_HOME` or `.config` on Linux.
+'Settings folder' is MapTasker's own folder, where it keeps what it remembers between runs: the
+settings, notes, caches, history and run count.  It is the one the operating system sets aside for
+this user's settings -- `Library/Application Support/MapTasker` on macOS, `%APPDATA%\MapTasker` on
+Windows, `$XDG_CONFIG_HOME/MapTasker` or `~/.config/MapTasker` on Linux -- wherever MapTasker is
+started from, unless the `MAPTASKER_HOME` environment variable names another folder (for a copy on a
+USB stick, say, or a second set of settings).  A file an earlier version left in the folder MapTasker
+was started from is moved there the first time it is needed, and never over one that is already there.
+'Current folder' is the folder MapTasker was started from.
 'Output folder' is the one set by the Output Folder setting, `Documents/MapTasker` unless
 you have chosen another.
 
@@ -42,7 +47,6 @@ One per command that saves its results.  Each is stamped with the date and time 
 | `MapTasker_Monitor.txt` | Output folder | 'Live Run Monitor' > Save Log | What the Live Run Monitor saw on the device: each Profile that became active or inactive and each Task that started or finished, with the time to the millisecond. |
 | `MapTasker_NamingRules_date_time.txt` | Output folder | 'Naming Rules' > Save Report | Every place the loaded file breaks the naming and structure rules you set -- names missing their prefix, default names left in, Tasks with unlabelled actions, Tasks that are too long -- with the new name where one can be offered. |
 | `MapTasker_NewPhone_Checklist_date_time.txt` | Output folder | 'New-Phone Checklist' > Save Report | What is left to set up on a new phone after restoring the backup -- plugins and apps to install, special access to grant, global variables to enter and Profiles to enable -- with what has been ticked off. |
-| `MapTasker_Notes.json` | Current folder | -- | The user's own notes and tags on Projects, Profiles and Tasks -- see objnotes.py.  Kept in the current directory, beside the settings and the Task tests, and never in the backup, so that Tasker never sees them. |
 | `MapTasker_Outbound_date_time.txt` | Current folder | -- | The inventory of everything the configuration reaches outside itself with -- see outbound.py. |
 | `MapTasker_PluginRetirement_date_time.txt` | Output folder | 'Plugin Retirement Advisor' > Save Report | The plugins the loaded file uses that Tasker now does itself, the built-in that takes over from each and since which Tasker version, and where the plugin is used. |
 | `MapTasker_ProjectDependencies_date_time.txt` | Output folder | 'Project Dependencies' > Save Report | Which Projects use Tasks, Scenes and global variables that live in other Projects, with every place that uses each, and what deleting each Project would leave dangling. |
@@ -51,7 +55,6 @@ One per command that saves its results.  Each is stamped with the date and time 
 | `MapTasker_Resources_date_time.txt` | Output folder | 'Missing Resources' > Save Report | The files, folders, images, sounds, Scenes and apps the configuration uses that the device did not have, with every place that uses each. |
 | `MapTasker_TaskerNet_date_time.txt` | Output folder | 'TaskerNet Updates' > 'Save Report' | What the author of a TaskerNet share changed since the version you have, and how your copy compares with the published one. |
 | `MapTasker_TaskFlow_date_time.txt` | Output folder | 'Task Flow' | Every Task's If/Else/For/Goto structure, linted. |
-| `MapTasker_TaskTests.json` | Current folder | -- | The Task test cases the user has saved -- see taskcases.py.  Kept in the current directory, beside the settings. |
 | `MapTasker_TaskTests.txt` | Current folder | -- | The saved report of a run of them. |
 | `MapTasker_Timeline_date_time.txt` | Output folder | 'Timeline' | What has changed in your own configuration since an earlier snapshot.  It is the comparison report under another name, so that 'what changed since Tuesday' does not land on top of a comparison of two separate files. |
 | `MapTasker_Trend_date_time.txt` | Current folder | -- | _Not yet described -- see build_generated_files_doc.py._ |
@@ -66,16 +69,18 @@ What MapTasker carries from one run to the next.  Deleting any of these costs yo
 | File | Written to | Produced by | What it holds |
 | :--- | :--- | :--- | :--- |
 | `.maptasker.pkl` | Current folder | Older versions only | Where the AI API keys used to be kept.  It is no longer written; a leftover one is moved into the system password store and removed.  Hidden. |
-| `.maptasker_changelog.txt` | Current folder | The version check | The change log fetched for a newer version, kept so it can be shown without fetching it again.  Hidden. |
-| `.maptasker_last_run.txt` | Current folder | Every run | The date of the last run, so that a once-a-day check happens once a day.  Hidden. |
-| `.MapTasker_RunCount.txt` | Current folder | Every run | How many times MapTasker has been run.  Hidden. |
+| `.maptasker_changelog.txt` | Settings folder | The version check | The change log fetched for a newer version, kept so it can be shown without fetching it again.  Hidden. |
+| `.maptasker_last_run.txt` | Settings folder | Every run | The date of the last run, so that a once-a-day check happens once a day.  Hidden. |
+| `.MapTasker_RunCount.txt` | Settings folder | Every run | How many times MapTasker has been run.  Hidden. |
 | `.MapTasker_Settings.pkl` | Current folder | Older versions only | A second settings file that never held anything.  It is no longer written, and a leftover one is deleted unopened.  Hidden. |
 | `MapTasker_API_Keys.json` | Settings folder | Saving an AI API key | Only written on a machine with no system password store.  Otherwise the keys go to the Keychain on macOS, Credential Manager on Windows, and GNOME Keyring or KWallet on Linux, and this file is never created. |
-| `MapTasker_Apps.json` | Current folder | 'App not listed?' | The Application list fetched from the device, kept between runs and keyed by device.  Nothing is lost if you delete it; it is fetched again. |
-| `MapTasker_NamingRules.json` | Current folder | 'Naming Rules' > Check | The naming and structure rules you set, kept beside the settings and never in the backup. |
-| `MapTasker_NewPhone.json` | Current folder | 'New-Phone Checklist' ticks | Which items of the New-Phone Checklist you have ticked off, kept between runs.  Never part of the backup.  Delete it, or use Clear ticks, to start the next phone. |
-| `MapTasker_Resources.json` | Current folder | 'Missing Resources' | What the last check of the device found, per device, so the Health Check can report it without going to the phone.  Nothing is lost if you delete it; the check is run again. |
-| `MapTasker_Settings.toml` | Current folder | Every run | Your saved program settings.  You can edit it, but do not change a field's format -- an integer turned into a text string, say.  Incorrect values are ignored. |
+| `MapTasker_Apps.json` | Settings folder | 'App not listed?' | The Application list fetched from the device, kept between runs and keyed by device.  Nothing is lost if you delete it; it is fetched again. |
+| `MapTasker_NamingRules.json` | Settings folder | 'Naming Rules' > Check | The naming and structure rules you set, kept beside the settings and never in the backup. |
+| `MapTasker_NewPhone.json` | Settings folder | 'New-Phone Checklist' ticks | Which items of the New-Phone Checklist you have ticked off, kept between runs.  Never part of the backup.  Delete it, or use Clear ticks, to start the next phone. |
+| `MapTasker_Notes.json` | Settings folder | 'Notes' on a Project, Profile or Task | Your own notes and tags on Projects, Profiles and Tasks.  Never part of the backup, so Tasker never sees them. |
+| `MapTasker_Resources.json` | Settings folder | 'Missing Resources' | What the last check of the device found, per device, so the Health Check can report it without going to the phone.  Nothing is lost if you delete it; the check is run again. |
+| `MapTasker_Settings.toml` | Settings folder | Every run | Your saved program settings.  You can edit it, but do not change a field's format -- an integer turned into a text string, say.  Incorrect values are ignored. |
+| `MapTasker_TaskTests.json` | Settings folder | 'Task Tests' | The Task test cases you have saved, found again by the Task's name.  Never part of the backup. |
 | `taskernet_catalogue.json` | Inside 'MapTasker_Timeline' | 'TaskerNet Updates' > 'Find Links' | TaskerNet's public listing of shares, kept for a week so that finding links does not read the whole listing again each time.  Delete it and it is fetched again. |
 | `taskernet_links.json` | Inside 'MapTasker_Timeline' | 'TaskerNet Updates' | Which TaskerNet share each linked Project, Profile, Task or Scene came from, and the version of it you have.  Only the share's address is kept, never your configuration.  Delete it and the links are lost; they can be made again. |
 
@@ -86,7 +91,7 @@ Made by MapTasker where they are needed, and recreated if you delete them.
 | File | Written to | Produced by | What it holds |
 | :--- | :--- | :--- | :--- |
 | `MapTasker_Backups` | Beside the file being saved | Any save that would overwrite a file | A copy of a file taken just before a save would overwrite it, with only the ten newest kept per file.  Nothing is copied if there is nothing at the target path.  Old copies are removed for you, and you can delete single copies or the whole folder at any time without breaking anything -- it is recreated the next time a save needs it. |
-| `MapTasker_Timeline` | Current folder | 'Timeline' | The history of your configuration, used to track what has changed.  The thirty most recent differing configurations are kept, each one compressed. |
+| `MapTasker_Timeline` | Settings folder | 'Timeline' | The history of your configuration, used to track what has changed.  The thirty most recent differing configurations are kept, each one compressed. |
 | `taskernet_baselines` | Inside 'MapTasker_Timeline' | 'TaskerNet Updates' | A compressed copy of each linked share as its author published it, kept as the version you have so that the next update can say what the author changed. |
 
 ## Android
@@ -103,7 +108,7 @@ Only written when something is being looked into.
 
 | File | Written to | Produced by | What it holds |
 | :--- | :--- | :--- | :--- |
-| `.maptasker_error.txt` | Current folder | A failed parse | How a parse failed, written so the window that asked for it can report the error rather than lose it.  Hidden, and removed once it has been read. |
+| `.maptasker_error.txt` | Settings folder | A failed parse | How a parse failed, written so the window that asked for it can report the error rather than lose it.  Hidden, and removed once it has been read. |
 | `buildit.log` | Current folder | The '-debug' runtime option | The messages from checking Tasker's state and event codes against its own list.  Only written with '-debug', and added to rather than replaced. |
 | `maptasker_debug.log` | Current folder | The '-debug' runtime option | A trace log for program debugging.  It is only created with '-debug', and a runtime error tells you to look here. |
 | `trace_log.txt` | Current folder | A developer's trace | A line-by-line trace of the program running.  Nothing in a normal run writes it: it exists only when the trace hook in the source is switched on by hand, and it is cleared each time MapTasker starts. |

@@ -26,7 +26,6 @@ import io
 import json
 import os
 import pickle
-import sys
 import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING, NoReturn, cast
@@ -34,6 +33,7 @@ from typing import TYPE_CHECKING, NoReturn, cast
 import keyring
 from keyring.errors import KeyringError, PasswordDeleteError
 
+from maptasker.src.core import userhome
 from maptasker.src.core.sysconst import API_KEYS_FILE, LEGACY_KEYFILE, logger
 
 if TYPE_CHECKING:
@@ -67,15 +67,10 @@ def config_directory() -> Path:
     Return MapTasker's folder inside the one the operating system sets aside for this user's settings.
 
     Returns:
-        Path: the folder.  It is not created here.
+        Path: the folder.  It is not created here.  The same one the rest of MapTasker's own files are
+            kept in (userhome), MAPTASKER_HOME included.
     """
-    if sys.platform == "win32":
-        base = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming")
-    elif sys.platform == "darwin":
-        base = Path.home() / "Library" / "Application Support"
-    else:
-        base = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-    return base / "MapTasker"
+    return userhome.configured_directory()
 
 
 def fallback_file() -> Path:

@@ -34,20 +34,19 @@
 # What a rename does to the rest of the configuration is namefix's, not this module's;     #
 # this one only reads.                                                                     #
 #                                                                                        #
-# The rules live beside the settings, in the current directory, and never in the backup,   #
+# The rules live beside the settings, in MapTasker's own folder (userhome), and never in the backup,   #
 # like the notes and the Task tests.                                                       #
 #                                                                                        #
 # MIT License   Refer to https://opensource.org/license/mit                               #
 from __future__ import annotations
 
 import json
-import os
 import re
 import textwrap
 from dataclasses import asdict, dataclass, field, fields
 from typing import TYPE_CHECKING, Any, cast
 
-from maptasker.src.core import clock
+from maptasker.src.core import clock, userhome
 from maptasker.src.core.mapjump import PROFILE, SCENE, TASK, Row, Target, actions_in_map_order, text_report
 from maptasker.src.core.maputils import append_to_filename
 from maptasker.src.core.outdir import output_path
@@ -146,8 +145,8 @@ class Rules:
 
 
 def rules_path() -> str:
-    """Where the rules are kept -- in the current directory, beside the settings."""
-    return os.path.join(os.getcwd(), NAMING_RULES_FILE)
+    """Where the rules are kept -- in MapTasker's own folder (userhome), beside the settings."""
+    return str(userhome.user_path(NAMING_RULES_FILE))
 
 
 def _number(value: object) -> int:

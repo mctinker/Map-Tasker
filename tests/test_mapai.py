@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING, Any
 
 import httpx
 import pytest
-from maptasker.src.core import console
+from maptasker.src.core import console, userhome
 from maptasker.src.core.initparg import initialize_runtime_arguments
 from maptasker.src.core.mtexcept import MapTaskerError
 from maptasker.src.core.primitem import RunState
@@ -50,7 +50,7 @@ def state(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> RunState:
 
 
 def _error_text(tmp_path: Path) -> str:
-    return (tmp_path / ERROR_FILE).read_text(encoding="utf-8")
+    return userhome.hand_off_path(ERROR_FILE).read_text(encoding="utf-8")
 
 
 @pytest.fixture

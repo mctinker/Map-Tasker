@@ -13,7 +13,7 @@ import time
 import httpx
 from nicegui import run
 
-from maptasker.src.core import console
+from maptasker.src.core import console, userhome
 from maptasker.src.core.aiutils import OLLAMA_DOWNLOAD_URL, get_api_key, ollama_errors, prepare_ollama_model
 from maptasker.src.core.maputil2 import translate_string
 from maptasker.src.core.maputil3 import AI_EXTRA_INSTALL_COMMAND, AiClient, import_optional
@@ -256,7 +256,7 @@ def process_error(error: str, ai_object: str, item: str, state: RunState) -> Non
 
     # Write the error to the error file, which will be read in by guiutils and displayed in GUI text box.
     # Note: "Ai Response" must be a part of the message for it to be recognized by guiutils.
-    with open(ERROR_FILE, "w", encoding="utf-8") as error_file:
+    with open(userhome.hand_off_path(ERROR_FILE), "w", encoding="utf-8") as error_file:
         error_file.write(
             f"'{state.program_arguments.ai_name} AI Response using model {state.program_arguments.ai_model} for {ai_object} {item}:\n\n{output_error}",
         )
@@ -398,7 +398,7 @@ def process_ai_query_and_response(
         # logged so that a bug in the response handling does not pass for a provider error.
         logger.exception("The %s request failed", name)
         error_message = handle_ai_error(e, state=state)  # Pass the exception object directly
-        with open(ERROR_FILE, "w", encoding="utf-8") as response_file:
+        with open(userhome.hand_off_path(ERROR_FILE), "w", encoding="utf-8") as response_file:
             response_file.write(error_message)
 
 

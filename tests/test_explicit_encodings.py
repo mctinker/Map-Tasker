@@ -32,7 +32,14 @@ def _run_checked(script: str, tmp_path: Path) -> subprocess.CompletedProcess[str
         warnings.filterwarnings("error", category=EncodingWarning, module=r"maptasker\\..*")
         """,
     )
-    env = {"PYTHONPATH": str(_PROJECT_ROOT), "PATH": "", "PYTHONIOENCODING": "utf-8"}
+    # MapTasker's folder is the test's own: the clean environment has no MAPTASKER_HOME, and a script that writes
+    # the run count would then write the real user's.
+    env = {
+        "PYTHONPATH": str(_PROJECT_ROOT),
+        "PATH": "",
+        "PYTHONIOENCODING": "utf-8",
+        "MAPTASKER_HOME": str(tmp_path / "maptasker-home"),
+    }
     # Windows cannot initialise Winsock (so "import asyncio" fails) without SYSTEMROOT.
     if "SYSTEMROOT" in os.environ:
         env["SYSTEMROOT"] = os.environ["SYSTEMROOT"]

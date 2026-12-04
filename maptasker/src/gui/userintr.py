@@ -303,6 +303,7 @@ class MyGui:
     health_check_button: ui.button
     indent_option: ui.select
     language_label: ui.label
+    user_home_label: ui.label
     language_optionmenu: ui.select
     list_unnamed_items_checkbox: ui.checkbox
     notify_timeout_optionmenu: ui.select

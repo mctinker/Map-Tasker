@@ -26,10 +26,9 @@
 from __future__ import annotations
 
 import json
-import os
 from typing import Any, cast
 
-from maptasker.src.core import clock
+from maptasker.src.core import clock, userhome
 from maptasker.src.core.sysconst import RESOURCES_CACHE_FILE, logger
 
 # (kind, value) -- what was asked about.
@@ -39,8 +38,8 @@ Answers = dict[str, tuple[str, dict[Question, bool]]]
 
 
 def cache_path() -> str:
-    """Where the answers are kept -- beside MapTasker_Apps.json, in the current directory."""
-    return os.path.join(os.getcwd(), RESOURCES_CACHE_FILE)
+    """Where the answers are kept -- beside MapTasker_Apps.json, in MapTasker's own folder (userhome)."""
+    return str(userhome.user_path(RESOURCES_CACHE_FILE))
 
 
 def _read() -> dict[str, Any]:

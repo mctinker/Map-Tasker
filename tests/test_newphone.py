@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 
 import pytest
-from maptasker.src.core import appinv
+from maptasker.src.core import appinv, userhome
 from maptasker.src.core.primitem import PrimeItems
 from maptasker.src.edit import sessundo
 from maptasker.src.mapops import newphone, readiness
@@ -202,8 +202,8 @@ def test_a_damaged_ticks_file_is_kept_aside_before_it_is_written_over(tmp_path: 
     assert json.loads(where.read_text(encoding="utf-8"))["ticked"] == []
 
 
-def test_the_ticks_file_lives_in_the_current_directory(tmp_path: Path) -> None:
-    assert Path(newphone.ticks_path()).parent == tmp_path
+def test_the_ticks_file_lives_in_maptaskers_own_folder() -> None:
+    assert Path(newphone.ticks_path()).parent == userhome.home_directory()
 
 
 def test_progress_counts_only_what_is_in_the_list() -> None:

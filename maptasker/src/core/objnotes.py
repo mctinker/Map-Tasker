@@ -11,7 +11,7 @@
 #                                                                                        #
 # WHERE THEY LIVE                                                                           #
 #                                                                                        #
-# In MapTasker_Notes.json in the current directory, beside the settings and the Task tests -- plain JSON that can be   #
+# In MapTasker_Notes.json in MapTasker's own folder (userhome), beside the settings and the Task tests -- plain JSON that can be   #
 # read, edited and put under version control.  NEVER IN THE BACKUP: Tasker has no field for one, and a backup MapTasker  #
 # wrote with notes folded into it would carry them onto the phone and into anything shared from it.  Because they are    #
 # outside the backup they are also outside Undo, which undoes edits to the configuration, and a Map built from a        #
@@ -40,7 +40,7 @@ import shutil
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, cast
 
-from maptasker.src.core import clock
+from maptasker.src.core import clock, userhome
 from maptasker.src.core.mapjump import PROFILE, PROJECT, TASK
 from maptasker.src.core.sysconst import NOTES_FILE, UNNAMED_ITEM, logger
 
@@ -222,8 +222,8 @@ def in_file(note: Note, state: RunState) -> bool:
 # Keeping them.
 # ##################################################################################
 def book_path() -> str:
-    """Where the notes are kept -- in the current directory, beside the settings."""
-    return os.path.join(os.getcwd(), NOTES_FILE)
+    """Where the notes are kept -- in MapTasker's own folder (userhome), beside the settings."""
+    return str(userhome.user_path(NOTES_FILE))
 
 
 def _note_from(data: object) -> Note | None:

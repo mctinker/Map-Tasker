@@ -10,7 +10,7 @@ import sys
 from json import dumps, loads
 from pathlib import Path
 
-from maptasker.src.core import console
+from maptasker.src.core import console, userhome
 from maptasker.src.core.colrmode import set_color_mode
 from maptasker.src.core.config import DARK_MODE, GUI
 from maptasker.src.core.maputil2 import translate_string
@@ -37,8 +37,8 @@ def read_counter() -> int:
         Returns: the count of the number of times the program has been called
     """
     try:
-        with open(COUNTER_FILE, encoding="utf-8") as f:
-            return loads(f.read()) + 1 if Path.exists(Path(COUNTER_FILE).resolve()) else 0
+        with open(userhome.user_path(COUNTER_FILE), encoding="utf-8") as f:
+            return loads(f.read()) + 1
     except FileNotFoundError:
         return 0
 
@@ -50,8 +50,11 @@ def write_counter() -> None:
         Parameters: none
         Returns: none
     """
-    with open(COUNTER_FILE, "w", encoding="utf-8") as f:
-        f.write(dumps(run_counter))
+    try:
+        with open(userhome.user_path(COUNTER_FILE), "w", encoding="utf-8") as f:
+            f.write(dumps(run_counter))
+    except OSError as error:  # Nothing worth failing the exit over: the count is only a hint at a first run.
+        logger.warning(f"The run count could not be saved: {error}")
 
 
 run_counter = read_counter()

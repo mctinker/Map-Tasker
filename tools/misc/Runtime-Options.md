@@ -117,7 +117,7 @@ Where an option is for one report only, its description says which.
 | `-file` | `FILE` |  | the Tasker backup to use: a file, or a folder to use the newest .xml in (-trend: only its name is used, to follow the backups of that file) |
 | `-project` | `PROJECT` |  | -trend, -text: look at this Project alone, not the whole configuration (-text apply: write that Project as a .prj.xml, ready to share) |
 | `-outdir` | `OUTDIR` |  | the folder to write files into (see -save and -export) |
-| `-history_dir` | `HISTORY_DIR` |  | the folder holding the history, if not MapTasker_Timeline here |
+| `-history_dir` | `HISTORY_DIR` |  | the folder holding the history, if not MapTasker_Timeline in MapTasker's own folder |
 | `-save` |  |  | also save the report as a file, as the window does |
 | `-fail_on` | `{error,warning,never}` | `error` | -healthcheck: which findings exit with 10 (default: error) |
 | `-format` | `{md,json,pdf}` | `md` | -export: the format to write (default: md) |

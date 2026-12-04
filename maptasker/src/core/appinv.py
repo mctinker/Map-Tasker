@@ -56,7 +56,7 @@ if TYPE_CHECKING:
 
     from maptasker.src.core.primitem import RunState
 
-from maptasker.src.core import caches, clock
+from maptasker.src.core import caches, clock, userhome
 from maptasker.src.core.editcommon import set_child_text as _set_child_text
 from maptasker.src.core.sysconst import APPS_CACHE_FILE, logger
 
@@ -581,10 +581,10 @@ def _merged_with_device_icons(harvested: list[IconRef]) -> list[IconRef]:
 
 
 def cache_path() -> str:
-    """Where the fetched lists are kept -- beside MapTasker_Settings.toml, in the current
-    directory, which is where getputer.save_restore_args writes that one too.
+    """Where the fetched lists are kept -- beside MapTasker_Settings.toml, in MapTasker's own
+    folder (userhome), which is where getputer.save_restore_args writes that one too.
     """
-    return os.path.join(os.getcwd(), APPS_CACHE_FILE)
+    return str(userhome.user_path(APPS_CACHE_FILE))
 
 
 # The cache file as read: JSON from disk, so nothing in it is taken on trust (see the isinstance checks below).

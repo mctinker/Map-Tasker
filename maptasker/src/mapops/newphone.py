@@ -29,7 +29,7 @@
 #                                                                                        #
 # WHERE THE TICKS LIVE                                                                    #
 #                                                                                        #
-# In MapTasker_NewPhone.json in the current directory, beside the notes and the settings --   #
+# In MapTasker_NewPhone.json in MapTasker's own folder (userhome), beside the notes and the settings --   #
 # never in the backup, which Tasker would carry onto the phone.  Each tick is a key naming     #
 # the thing ("plugin:com.joaomgcd.autoshare", "profile:Morning"), so it survives reloading the  #
 # file and a re-fetch of the phone's app list, and is not tied to one backup: a migration is a   #
@@ -52,7 +52,7 @@ import shutil
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, cast
 
-from maptasker.src.core import appinv, clock
+from maptasker.src.core import appinv, clock, userhome
 from maptasker.src.core.maputils import append_to_filename
 from maptasker.src.core.outdir import output_path
 from maptasker.src.core.sysconst import NEWPHONE_FILE, NEWPHONE_REPORT_FILE, logger
@@ -299,8 +299,8 @@ class TickBook:
 
 
 def ticks_path() -> str:
-    """Where the ticks are kept -- in the current directory, beside the notes."""
-    return os.path.join(os.getcwd(), NEWPHONE_FILE)
+    """Where the ticks are kept -- in MapTasker's own folder (userhome), beside the notes."""
+    return str(userhome.user_path(NEWPHONE_FILE))
 
 
 def load_ticks(file_path: str | None = None) -> TickBook:

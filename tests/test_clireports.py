@@ -22,7 +22,7 @@ from typing import Any
 
 import pytest
 from maptasker.src import clireports
-from maptasker.src.core import reportflags, timeline
+from maptasker.src.core import reportflags, timeline, userhome
 from maptasker.src.core.primitem import PrimeItems, PrimeItemsReset
 from maptasker.src.core.sysconst import ARGUMENTS_FILE, ERROR_FILE
 
@@ -380,7 +380,7 @@ def test_export_never_opens_a_browser(tmp_path: Path, monkeypatch: pytest.Monkey
 
 
 def test_export_leaves_the_users_settings_file_alone(tmp_path: Path) -> None:
-    settings = tmp_path / ARGUMENTS_FILE
+    settings = userhome.home_directory() / ARGUMENTS_FILE
     settings.write_text("[program_arguments]\ndisplay_detail_level = 2\n", encoding="utf-8")
     before = settings.read_bytes()
 
@@ -393,7 +393,7 @@ def test_a_run_with_no_settings_file_does_not_create_one(tmp_path: Path) -> None
     _run("-export", "map", "-file", str(_backup(tmp_path)), "-outdir", str(tmp_path))
     _run("-healthcheck", "-file", str(_backup(tmp_path)))
 
-    assert not (tmp_path / ARGUMENTS_FILE).exists()
+    assert not (userhome.home_directory() / ARGUMENTS_FILE).exists()
 
 
 # ##################################################################################
@@ -441,7 +441,9 @@ def test_the_history_folder_override_does_not_outlive_the_run(tmp_path: Path) ->
     _run("-healthcheck", "-file", str(_backup(tmp_path)), "-history_dir", str(tmp_path / "elsewhere"))
     _run("-healthcheck", "-file", str(_backup(tmp_path, "later.xml", renamed="Remind Me 2")))
 
-    assert list((tmp_path / timeline.HISTORY_FOLDER).glob("*.xml.gz")), "the next run kept using the last run's folder"
+    assert list((userhome.home_directory() / timeline.HISTORY_FOLDER).glob("*.xml.gz")), (
+        "the next run kept using the last run's folder"
+    )
 
 
 def test_watch_once_records_the_newest_backup_and_exits_0(tmp_path: Path, capsys: pytest.CaptureFixture) -> None:

@@ -1139,6 +1139,10 @@ class SettingsEventHandlers(HandlerGroup):
                         .style(f"font-family: {font_name}; font-size: 14px;")
                         .classes("text-gray-500 italic ml-4")
                     )
+                    # The User Home label is the last thing on the line, at its right end.
+                    home_label = getattr(gui, "user_home_label", None)
+                    if home_label is not None:
+                        home_label.move(toolbar)
 
     async def profiles_per_line_event(self, profiles_per_line: int) -> None:
         """Sets gui.profiles_per_line to the newly selected value and regenerates/redisplays

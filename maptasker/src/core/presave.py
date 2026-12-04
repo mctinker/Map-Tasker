@@ -55,7 +55,7 @@ import re
 import shutil
 from pathlib import Path
 
-from maptasker.src.core import clock
+from maptasker.src.core import clock, userhome
 from maptasker.src.core.sysconst import ILLEGAL_IN_FILENAME, logger
 
 # The folder safety copies go in, created next to whatever is being overwritten so a copy
@@ -177,7 +177,7 @@ def backup_local_file(output_path: str) -> tuple[bool, str]:
 
 def save_android_safety_copy(device_path: str, content: bytes) -> tuple[bool, str]:
     """Keep the bytes that were at `device_path` on the Android device, before a Save To
-    Android overwrites them, in MapTasker_Backups in the current directory.
+    Android overwrites them, in MapTasker_Backups in MapTasker's own folder (userhome).
 
     The copy is kept on this computer rather than beside the original on the device.  That
     is the whole point: the device has no versioning, no undo and no file manager the user
@@ -202,7 +202,7 @@ def save_android_safety_copy(device_path: str, content: bytes) -> tuple[bool, st
     if not device_path or not content:
         return True, ""
 
-    folder = _backup_folder(Path.cwd())
+    folder = _backup_folder(userhome.home_directory())
     if folder is None:
         return False, f"could not create the {BACKUP_FOLDER} folder"
 

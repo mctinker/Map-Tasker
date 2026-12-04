@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any, TextIO, cast
 
 from nicegui import run, ui
 
-from maptasker.src.core import clock, console
+from maptasker.src.core import clock, console, userhome
 
 # Keep your existing logic imports (e.g., from maptasker.src.core.aiutils import ...)
 from maptasker.src.core.aiutils import (
@@ -1165,8 +1165,8 @@ def display_error_file_and_ai_response(self: "MyGui | WindowOwner") -> None:
             gui.display_ai_response(analysis_response)
 
     # See if we have any error messages from the AI analysis.
-    elif os.path.isfile(ERROR_FILE):
-        with open(ERROR_FILE, encoding="utf-8", errors="replace") as error_file:
+    elif os.path.isfile(error_path := userhome.hand_off_path(ERROR_FILE)):
+        with open(error_path, encoding="utf-8", errors="replace") as error_file:
             error_msg = error_file.read()
 
             # Some other message.  Just display it in the message box and break it up if needed.
@@ -1179,10 +1179,12 @@ def display_error_file_and_ai_response(self: "MyGui | WindowOwner") -> None:
 
     # Get rid of any error message so we don't display it again.
     try:
-        os.remove(ERROR_FILE)
+        os.remove(userhome.hand_off_path(ERROR_FILE))
     except PermissionError:
         # If the error file is locked up by us, then just rename the file.
-        console.error(f"Unable to delete the error file: {ERROR_FILE}.  You must delete it manually!")
+        console.error(
+            f"Unable to delete the error file: {userhome.hand_off_path(ERROR_FILE)}.  You must delete it manually!"
+        )
     except FileNotFoundError:
         pass
 
@@ -1205,7 +1207,7 @@ def create_changelog() -> None:
     # Windows' default cp1252 cannot encode, and an unhandled UnicodeEncodeError here
     # kills the upgrade before it can restart the program.
     try:
-        with open(CHANGELOG_FILE, "w", encoding="utf-8") as changelog_file:
+        with open(userhome.hand_off_path(CHANGELOG_FILE), "w", encoding="utf-8") as changelog_file:
             for change in changes:
                 changelog_file.write(f"{change}\n")
     except OSError as e:
@@ -1288,11 +1290,11 @@ def check_for_changelog(self: "MyGui") -> None:
     # # TODO END Test
 
     self.message = "\n\n"
-    if os.path.isfile(CHANGELOG_FILE):
-        with open(CHANGELOG_FILE, encoding="utf-8", errors="replace") as changelog_file:
+    if os.path.isfile(changelog_path := userhome.hand_off_path(CHANGELOG_FILE)):
+        with open(changelog_path, encoding="utf-8", errors="replace") as changelog_file:
             for line in changelog_file:
                 self.message = f"{self.message}{line}"
-        os.remove(CHANGELOG_FILE)
+        os.remove(changelog_path)
 
 
 # Get Pypi version and return True if it is newer than our current version.
@@ -1387,24 +1389,31 @@ async def _show_upgrade_if_newer(self: "MyGui") -> None:
 def is_first_run_today(filename: str = ".maptasker_last_run.txt") -> bool:
     """Checks if this is the first time the function has been executed today.
 
-    Saves the current date to a file. If the file doesn't exist or contains
-    a older date, it returns True. Otherwise, it returns False.
+    Saves the current date to a file in MapTasker's own folder (userhome), so that starting MapTasker from another
+    folder does not make it a first run again.  If the file doesn't exist or contains
+    a older date, it returns True. Otherwise, it returns False.  A file that cannot be read or written is not an
+    error: the check is only a convenience, so it goes ahead and says True.
     """
     # 1. Get today's date as a string (YYYY-MM-DD)
     today_str = str(clock.now().date())
+    marker = userhome.user_path(filename)
 
     # 2. Check if the tracking file exists
-    if os.path.exists(filename):
-        with open(filename, encoding="utf-8") as file:
-            last_run_str = file.read().strip()
+    try:
+        last_run_str = marker.read_text(encoding="utf-8").strip() if marker.exists() else ""
+    except OSError as error:
+        logger.warning(f"The last-run marker {marker} could not be read: {error}")
+        last_run_str = ""
 
-        # If the date in the file matches today, it's NOT the first run
-        if last_run_str == today_str:
-            return False
+    # If the date in the file matches today, it's NOT the first run
+    if last_run_str == today_str:
+        return False
 
     # 3. If file doesn't exist OR the date is old, update the file and return True
-    with open(filename, "w", encoding="utf-8") as file:
-        file.write(today_str)
+    try:
+        marker.write_text(today_str, encoding="utf-8")
+    except OSError as error:
+        logger.warning(f"The last-run marker {marker} could not be written: {error}")
 
     return True
 

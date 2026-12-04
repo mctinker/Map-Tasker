@@ -6,7 +6,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING
 
-from maptasker.src.core import console
+from maptasker.src.core import console, userhome
 from maptasker.src.core.sysconst import ERROR_FILE, Colors, logger
 
 if TYPE_CHECKING:
@@ -48,7 +48,7 @@ def record_error(error: MapTaskerError, state: RunState) -> int:
 
     if state.program_arguments and state.program_arguments.gui:
         # Written for userintr, to display on entry or on a rerun.
-        with open(ERROR_FILE, "w", encoding="utf-8") as error_file:
+        with open(userhome.hand_off_path(ERROR_FILE), "w", encoding="utf-8") as error_file:
             error_file.write(f"{message}\n")
             if error.show_code:
                 error_file.write(f"{code}\n")

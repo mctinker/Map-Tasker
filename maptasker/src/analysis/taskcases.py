@@ -42,12 +42,11 @@ from __future__ import annotations
 
 import difflib
 import json
-import os
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, cast
 
 from maptasker.src.analysis import taskstep
-from maptasker.src.core import clock
+from maptasker.src.core import clock, userhome
 from maptasker.src.core.sysconst import TASK_TESTS_FILE, logger
 
 if TYPE_CHECKING:
@@ -354,8 +353,8 @@ class CaseBook:
 
 
 def book_path() -> str:
-    """Where the cases are kept -- in the current directory, beside the settings."""
-    return os.path.join(os.getcwd(), TASK_TESTS_FILE)
+    """Where the cases are kept -- in MapTasker's own folder (userhome), beside the settings."""
+    return str(userhome.user_path(TASK_TESTS_FILE))
 
 
 def _dict(value: object) -> dict[str, Any]:

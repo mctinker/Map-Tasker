@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from maptasker.src.core import presave
+from maptasker.src.core import presave, userhome
 
 
 def test_nothing_to_copy_is_not_a_failure(tmp_path: Path) -> None:
@@ -121,7 +121,7 @@ def test_what_was_on_the_device_is_kept_under_a_name_saying_where_from(
 
     assert done
     made = Path(copy)
-    assert made.parent == tmp_path / presave.BACKUP_FOLDER
+    assert made.parent == userhome.home_directory() / presave.BACKUP_FOLDER
     assert made.name.startswith("Tasker_projects_My Project_")
     assert made.name.endswith(".prj.xml")
     assert made.read_bytes() == b"<Project/>"

@@ -74,6 +74,8 @@ HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parent.parent
 SOURCE_DIR = PROJECT_ROOT / "maptasker" / "src"
 SYSCONST = SOURCE_DIR / "core" / "sysconst.py"
+# Where the folder MapTasker keeps its own files in is decided: the name of the variable that moves it is read from there.
+USERHOME = SOURCE_DIR / "core" / "userhome.py"
 DEVICE_MODULE = SOURCE_DIR / "device" / "deviceinv.py"
 OUTPUT_PAGE = HERE / "generated_output_files.md"
 # The wiki page the above is published as: <wiki>/Generated-Output.
@@ -95,6 +97,7 @@ FILENAME_SUFFIXES = (".txt", ".html", ".json", ".toml", ".log", ".pkl", ".md", "
 
 # Where the files go.  Spelled out once here because the page repeats it in every row.
 CURRENT = "Current folder"
+# MapTasker's own folder (userhome.py): the settings, the notes, the caches, the history, the run count.
 CONFIG = "Settings folder"
 DEVICE = "Android device, 'Tasker/'"
 # The reports, views and exports go to the output folder (see 'outdir.py'): Documents/MapTasker
@@ -225,7 +228,7 @@ DESCRIPTIONS: dict[str, dict[str, str]] = {
     },
     "MapTasker_NamingRules.json": {
         "section": "Settings and remembered state",
-        "location": CURRENT,
+        "location": CONFIG,
         "produced_by": "'Naming Rules' > Check",
         "note": "The naming and structure rules you set, kept beside the settings and never in the backup.",
     },
@@ -292,25 +295,37 @@ DESCRIPTIONS: dict[str, dict[str, str]] = {
     # -- Settings and remembered state ----------------------------------------------
     "MapTasker_Settings.toml": {
         "section": "Settings and remembered state",
-        "location": CURRENT,
+        "location": CONFIG,
         "produced_by": "Every run",
         "note": "Your saved program settings.  You can edit it, but do not change a field's format -- an integer turned into a text string, say.  Incorrect values are ignored.",
     },
     "MapTasker_Apps.json": {
         "section": "Settings and remembered state",
-        "location": CURRENT,
+        "location": CONFIG,
         "produced_by": "'App not listed?'",
         "note": "The Application list fetched from the device, kept between runs and keyed by device.  Nothing is lost if you delete it; it is fetched again.",
     },
+    "MapTasker_Notes.json": {
+        "section": "Settings and remembered state",
+        "location": CONFIG,
+        "produced_by": "'Notes' on a Project, Profile or Task",
+        "note": "Your own notes and tags on Projects, Profiles and Tasks.  Never part of the backup, so Tasker never sees them.",
+    },
+    "MapTasker_TaskTests.json": {
+        "section": "Settings and remembered state",
+        "location": CONFIG,
+        "produced_by": "'Task Tests'",
+        "note": "The Task test cases you have saved, found again by the Task's name.  Never part of the backup.",
+    },
     "MapTasker_NewPhone.json": {
         "section": "Settings and remembered state",
-        "location": CURRENT,
+        "location": CONFIG,
         "produced_by": "'New-Phone Checklist' ticks",
         "note": "Which items of the New-Phone Checklist you have ticked off, kept between runs.  Never part of the backup.  Delete it, or use Clear ticks, to start the next phone.",
     },
     "MapTasker_Resources.json": {
         "section": "Settings and remembered state",
-        "location": CURRENT,
+        "location": CONFIG,
         "produced_by": "'Missing Resources'",
         "note": "What the last check of the device found, per device, so the Health Check can report it without going to the phone.  Nothing is lost if you delete it; the check is run again.",
     },
@@ -322,19 +337,19 @@ DESCRIPTIONS: dict[str, dict[str, str]] = {
     },
     ".MapTasker_RunCount.txt": {
         "section": "Settings and remembered state",
-        "location": CURRENT,
+        "location": CONFIG,
         "produced_by": "Every run",
         "note": "How many times MapTasker has been run.  Hidden.",
     },
     ".maptasker_last_run.txt": {
         "section": "Settings and remembered state",
-        "location": CURRENT,
+        "location": CONFIG,
         "produced_by": "Every run",
         "note": "The date of the last run, so that a once-a-day check happens once a day.  Hidden.",
     },
     ".maptasker_changelog.txt": {
         "section": "Settings and remembered state",
-        "location": CURRENT,
+        "location": CONFIG,
         "produced_by": "The version check",
         "note": "The change log fetched for a newer version, kept so it can be shown without fetching it again.  Hidden.",
     },
@@ -371,7 +386,7 @@ DESCRIPTIONS: dict[str, dict[str, str]] = {
     },
     "MapTasker_Timeline": {
         "section": "Folders",
-        "location": CURRENT,
+        "location": CONFIG,
         "produced_by": "'Timeline'",
         "note": "The history of your configuration, used to track what has changed.  The thirty most recent differing configurations are kept, each one compressed.",
     },
@@ -439,7 +454,7 @@ DESCRIPTIONS: dict[str, dict[str, str]] = {
     },
     ".maptasker_error.txt": {
         "section": "Diagnostics",
-        "location": CURRENT,
+        "location": CONFIG,
         "produced_by": "A failed parse",
         "note": "How a parse failed, written so the window that asked for it can report the error rather than lose it.  Hidden, and removed once it has been read.",
     },
@@ -880,6 +895,23 @@ def escape(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ").strip()
 
 
+def home_variable() -> str:
+    """The name of the environment variable that moves MapTasker's own folder, read from 'userhome.py'.
+
+    Returns:
+        str: the name, or an empty string if 'userhome.py' no longer declares one.
+    """
+    for node in ast.parse(USERHOME.read_text(encoding="utf-8")).body:
+        if (
+            isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "HOME_VARIABLE" for target in node.targets)
+            and isinstance(node.value, ast.Constant)
+            and isinstance(node.value.value, str)
+        ):
+            return node.value.value
+    return ""
+
+
 def build_page(files: list[OutputFile]) -> str:
     """Write the markdown.
 
@@ -894,9 +926,14 @@ def build_page(files: list[OutputFile]) -> str:
         "",
         "The files MapTasker writes, and what each one is for.  XML files are not listed.",
         "",
-        "'Current folder' is the folder MapTasker was started from.  'Settings folder' is the",
-        "one the operating system sets aside for this user's settings: `Library/Application",
-        "Support` on macOS, `APPDATA` on Windows, `XDG_CONFIG_HOME` or `.config` on Linux.",
+        "'Settings folder' is MapTasker's own folder, where it keeps what it remembers between runs: the",
+        "settings, notes, caches, history and run count.  It is the one the operating system sets aside for",
+        "this user's settings -- `Library/Application Support/MapTasker` on macOS, `%APPDATA%\\MapTasker` on",
+        "Windows, `$XDG_CONFIG_HOME/MapTasker` or `~/.config/MapTasker` on Linux -- wherever MapTasker is",
+        f"started from, unless the `{home_variable()}` environment variable names another folder (for a copy on a",
+        "USB stick, say, or a second set of settings).  A file an earlier version left in the folder MapTasker",
+        "was started from is moved there the first time it is needed, and never over one that is already there.",
+        "'Current folder' is the folder MapTasker was started from.",
         "'Output folder' is the one set by the Output Folder setting, `Documents/MapTasker` unless",
         "you have chosen another.",
         "",

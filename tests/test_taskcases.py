@@ -18,6 +18,7 @@ from pathlib import Path
 
 import pytest
 from maptasker.src.analysis import taskcases, taskstep
+from maptasker.src.core import userhome
 from maptasker.src.core.primitem import PrimeItems
 
 from tests.shared_fixtures import _load_local
@@ -449,10 +450,10 @@ def test_a_book_that_cannot_be_written_says_why(tmp_path: Path) -> None:
     assert message
 
 
-def test_the_book_lives_in_the_current_directory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_book_lives_in_maptaskers_own_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
 
-    assert Path(taskcases.book_path()) == tmp_path / "MapTasker_TaskTests.json"
+    assert Path(taskcases.book_path()) == userhome.home_directory() / "MapTasker_TaskTests.json"
     assert taskcases.save_book(taskcases.CaseBook(cases=[taskcases.Case(name="n", task="T")])) == ""
     assert [case.name for case in taskcases.load_book()[0].cases] == ["n"]
 

@@ -7,11 +7,10 @@ in the file: written whole or not at all, read back as it was, and never lost to
 from __future__ import annotations
 
 import json
-import os
 from typing import TYPE_CHECKING
 
 import pytest
-from maptasker.src.core import objnotes
+from maptasker.src.core import objnotes, userhome
 from maptasker.src.core.mapjump import PROFILE, PROJECT, SCENE, TASK
 from maptasker.src.core.objnotes import Note, NoteBook
 from maptasker.src.core.sysconst import NOTES_FILE
@@ -263,12 +262,12 @@ def test_a_note_is_in_the_file_when_its_object_is() -> None:
 # ##################################################################################
 # The file
 # ##################################################################################
-def test_the_notes_are_kept_in_the_current_directory_beside_the_settings(
+def test_the_notes_are_kept_in_maptaskers_own_folder_beside_the_settings(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.chdir(tmp_path)
 
-    assert _REAL_BOOK_PATH() == os.path.join(os.getcwd(), NOTES_FILE)
+    assert _REAL_BOOK_PATH() == str(userhome.home_directory() / NOTES_FILE)
 
 
 def test_the_book_is_read_back_as_it_was_written(tmp_path: Path) -> None:

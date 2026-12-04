@@ -60,7 +60,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from maptasker.src.core import clock
+from maptasker.src.core import clock, userhome
 from maptasker.src.core.editcommon import sanitize_filename
 from maptasker.src.core.sysconst import logger
 
@@ -95,10 +95,9 @@ _DIGEST_LENGTH = 12
 # every load, including the one at startup.
 _CHUNK = 1 << 20
 
-# Where the history lives when it is not in the current directory: set by use_history_folder,
-# for a run that is not started from the folder the GUI is (a scheduled report, a folder watch).
-# The history is otherwise found by the current directory, so two runs started from different
-# places each keep -- and each read -- a history of their own.
+# Where the history lives when it is not in MapTasker's own folder (userhome): set by use_history_folder,
+# for a run that keeps its history somewhere else (a scheduled report, a folder watch).  The history
+# is otherwise found there whichever folder the run is started from, so every run reads and fills the same one.
 #
 # A one-item dict rather than a variable assigned with 'global': a run-level setting, not
 # something derived from the configuration, so it is not a caches.Slot either -- those are
@@ -154,9 +153,9 @@ def suppressed(state: RunState) -> Generator[None]:
 
 
 def use_history_folder(folder: str | Path | None) -> None:
-    """Keep and read the history in `folder` instead of in the current directory.
+    """Keep and read the history in `folder` instead of in MapTasker's own folder (userhome).
 
-    None goes back to the current directory.  The folder is the history itself -- what would
+    None goes back to that folder.  The folder is the history itself -- what would
     otherwise be MapTasker_Timeline -- and is made, parents and all, when the first snapshot
     is written.  For the run that is not started from where the GUI is, so that it fills and
     reads the same history the GUI does.
@@ -171,7 +170,7 @@ def _history_folder(*, create: bool) -> Path | None:
     not a load that fails.  The same reasoning as presave's -- see its module header on
     why a failed safety copy does not stop the save.
     """
-    folder = _history_override["folder"] or Path.cwd() / HISTORY_FOLDER
+    folder = _history_override["folder"] or userhome.user_path(HISTORY_FOLDER)
     if create:
         try:
             folder.mkdir(parents=True, exist_ok=True)
@@ -221,7 +220,7 @@ def snapshots() -> list[Snapshot]:
     """Every snapshot in the history, oldest first.
 
     Anything in the folder that is not one of ours is ignored rather than reported: the
-    folder is in the user's own working directory and they are entitled to put things in
+    folder is one the user can open and they are entitled to put things in
     it.  Sorted by the timestamp in the name, not by the file's own mtime, which a copy
     or a sync would rewrite.
     """

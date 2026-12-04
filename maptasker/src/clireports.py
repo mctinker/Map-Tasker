@@ -231,7 +231,9 @@ def build_parser() -> argparse.ArgumentParser:
         "(-text apply: write that Project as a .prj.xml, ready to share)",
     )
     parser.add_argument("-outdir", help="the folder to write files into (see -save and -export)")
-    parser.add_argument("-history_dir", help="the folder holding the history, if not MapTasker_Timeline here")
+    parser.add_argument(
+        "-history_dir", help="the folder holding the history, if not MapTasker_Timeline in MapTasker's own folder"
+    )
     parser.add_argument("-save", action="store_true", help="also save the report as a file, as the window does")
     parser.add_argument(
         "-fail_on",

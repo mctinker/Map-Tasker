@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
+from maptasker.src.core import userhome
 from maptasker.src.core.colrmode import set_color_mode
 from maptasker.src.core.config import DEFAULT_DISPLAY_DETAIL_LEVEL
 from maptasker.src.core.getputer import save_restore_args
@@ -70,6 +71,12 @@ async def _open_window() -> AsyncIterator[tuple[User, MyGui]]:
     finally:
         if core.app.is_started:
             await core.app.stop()
+
+
+def _container(element: ui.element) -> ui.element:
+    """The element an element was put into."""
+    assert element.parent_slot is not None
+    return element.parent_slot.parent
 
 
 def _checkbox(user: User, label: str) -> ui.checkbox:
@@ -125,6 +132,30 @@ async def test_the_window_opens_with_its_tabs_and_main_buttons(caplog: pytest.Lo
         _button(user, "Restore")
         await user.should_see("Display Options")
         assert PrimeItems.mygui is gui
+    _no_errors_logged(caplog)
+
+
+async def test_the_user_home_folder_is_on_the_file_line_at_the_right_in_the_same_type(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """'User Home: <folder>' shares the toolbar line with the current file, in the same italic grey, last."""
+    async with _open_window() as (user, gui):
+        await user.should_see(f"User Home: {userhome.home_directory()}")
+        label = gui.user_home_label
+        toolbar = gui.gui_view_toolbar
+        assert label.text == f"User Home: {userhome.home_directory()}"
+        assert _container(label) is toolbar
+        assert _container(gui.current_file) is toolbar
+        assert {"text-gray-500", "italic"} <= set(label.classes)
+        assert {"text-gray-500", "italic"} <= set(gui.current_file.classes)
+        assert "ml-auto" in label.classes
+        assert not label.style  # no font of its own: the same one the current file is shown in
+        assert list(toolbar)[-1] is label
+
+        # The font label is added to the same line later; the folder stays at the right end.
+        gui.event_handlers.settings._update_font_labels(gui, "Courier")
+        assert _container(gui.font_out_label) is toolbar
+        assert list(toolbar)[-1] is label
     _no_errors_logged(caplog)
 
 
@@ -195,7 +226,7 @@ async def test_save_settings_writes_what_the_window_shows(tmp_path: Path, caplog
 
         assert user.notify.contains("Settings saved."), user.notify.messages
 
-    assert (tmp_path / ARGUMENTS_FILE).exists()
+    assert (userhome.home_directory() / ARGUMENTS_FILE).exists()
     restored, _colors = save_restore_args({}, {}, to_save=False, state=PrimeItems)
     assert restored["italicize"] is True
     assert restored["bold"] is False

@@ -27,7 +27,7 @@ from typing import Any
 
 import pytest
 from maptasker.src.analysis import diffload, timecomp
-from maptasker.src.core import clock, timeline
+from maptasker.src.core import clock, timeline, userhome
 from maptasker.src.core.initparg import ProgramArguments
 from maptasker.src.core.mtexcept import MapTaskerError
 from maptasker.src.core.primitem import PrimeItems, RunState, initial_tasker_root_elements
@@ -108,7 +108,7 @@ def test_loading_a_file_records_it(tmp_path: Path) -> None:
     held = timeline.snapshots()
     assert len(held) == 1
     assert held[0].source == "backup.xml"
-    assert (tmp_path / timeline.HISTORY_FOLDER / held[0].path.name).is_file()
+    assert (userhome.home_directory() / timeline.HISTORY_FOLDER / held[0].path.name).is_file()
 
 
 def test_the_snapshot_holds_the_configuration_verbatim(tmp_path: Path) -> None:
@@ -255,9 +255,9 @@ def test_snapshots_are_ordered_by_their_stamp_not_their_mtime(tmp_path: Path) ->
 
 
 def test_foreign_files_in_the_folder_are_ignored(tmp_path: Path) -> None:
-    """The folder sits in the user's own working directory; they may put things in it."""
+    """The folder is one the user can open; they may put things in it."""
     _load_as_current(_write(tmp_path, "backup.xml", _LOADED_XML))
-    folder = tmp_path / timeline.HISTORY_FOLDER
+    folder = userhome.home_directory() / timeline.HISTORY_FOLDER
     (folder / "notes.txt").write_text("mine", encoding="utf-8")
     (folder / "20260909_120000__nohash.xml.gz").write_bytes(b"")
 
