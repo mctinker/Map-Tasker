@@ -29,6 +29,7 @@ from maptasker.src.analysis import (
     scopecheck,
     selftrigger,
     taskflow,
+    taskparams,
 )
 from maptasker.src.core import clock, piiscan
 from maptasker.src.core.actionc import action_codes
@@ -213,6 +214,26 @@ CATEGORIES: tuple[Category, ...] = (
         "A Profile whose own Task changes the variable, switch, clipboard or notification its condition watches.",
     ),
     Category(
+        taskparams.PARAM_UNUSED,
+        GROUP_BEHAVIOUR,
+        "A Perform Task that passes %par1 or %par2 to a Task that never reads it.",
+    ),
+    Category(
+        taskparams.PARAM_MISSING,
+        GROUP_BEHAVIOUR,
+        "A Task that reads %par1 or %par2 without testing it, called by a Perform Task that does not pass it.",
+    ),
+    Category(
+        taskparams.RETURN_UNREAD,
+        GROUP_BEHAVIOUR,
+        "A Task that returns a value that none of the Tasks calling it reads.",
+    ),
+    Category(
+        taskparams.RETURN_MISSING,
+        GROUP_BEHAVIOUR,
+        "A Perform Task that asks for a Return value from a Task that returns none.",
+    ),
+    Category(
         errcheck.IGNORED_ERROR,
         GROUP_BEHAVIOUR,
         "A web request, shell command, Perform Task or file write that carries on after a failure, with nothing reading %err.",
@@ -245,6 +266,7 @@ _PASS_TAGS = {
     "errors": errcheck.TAGS,
     "overlap": profconflict.TAGS,
     "selftrigger": selftrigger.TAGS,
+    "params": taskparams.TAGS,
     "scope": scopecheck.TAGS,
     "plugins": plugchk.TAGS,
     "resources": resrefs.TAGS,
@@ -1034,6 +1056,23 @@ def _check_self_triggers(index: ReferenceIndex, state: RunState) -> None:
         index.add(problem.severity, problem.tag, problem.where, problem.detail, related=problem.related)
 
 
+def _check_task_params(index: ReferenceIndex, state: RunState) -> None:
+    """Fold the check of Perform Task calls against the Tasks they call into this report.
+
+    Folded in for _check_self_triggers' reason: a question about how the configuration will BEHAVE, answered from the
+    file alone.  The Task Stepper understands %par1, %par2 and a Return value while it walks one Task; this reads every
+    call in the configuration for a value passed and never read, read and never passed, returned and never wanted, or
+    wanted and never returned.
+
+    The severity and the tag both come from taskparams unchanged, as proflint's are.
+    """
+    for problem in taskparams.lint_problems(state=state):
+        # The called Task named in the sentence is a link of its own, as the copies of a duplicated name are.
+        index.add(
+            problem.severity, problem.tag, problem.where, problem.pieces or problem.detail, related=problem.related
+        )
+
+
 def _check_errors(index: ReferenceIndex, state: RunState) -> None:
     """Fold the check for failures that are thrown away into this report.
 
@@ -1340,6 +1379,27 @@ def _self_triggers_note(index: ReferenceIndex) -> list[str]:
     ]
 
 
+def _task_params_note(index: ReferenceIndex) -> list[str]:
+    """The closing note on what PARAM- and RETURN- findings cannot know, when there is one to read it against."""
+    if not any(item.tag in taskparams.TAGS for item in index.findings):
+        return []
+    return [
+        "",
+        "NOTE ON PERFORM TASK CALLS",
+        "-" * _REPORT_WIDTH,
+        "The findings tagged PARAM- and RETURN- compare a Perform Task action with the Task it",
+        "calls.  A Task reads %par1 when the name appears in any of its enabled actions, or in a",
+        "Task it performs with Local Variable Passthrough on; it copes with %par2 being empty",
+        "when it tests it or sets it first.  A Return value is read when its variable is named",
+        "in another action of the calling Task (a local) or of any Task or Scene (a global).",
+        "What cannot be seen: a Perform Task whose name is built from a variable, a parameter",
+        "name built from one, and a Task that is also started by a Profile, a Scene or a",
+        "shortcut, which pass it nothing.  Each finding is what the actions say, not what the",
+        "device did.",
+        "",
+    ]
+
+
 def _ignored_errors_note(index: ReferenceIndex) -> list[str]:
     """The closing note on what ERROR-IGNORED cannot know, when there is a finding of that kind to read it against."""
     if not any(item.tag in errcheck.TAGS for item in index.findings):
@@ -1404,6 +1464,7 @@ def _limitations(index: ReferenceIndex) -> list[str]:
     notes += _scope_note(index)
     notes += _overlaps_note(index)
     notes += _self_triggers_note(index)
+    notes += _task_params_note(index)
     notes += _ignored_errors_note(index)
     notes += _device_check_notes(index)
 
@@ -1549,6 +1610,7 @@ def collect_findings(skip: Collection[str] = (), *, state: RunState) -> Referenc
         ("scope", _check_scope),
         ("overlap", _check_overlaps),
         ("selftrigger", _check_self_triggers),
+        ("params", _check_task_params),
         ("errors", _check_errors),
         ("plugins", _check_plugins),
         ("resources", _check_resources),

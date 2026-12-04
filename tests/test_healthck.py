@@ -33,6 +33,7 @@ from maptasker.src.analysis import (
     scopecheck,
     selftrigger,
     taskflow,
+    taskparams,
 )
 from maptasker.src.analysis.healthck import (
     CATEGORIES,
@@ -815,6 +816,7 @@ def test_every_tag_the_folded_in_passes_raise_is_offered(report: str) -> None:
         | profconflict.TAGS
         | scopecheck.TAGS
         | selftrigger.TAGS
+        | taskparams.TAGS
     )
     assert declared - offered == set()
 
