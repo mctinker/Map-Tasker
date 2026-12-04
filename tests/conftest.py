@@ -64,19 +64,24 @@ def _output_folder_is_the_working_directory(monkeypatch: pytest.MonkeyPatch) -> 
 
 
 @pytest.fixture(autouse=True)
-def _each_test_has_a_maptasker_folder_of_its_own(
+def _each_test_has_folders_of_its_own(
     monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory
-) -> None:
-    """Give each test its own folder for what MapTasker remembers: the settings, notes, caches and history.
+) -> Iterator[None]:
+    """Give each test its own settings folder and its own User Home, so none can reach the user's.
 
-    The real one is the user's (userhome), and a test of what a Map holds must not pass or fail by whose notes
-    are in it -- nor may a test write a settings file or a history of snapshots where a developer who uses
-    MapTasker keeps theirs.  The variable is set for the whole run in tests/__init__ as well, for what is read as a
-    module is imported and written as the interpreter exits; this is the one every test reads and writes, empty
-    until the test puts something in it.  A test that moves to a folder of its own and leaves a file there has it
-    taken in the way a real run does: userhome moves it over the first time it is asked for.
+    The settings file, run count and API keys live in the settings folder (MAPTASKER_HOME, here a folder of the
+    test's own), and the notes, caches, Naming Rules, Task tests and history in User Home, which is the Output
+    Folder (userhome.use_directory stands a folder in for it).  A test of what a Map holds must not pass or fail by
+    whose notes are in the real one -- nor may a test write a settings file or a history of snapshots where a
+    developer who uses MapTasker keeps theirs.  MAPTASKER_HOME is set for the whole run in tests/__init__ as well,
+    for what is read as a module is imported and written as the interpreter exits.  A test that moves to a folder of
+    its own and leaves a file there has it taken in the way a real run does: userhome moves it over the first time
+    it is asked for.  A test of userhome itself goes back to the real rule with userhome.use_directory(None).
     """
-    monkeypatch.setenv(userhome.HOME_VARIABLE, str(tmp_path_factory.mktemp("maptasker-home")))
+    monkeypatch.setenv(userhome.HOME_VARIABLE, str(tmp_path_factory.mktemp("maptasker-settings")))
+    userhome.use_directory(tmp_path_factory.mktemp("maptasker-home"))
+    yield
+    userhome.use_directory(None)
 
 
 @pytest.fixture(autouse=True)

@@ -97,8 +97,10 @@ FILENAME_SUFFIXES = (".txt", ".html", ".json", ".toml", ".log", ".pkl", ".md", "
 
 # Where the files go.  Spelled out once here because the page repeats it in every row.
 CURRENT = "Current folder"
-# MapTasker's own folder (userhome.py): the settings, the notes, the caches, the history, the run count.
+# MapTasker's settings folder (userhome.py): the settings, the run count, the once-a-day marker, the API keys.
 CONFIG = "Settings folder"
+# User Home (userhome.py): the Output Folder, where the notes, caches, Naming Rules, Task tests and history are kept.
+HOME = "User Home folder"
 DEVICE = "Android device, 'Tasker/'"
 # The reports, views and exports go to the output folder (see 'outdir.py'): Documents/MapTasker
 # unless the 'Output Folder' setting names another.  The TaskerNet links are kept with the
@@ -228,7 +230,7 @@ DESCRIPTIONS: dict[str, dict[str, str]] = {
     },
     "MapTasker_NamingRules.json": {
         "section": "Settings and remembered state",
-        "location": CONFIG,
+        "location": HOME,
         "produced_by": "'Naming Rules' > Check",
         "note": "The naming and structure rules you set, kept beside the settings and never in the backup.",
     },
@@ -301,31 +303,31 @@ DESCRIPTIONS: dict[str, dict[str, str]] = {
     },
     "MapTasker_Apps.json": {
         "section": "Settings and remembered state",
-        "location": CONFIG,
+        "location": HOME,
         "produced_by": "'App not listed?'",
         "note": "The Application list fetched from the device, kept between runs and keyed by device.  Nothing is lost if you delete it; it is fetched again.",
     },
     "MapTasker_Notes.json": {
         "section": "Settings and remembered state",
-        "location": CONFIG,
+        "location": HOME,
         "produced_by": "'Notes' on a Project, Profile or Task",
         "note": "Your own notes and tags on Projects, Profiles and Tasks.  Never part of the backup, so Tasker never sees them.",
     },
     "MapTasker_TaskTests.json": {
         "section": "Settings and remembered state",
-        "location": CONFIG,
+        "location": HOME,
         "produced_by": "'Task Tests'",
         "note": "The Task test cases you have saved, found again by the Task's name.  Never part of the backup.",
     },
     "MapTasker_NewPhone.json": {
         "section": "Settings and remembered state",
-        "location": CONFIG,
+        "location": HOME,
         "produced_by": "'New-Phone Checklist' ticks",
         "note": "Which items of the New-Phone Checklist you have ticked off, kept between runs.  Never part of the backup.  Delete it, or use Clear ticks, to start the next phone.",
     },
     "MapTasker_Resources.json": {
         "section": "Settings and remembered state",
-        "location": CONFIG,
+        "location": HOME,
         "produced_by": "'Missing Resources'",
         "note": "What the last check of the device found, per device, so the Health Check can report it without going to the phone.  Nothing is lost if you delete it; the check is run again.",
     },
@@ -386,7 +388,7 @@ DESCRIPTIONS: dict[str, dict[str, str]] = {
     },
     "MapTasker_Timeline": {
         "section": "Folders",
-        "location": CONFIG,
+        "location": HOME,
         "produced_by": "'Timeline'",
         "note": "The history of your configuration, used to track what has changed.  The thirty most recent differing configurations are kept, each one compressed.",
     },
@@ -926,16 +928,19 @@ def build_page(files: list[OutputFile]) -> str:
         "",
         "The files MapTasker writes, and what each one is for.  XML files are not listed.",
         "",
-        "'Settings folder' is MapTasker's own folder, where it keeps what it remembers between runs: the",
-        "settings, notes, caches, history and run count.  It is the one the operating system sets aside for",
-        "this user's settings -- `Library/Application Support/MapTasker` on macOS, `%APPDATA%\\MapTasker` on",
-        "Windows, `$XDG_CONFIG_HOME/MapTasker` or `~/.config/MapTasker` on Linux -- wherever MapTasker is",
-        f"started from, unless the `{home_variable()}` environment variable names another folder (for a copy on a",
-        "USB stick, say, or a second set of settings).  A file an earlier version left in the folder MapTasker",
-        "was started from is moved there the first time it is needed, and never over one that is already there.",
+        "'User Home folder' is MapTasker's own folder, where it keeps what it remembers between runs: the",
+        "notes, caches, Naming Rules, Task tests, New-Phone ticks and history.  It is the Output Folder -- the",
+        "one named in the settings drawer, `Documents/MapTasker` unless you have chosen another -- and it is",
+        "shown at the top of the window as `User Home`.  Changing the Output Folder moves these files with it.",
+        "A file an earlier version left in the folder MapTasker was started from is moved there the first time",
+        "it is needed, and never over one that is already there.",
+        "'Settings folder' is the one the operating system sets aside for this user's settings -- `Library/Application",
+        "Support/MapTasker` on macOS, `%APPDATA%\\MapTasker` on Windows, `$XDG_CONFIG_HOME/MapTasker` or",
+        f"`~/.config/MapTasker` on Linux, or the folder named by the `{home_variable()}` environment variable (for",
+        "a copy on a USB stick, say, or a second set of settings).  It holds only what has to be found before",
+        "the Output Folder is known: the settings file, the run count and the AI API keys.",
         "'Current folder' is the folder MapTasker was started from.",
-        "'Output folder' is the one set by the Output Folder setting, `Documents/MapTasker` unless",
-        "you have chosen another.",
+        "'Output folder' is the same folder: the reports, views and exports are written beside what is kept there.",
         "",
         "> Generated by `tools/misc/build_generated_files_doc.py` from the source.  Run it",
         "> again rather than editing this page by hand.",

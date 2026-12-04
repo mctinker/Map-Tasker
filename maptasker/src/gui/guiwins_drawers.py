@@ -9,11 +9,10 @@ from typing import TYPE_CHECKING
 
 from nicegui import ui
 
-from maptasker.src.core import userhome
 from maptasker.src.core.maputil2 import translate_string
 from maptasker.src.core.sysconst import NOTIFY_TIMEOUT_DEFAULT, logger
 from maptasker.src.gui import webassets
-from maptasker.src.gui.guiutils import add_logo
+from maptasker.src.gui.guiutils import add_logo, user_home_text
 from maptasker.src.gui.guiwins import (
     PREBUILD_POLL_SECONDS,
     STARTUP_DARK_MODE,
@@ -607,7 +606,7 @@ def _create_history_buttons_section(self: MyGui) -> None:
             "What has changed in your configuration since a moment you choose: today, "
             "this week, this month, everything kept, or a specific date.\n\nNo file to "
             "pick -- every configuration you load is kept, compressed, in a "
-            "MapTasker_Timeline folder in MapTasker's own folder, and the one from back "
+            "MapTasker_Timeline folder in your Output Folder, and the one from back "
             "then is compared against what you have open now.\n\nResults are displayed "
             "here and saved to a text file in the Output Folder.",
         ),
@@ -1168,9 +1167,7 @@ def _create_main_body(self: MyGui) -> None:
             # Where MapTasker keeps its own files (userhome), on the same line as the file and the font, in the same
             # type, and at the right end of it for the user who wants to find, back up or move them.  The font label
             # is added to this row later (see _update_font_labels), which moves this one back to the end.
-            self.user_home_label = ui.label(
-                f"{translate_string('User Home')}: {userhome.home_directory()}",
-            ).classes("text-gray-500 italic ml-auto select-text")
+            self.user_home_label = ui.label(user_home_text()).classes("text-gray-500 italic ml-auto select-text")
 
         # A tab's *name* -- ui.tab's first argument -- is the value ui.tabs carries, what
         # tab_to_use holds, and what TAB_NAMES and the settings file record, so it has to

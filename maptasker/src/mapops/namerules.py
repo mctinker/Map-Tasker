@@ -34,7 +34,7 @@
 # What a rename does to the rest of the configuration is namefix's, not this module's;     #
 # this one only reads.                                                                     #
 #                                                                                        #
-# The rules live beside the settings, in MapTasker's own folder (userhome), and never in the backup,   #
+# The rules live in User Home, the Output Folder (userhome), and never in the backup,   #
 # like the notes and the Task tests.                                                       #
 #                                                                                        #
 # MIT License   Refer to https://opensource.org/license/mit                               #
@@ -145,7 +145,7 @@ class Rules:
 
 
 def rules_path() -> str:
-    """Where the rules are kept -- in MapTasker's own folder (userhome), beside the settings."""
+    """Where the rules are kept -- in User Home, the Output Folder (userhome)."""
     return str(userhome.user_path(NAMING_RULES_FILE))
 
 

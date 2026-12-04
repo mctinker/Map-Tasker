@@ -353,7 +353,7 @@ class CaseBook:
 
 
 def book_path() -> str:
-    """Where the cases are kept -- in MapTasker's own folder (userhome), beside the settings."""
+    """Where the cases are kept -- in User Home, the Output Folder (userhome)."""
     return str(userhome.user_path(TASK_TESTS_FILE))
 
 

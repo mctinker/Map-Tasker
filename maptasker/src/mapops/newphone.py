@@ -29,7 +29,7 @@
 #                                                                                        #
 # WHERE THE TICKS LIVE                                                                    #
 #                                                                                        #
-# In MapTasker_NewPhone.json in MapTasker's own folder (userhome), beside the notes and the settings --   #
+# In MapTasker_NewPhone.json in User Home, the Output Folder (userhome), beside the notes --   #
 # never in the backup, which Tasker would carry onto the phone.  Each tick is a key naming     #
 # the thing ("plugin:com.joaomgcd.autoshare", "profile:Morning"), so it survives reloading the  #
 # file and a re-fetch of the phone's app list, and is not tied to one backup: a migration is a   #
@@ -299,7 +299,7 @@ class TickBook:
 
 
 def ticks_path() -> str:
-    """Where the ticks are kept -- in MapTasker's own folder (userhome), beside the notes."""
+    """Where the ticks are kept -- in User Home, the Output Folder (userhome), beside the notes."""
     return str(userhome.user_path(NEWPHONE_FILE))
 
 

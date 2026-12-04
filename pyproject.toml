@@ -447,6 +447,8 @@ min_confidence = 60
 # NiceGUI calls a page function when the browser asks for its route.
 ignore_decorators = ["@ui.page*"]
 ignore_names = [
+    # userhome.use_directory is how the tests stand a folder of their own in for User Home (tests/conftest.py).
+    "use_directory",
     # The keys of a TypedDict (core/diagmodel.CallEdge), read by subscript with a string, which vulture cannot see.
     "caller_row",
     "called_row",

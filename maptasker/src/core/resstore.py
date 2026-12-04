@@ -38,7 +38,7 @@ Answers = dict[str, tuple[str, dict[Question, bool]]]
 
 
 def cache_path() -> str:
-    """Where the answers are kept -- beside MapTasker_Apps.json, in MapTasker's own folder (userhome)."""
+    """Where the answers are kept -- beside MapTasker_Apps.json, in User Home, the Output Folder (userhome)."""
     return str(userhome.user_path(RESOURCES_CACHE_FILE))
 
 

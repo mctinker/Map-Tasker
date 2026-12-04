@@ -177,7 +177,7 @@ def backup_local_file(output_path: str) -> tuple[bool, str]:
 
 def save_android_safety_copy(device_path: str, content: bytes) -> tuple[bool, str]:
     """Keep the bytes that were at `device_path` on the Android device, before a Save To
-    Android overwrites them, in MapTasker_Backups in MapTasker's own folder (userhome).
+    Android overwrites them, in MapTasker_Backups in User Home, the Output Folder (userhome).
 
     The copy is kept on this computer rather than beside the original on the device.  That
     is the whole point: the device has no versioning, no undo and no file manager the user

@@ -380,7 +380,7 @@ def test_export_never_opens_a_browser(tmp_path: Path, monkeypatch: pytest.Monkey
 
 
 def test_export_leaves_the_users_settings_file_alone(tmp_path: Path) -> None:
-    settings = userhome.home_directory() / ARGUMENTS_FILE
+    settings = userhome.settings_directory() / ARGUMENTS_FILE
     settings.write_text("[program_arguments]\ndisplay_detail_level = 2\n", encoding="utf-8")
     before = settings.read_bytes()
 
@@ -393,7 +393,7 @@ def test_a_run_with_no_settings_file_does_not_create_one(tmp_path: Path) -> None
     _run("-export", "map", "-file", str(_backup(tmp_path)), "-outdir", str(tmp_path))
     _run("-healthcheck", "-file", str(_backup(tmp_path)))
 
-    assert not (userhome.home_directory() / ARGUMENTS_FILE).exists()
+    assert not (userhome.settings_directory() / ARGUMENTS_FILE).exists()
 
 
 # ##################################################################################

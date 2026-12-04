@@ -1060,6 +1060,11 @@ def valid_item(
     return any(root_element[item]["name"] == the_name for item in root_element)
 
 
+def user_home_text() -> str:
+    """'User Home: <folder>', the line the main window shows for where MapTasker keeps its own files."""
+    return f"{translate_string('User Home')}: {userhome.home_directory()}"
+
+
 def add_logo(self: "MyGui", logo_name: str) -> None:
     """
     Add a logo to the screen dynamically via NiceGUI.
@@ -1389,14 +1394,14 @@ async def _show_upgrade_if_newer(self: "MyGui") -> None:
 def is_first_run_today(filename: str = ".maptasker_last_run.txt") -> bool:
     """Checks if this is the first time the function has been executed today.
 
-    Saves the current date to a file in MapTasker's own folder (userhome), so that starting MapTasker from another
+    Saves the current date to a file in the settings folder (userhome), so that starting MapTasker from another
     folder does not make it a first run again.  If the file doesn't exist or contains
     a older date, it returns True. Otherwise, it returns False.  A file that cannot be read or written is not an
     error: the check is only a convenience, so it goes ahead and says True.
     """
     # 1. Get today's date as a string (YYYY-MM-DD)
     today_str = str(clock.now().date())
-    marker = userhome.user_path(filename)
+    marker = userhome.settings_path(filename)
 
     # 2. Check if the tracking file exists
     try:

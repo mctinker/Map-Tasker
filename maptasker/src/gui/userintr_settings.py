@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 from nicegui import context, run, ui
 
+from maptasker.src.core import userhome
 from maptasker.src.core.colrmode import color_overrides, set_color_mode
 from maptasker.src.core.config import DEFAULT_DISPLAY_DETAIL_LEVEL
 from maptasker.src.core.getputer import save_restore_args
@@ -45,6 +46,7 @@ from maptasker.src.gui.guiutils import (
     selected_tab_name,
     set_tasker_object_names,
     update_tasker_object_menus,
+    user_home_text,
 )
 from maptasker.src.gui.guiwins import NOTIFY_TIMEOUT_CHOICES, set_notification_timeout, view_limit_options
 from maptasker.src.gui.guiwins_drawers import initialize_screen, set_document_language_js
@@ -751,12 +753,17 @@ class SettingsEventHandlers(HandlerGroup):
             _show_output_directory(guiview)
             return
         if folder != guiview.output_directory:
+            # What MapTasker keeps in User Home (the notes, the history ...) goes with the Output Folder.
+            old_home = userhome.home_directory()
             remember_setting(guiview, "output_directory", folder)
             save_restore_args(self.state.program_arguments, self.state.colors_to_use, to_save=True, state=self.state)
-            guiview.display_message_box(
-                f"{translate_string('Output Folder')} {translate_string('set to')} {output_directory(state=self.state)}",
-                "Green",
+            moved = userhome.follow_output_folder(old_home, userhome.home_directory())
+            message = (
+                f"{translate_string('Output Folder')} {translate_string('set to')} {output_directory(state=self.state)}"
             )
+            if moved:
+                message += f"\n{translate_string('Moved')}: {', '.join(moved)}"
+            guiview.display_message_box(message, "Green")
         _show_output_directory(guiview)
 
     def output_directory_restored(self, folder: str) -> str:
@@ -1163,6 +1170,9 @@ class SettingsEventHandlers(HandlerGroup):
 
 def _show_output_directory(guiview: MyGui) -> None:
     """Make the 'Output Folder' box show the setting, without that counting as an edit."""
+    home_label = getattr(guiview, "user_home_label", None)
+    if home_label is not None:
+        home_label.text = user_home_text()  # User Home is the Output Folder, so it moves with it.
     widget = getattr(guiview, "output_directory_input", None)
     if not widget:
         return

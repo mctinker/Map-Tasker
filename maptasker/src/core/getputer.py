@@ -344,7 +344,7 @@ def save_restore_args(
         :param to_save: True if this is a save request, False is restore request
         :return: program runtime arguments saved/restored, colors to use saved/restored
     """
-    new_file = str(userhome.user_path(ARGUMENTS_FILE))
+    new_file = str(userhome.settings_path(ARGUMENTS_FILE))
 
     # Saving?
     if to_save:

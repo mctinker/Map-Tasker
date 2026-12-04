@@ -226,7 +226,7 @@ async def test_save_settings_writes_what_the_window_shows(tmp_path: Path, caplog
 
         assert user.notify.contains("Settings saved."), user.notify.messages
 
-    assert (userhome.home_directory() / ARGUMENTS_FILE).exists()
+    assert (userhome.settings_directory() / ARGUMENTS_FILE).exists()
     restored, _colors = save_restore_args({}, {}, to_save=False, state=PrimeItems)
     assert restored["italicize"] is True
     assert restored["bold"] is False

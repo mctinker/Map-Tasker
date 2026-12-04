@@ -41,7 +41,7 @@ def test_saving_settings_writes_the_toml_file_and_nothing_else(
     """There is one settings file now."""
     getputer.save_restore_args(program_arguments, set_color_mode("Dark"), to_save=True, state=PrimeItems)
 
-    assert sorted(path.name for path in userhome.home_directory().glob("*Settings*")) == [ARGUMENTS_FILE]
+    assert sorted(path.name for path in userhome.settings_directory().glob("*Settings*")) == [ARGUMENTS_FILE]
 
 
 def test_settings_come_back_from_the_toml_file_alone(program_arguments: ProgramArguments) -> None:
@@ -162,7 +162,7 @@ def test_nothing_selected_is_saved_as_nothing_in_any_language(
 def _saved_colors(tmp_path: Path) -> dict[str, str]:
     import tomllib
 
-    return tomllib.loads((userhome.home_directory() / ARGUMENTS_FILE).read_text(encoding="utf-8"))["colors_to_use"]
+    return tomllib.loads((userhome.settings_directory() / ARGUMENTS_FILE).read_text(encoding="utf-8"))["colors_to_use"]
 
 
 def test_the_file_keeps_only_the_colours_that_differ_from_the_modes_palette(

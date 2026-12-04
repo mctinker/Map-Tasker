@@ -65,7 +65,7 @@ COMPAT_FILE = "MapTasker_Compatibility.txt"
 # The plugins a configuration uses that Tasker now does itself, and what does it -- see retire.py.
 RETIRE_FILE = "MapTasker_PluginRetirement.txt"
 # The new-phone checklist and the ticks that remember how far you got -- see newphone.py.  The ticks stay in
-# MapTasker's own folder (userhome.py) beside the notes and never in the backup; the report goes to the Output Folder.
+# User Home, the Output Folder (userhome.py), beside the notes and never in the backup; the report goes to the Output Folder.
 NEWPHONE_FILE = "MapTasker_NewPhone.json"
 NEWPHONE_REPORT_FILE = "MapTasker_NewPhone_Checklist.txt"
 # The preview of the repairs offered for Health Check findings -- see mapfix.py.  Its own
@@ -365,12 +365,12 @@ RESOURCES_CACHE_FILE = "MapTasker_Resources.json"
 # The saved report of a Missing Resources check -- see resourcechk.py.
 RESOURCES_FILE = "MapTasker_Resources.txt"
 
-# The Task test cases the user has saved -- see taskcases.py.  Kept in MapTasker's own folder (userhome.py), beside the settings.
+# The Task test cases the user has saved -- see taskcases.py.  Kept in User Home, the Output Folder (userhome.py).
 TASK_TESTS_FILE = "MapTasker_TaskTests.json"
 # The saved report of a run of them.
 TASK_TESTS_REPORT_FILE = "MapTasker_TaskTests.txt"
 
-# The user's own notes and tags on Projects, Profiles and Tasks -- see objnotes.py.  Kept in MapTasker's own folder (userhome.py),
+# The user's own notes and tags on Projects, Profiles and Tasks -- see objnotes.py.  Kept in User Home, the Output Folder (userhome.py),
 # beside the settings and the Task tests, and never in the backup, so that Tasker never sees them.
 NOTES_FILE = "MapTasker_Notes.json"
 

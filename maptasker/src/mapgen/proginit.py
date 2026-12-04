@@ -37,7 +37,7 @@ def read_counter() -> int:
         Returns: the count of the number of times the program has been called
     """
     try:
-        with open(userhome.user_path(COUNTER_FILE), encoding="utf-8") as f:
+        with open(userhome.settings_path(COUNTER_FILE), encoding="utf-8") as f:
             return loads(f.read()) + 1
     except FileNotFoundError:
         return 0
@@ -51,7 +51,7 @@ def write_counter() -> None:
         Returns: none
     """
     try:
-        with open(userhome.user_path(COUNTER_FILE), "w", encoding="utf-8") as f:
+        with open(userhome.settings_path(COUNTER_FILE), "w", encoding="utf-8") as f:
             f.write(dumps(run_counter))
     except OSError as error:  # Nothing worth failing the exit over: the count is only a hint at a first run.
         logger.warning(f"The run count could not be saved: {error}")

@@ -95,7 +95,7 @@ _DIGEST_LENGTH = 12
 # every load, including the one at startup.
 _CHUNK = 1 << 20
 
-# Where the history lives when it is not in MapTasker's own folder (userhome): set by use_history_folder,
+# Where the history lives when it is not in User Home, the Output Folder (userhome): set by use_history_folder,
 # for a run that keeps its history somewhere else (a scheduled report, a folder watch).  The history
 # is otherwise found there whichever folder the run is started from, so every run reads and fills the same one.
 #
@@ -153,7 +153,7 @@ def suppressed(state: RunState) -> Generator[None]:
 
 
 def use_history_folder(folder: str | Path | None) -> None:
-    """Keep and read the history in `folder` instead of in MapTasker's own folder (userhome).
+    """Keep and read the history in `folder` instead of in User Home, the Output Folder (userhome).
 
     None goes back to that folder.  The folder is the history itself -- what would
     otherwise be MapTasker_Timeline -- and is made, parents and all, when the first snapshot

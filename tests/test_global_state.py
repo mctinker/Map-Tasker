@@ -37,6 +37,10 @@ _ALLOWED: dict[tuple[str, str], str] = {
     ("maptasker/src/clireports.py", "run"): "FALLBACK: a report asked for on the command line gives no state",
     # Session: belongs to the process, not to one run over one backup.
     (
+        "maptasker/src/core/userhome.py",
+        "output_setting",
+    ): "SESSION: User Home is the Output Folder, and the notes, history and caches are looked for from everywhere",
+    (
         "maptasker/src/core/console.py",
         "_in_debug_mode",
     ): "SESSION: the debug switch the logging helpers read underneath everything",
