@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING, cast
 
 from nicegui import ui
 
+from maptasker.src.core.demo import demo_copy
 from maptasker.src.core.maputil2 import translate_string
 from maptasker.src.core.maputils import clear_tasker_data
 from maptasker.src.core.primitem import SINGLE_ITEM_LABELS
@@ -309,62 +310,84 @@ class LoadingEventHandlers(HandlerGroup):
 
         # 3. Check if the user selected a file or canceled the dialog
         if result:
-            # Save the exact file location and name to our variable
             # (local_file_picker returns a tuple if multiple=True, or a string if multiple=False)
             picked = cast("str | list[str] | tuple[str, ...]", result)
-            AppState.selected_file_path = picked[0] if isinstance(picked, tuple) else picked
-
-            # Update the UI to reflect the saved variable
-            gui.current_file.text = f"Saved Variable: {AppState.selected_file_path}"
-            gui.current_file.classes(replace="text-green-600 font-bold")
-            ui.notify(translate_string("File path saved successfully!"), type="positive")
-
-            # Let everyone knmow which file we are working with
-            chosen_path = picked[0] if isinstance(picked, (list, tuple)) else picked
-            self.state.file_to_get = chosen_path
-
-            # Open the picker here next time.
-            remember_local_xml_directory(gui, chosen_path)
-
-            clear_tasker_data(state=self.state)
-            clear_single_item_view_names(gui)
-            gui.specific_name_msg = ""
-            # Indicate that we have note yet gotten the file.
-            self.state.program_arguments.file = ""
-            gui.android_ipaddr = ""
-            gui.android_port = ""
-            gui.android_file = ""
-            program_args = self.state.program_arguments
-            program_args.android_file = ""
-            program_args.android_ipaddr = ""
-            program_args.android_port = ""
-            # And the Map's "Source backup file" line must stop saying the phone is: that flag was set by the last fetch
-            # and nothing cleared it, so a local file loaded afterwards was still reported as "From Android device".
-            program_args.fetched_backup_from_android = False
-
-            # Empty the pulldown menus for Project, Profile, Task and Scene selections
-            reset_single_item_pulldowns(gui)
-
-            # UPDATE THE XML BUTTON COLOR & STOP BLINKING
-            if hasattr(gui, "get_xml_button"):
-                gui.get_xml_button.props("color=green")  # Switch color from red to green
-                gui.get_xml_button.classes(remove="animate-pulse")  # Strip out blinking animation
-
-            # Redisplay the Projects/Profiles/Tasks pulldown menus for selection
-            # It will call 'display_and_set_file' to display the current file name via call to 'load_xml'
-            gui.current_file_display_message = True
-            update_tasker_object_menus(gui, get_data=True, reset_single_names=True)
-            gui.current_file_display_message = False
-
-            # If this was a single-object export, select the one object it holds.  Done
-            # last, after the pulldowns have been rebuilt for the new file and
-            # reset_single_names has cleared the previous file's selection, so this
-            # selection is the one left standing.
-            self.select_single_item_export(chosen_path)
-
+            self.use_local_file(picked[0] if isinstance(picked, (list, tuple)) else picked)
         else:
             # Handle the case where the user hit "Cancel" or closed the dialog
             ui.notify(translate_string("File selection canceled."), type="warning")
+
+    def demo_event(self) -> None:
+        """Load the demonstration configuration: an invented backup that ships with MapTasker.
+
+        What is opened is a fresh copy in User Home (demo.demo_copy), so nothing done to it touches the packaged file.
+        """
+        copy = demo_copy()
+        if copy is None:
+            ui.notify(translate_string("The demonstration configuration could not be opened."), type="negative")
+            return
+        self.gui.content_container.clear()
+        # Not remembered as the folder to open the picker in: the copy is MapTasker's, not where the user keeps backups.
+        self.use_local_file(str(copy), remember_folder=False)
+
+    def use_local_file(self, chosen_path: str, *, remember_folder: bool = True) -> None:
+        """Make a local XML file the one to work with, whichever way it was chosen (the picker, or the demo).
+
+        Args:
+            chosen_path: the full path of the file.
+            remember_folder: open the file picker in this file's folder next time.
+        """
+        gui = self.gui
+        # Save the exact file location and name to our variable
+        AppState.selected_file_path = chosen_path
+
+        # Update the UI to reflect the saved variable
+        gui.current_file.text = f"Saved Variable: {AppState.selected_file_path}"
+        gui.current_file.classes(replace="text-green-600 font-bold")
+        ui.notify(translate_string("File path saved successfully!"), type="positive")
+
+        # Let everyone knmow which file we are working with
+        self.state.file_to_get = chosen_path
+
+        # Open the picker here next time.
+        if remember_folder:
+            remember_local_xml_directory(gui, chosen_path)
+
+        clear_tasker_data(state=self.state)
+        clear_single_item_view_names(gui)
+        gui.specific_name_msg = ""
+        # Indicate that we have note yet gotten the file.
+        self.state.program_arguments.file = ""
+        gui.android_ipaddr = ""
+        gui.android_port = ""
+        gui.android_file = ""
+        program_args = self.state.program_arguments
+        program_args.android_file = ""
+        program_args.android_ipaddr = ""
+        program_args.android_port = ""
+        # And the Map's "Source backup file" line must stop saying the phone is: that flag was set by the last fetch
+        # and nothing cleared it, so a local file loaded afterwards was still reported as "From Android device".
+        program_args.fetched_backup_from_android = False
+
+        # Empty the pulldown menus for Project, Profile, Task and Scene selections
+        reset_single_item_pulldowns(gui)
+
+        # UPDATE THE XML BUTTON COLOR & STOP BLINKING
+        if hasattr(gui, "get_xml_button"):
+            gui.get_xml_button.props("color=green")  # Switch color from red to green
+            gui.get_xml_button.classes(remove="animate-pulse")  # Strip out blinking animation
+
+        # Redisplay the Projects/Profiles/Tasks pulldown menus for selection
+        # It will call 'display_and_set_file' to display the current file name via call to 'load_xml'
+        gui.current_file_display_message = True
+        update_tasker_object_menus(gui, get_data=True, reset_single_names=True)
+        gui.current_file_display_message = False
+
+        # If this was a single-object export, select the one object it holds.  Done
+        # last, after the pulldowns have been rebuilt for the new file and
+        # reset_single_names has cleared the previous file's selection, so this
+        # selection is the one left standing.
+        self.select_single_item_export(chosen_path)
 
     def file_selected_event(self, android_file: str | dict[str, str]) -> None:
         """

@@ -36,7 +36,8 @@ _SLIP = "SCOPE-CASE-MISMATCH"
 
 def _report() -> str:
     rows, _counts = healthck.run_health_check(state=PrimeItems)
-    return text_report(rows)
+    # Without the "Generated:" line: it is stamped to the second, so two reports of the same file can differ by it.
+    return "\n".join(line for line in text_report(rows).splitlines() if not line.startswith("Generated:"))
 
 
 @pytest.fixture

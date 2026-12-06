@@ -368,8 +368,28 @@ def _create_drawer_search(self: MyGui) -> None:
     search.on_value_change(lambda event: drawer_search.filter(event.value or ""))
 
 
+def _create_demo_button(self: MyGui) -> None:
+    """'Load Demo Configuration', under Get Local XML File: a made-up backup for someone who has none to hand."""
+    demo_button = (
+        ui.button(
+            translate_string("Load Demo Configuration"),
+            color="primary",
+            on_click=self.event_handlers.loading.demo_event,
+            icon="school",
+        )
+        .props("outline")
+        .classes("w-full justify-center")
+    )
+    with demo_button:
+        ui.tooltip(
+            translate_string(
+                "Open a small made-up Tasker backup to explore MapTasker with: a few Projects, Profiles, Tasks, Scenes and variables.\n\nIt holds no real data, and a fresh copy is opened each time, so you can edit it freely.",
+            ),
+        ).style("white-space: pre-wrap")
+
+
 def _create_execution_section(self: MyGui) -> None:
-    """The Execution group: Get Local XML File, Get XML from Android Device, Import With Dependencies, Exit, and the checkboxes that shape what Exit and a new view do."""
+    """The Execution group: Get Local XML File, Load Demo Configuration, Get XML from Android Device, Import With Dependencies, Exit, and the checkboxes that shape what Exit and a new view do."""
     get_file_color = "green" if self.state.file_to_get else "red"
     blink_class = "" if self.state.file_to_get else " animate-pulse"
 
@@ -385,6 +405,8 @@ def _create_execution_section(self: MyGui) -> None:
                 "Fetch XML from a local drive on this computer.\n\nThe XML fetched will become the current source for MapTasker commands.",
             ),
         ).style("white-space: pre-wrap")
+
+    _create_demo_button(self)
 
     # Get XML from Android Device and its "?", with the panel that opens under them: the two ways to load a
     # configuration sit together, ahead of Exit.

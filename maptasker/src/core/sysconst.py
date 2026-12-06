@@ -370,6 +370,10 @@ TASK_TESTS_FILE = "MapTasker_TaskTests.json"
 # The saved report of a run of them.
 TASK_TESTS_REPORT_FILE = "MapTasker_TaskTests.txt"
 
+# The demonstration configuration (see demo.py): an invented backup that ships with MapTasker, and the name of the copy of it
+# opened from User Home, so that whatever is done to the copy never touches the packaged original.
+DEMO_FILE = "MapTasker_Demo.xml"
+
 # The user's own notes and tags on Projects, Profiles and Tasks -- see objnotes.py.  Kept in User Home, the Output Folder (userhome.py),
 # beside the settings and the Task tests, and never in the backup, so that Tasker never sees them.
 NOTES_FILE = "MapTasker_Notes.json"

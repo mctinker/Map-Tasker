@@ -31,7 +31,7 @@ from maptasker.src.core.config import DEFAULT_DISPLAY_DETAIL_LEVEL
 from maptasker.src.core.getputer import save_restore_args
 from maptasker.src.core.initparg import initialize_runtime_arguments
 from maptasker.src.core.primitem import PrimeItems
-from maptasker.src.core.sysconst import ARGUMENTS_FILE
+from maptasker.src.core.sysconst import ARGUMENTS_FILE, DEMO_FILE
 from nicegui import core, ui
 from nicegui.testing.user import User
 from nicegui.testing.user_interaction import UserInteraction
@@ -119,6 +119,7 @@ async def test_the_window_opens_with_its_tabs_and_main_buttons(caplog: pytest.Lo
             await user.should_see(kind=ui.tab, content=tab)
         for button in (
             "Get Local XML File",
+            "Load Demo Configuration",
             "Get XML from Android Device",
             "Map",
             "Diagram",
@@ -132,6 +133,21 @@ async def test_the_window_opens_with_its_tabs_and_main_buttons(caplog: pytest.Lo
         _button(user, "Restore")
         await user.should_see("Display Options")
         assert PrimeItems.mygui is gui
+    _no_errors_logged(caplog)
+
+
+async def test_the_demo_button_opens_the_demonstration_configuration(caplog: pytest.LogCaptureFixture) -> None:
+    """With no backup of their own, a click gives the user something to explore: the demo's Projects are in the menus."""
+    async with _open_window() as (user, _gui):
+        assert not PrimeItems.file_to_get
+
+        _click(user, _button(user, "Load Demo Configuration"))
+        await until(lambda: user.notify.contains("File path saved successfully!"), what="the demo to load")
+
+        # Loading leaves the backup open as a file object (see taskerd.get_the_xml_data).
+        assert Path(str(getattr(PrimeItems.file_to_get, "name", ""))).name == DEMO_FILE
+        projects = {project["name"] for project in PrimeItems.tasker_root_elements["all_projects"].values()}
+        assert {"Morning", "Home", "Utilities"} <= projects
     _no_errors_logged(caplog)
 
 

@@ -7,7 +7,8 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
-from maptasker.src.core.sysconst import ALL_OBJECTS_MESSAGE
+from maptasker.src.core import userhome
+from maptasker.src.core.sysconst import ALL_OBJECTS_MESSAGE, DEMO_FILE
 from maptasker.src.gui import userintr_loading
 from maptasker.src.gui.userintr_loading import LoadingEventHandlers
 
@@ -289,6 +290,31 @@ async def test_cancelling_the_picker_changes_nothing(monkeypatch: pytest.MonkeyP
     assert window.notes == [("File selection canceled.", "warning")]
     assert window.handler.state.file_to_get == ""
     assert window.gui.android_ipaddr == "192.168.0.5"
+
+
+def test_the_demo_is_loaded_from_its_copy_in_user_home(window: SimpleNamespace, tmp_path: Path) -> None:
+    userhome.use_directory(tmp_path)
+
+    window.handler.demo_event()
+
+    assert window.handler.state.file_to_get == str(tmp_path / DEMO_FILE)
+    assert (tmp_path / DEMO_FILE).is_file()
+    assert window.calls["exported"] == [str(tmp_path / DEMO_FILE)]
+    assert window.notes == [("File path saved successfully!", "positive")]
+    assert window.handler.state.program_arguments.android_ipaddr == "", "the phone is no longer the source"
+    assert "kept" not in window.calls, "the file picker should not start opening in MapTasker's own folder"
+
+
+def test_a_demo_that_cannot_be_opened_is_reported_and_changes_nothing(
+    monkeypatch: pytest.MonkeyPatch, window: SimpleNamespace
+) -> None:
+    monkeypatch.setattr(userintr_loading, "demo_copy", lambda: None)
+
+    window.handler.demo_event()
+
+    assert window.notes == [("The demonstration configuration could not be opened.", "negative")]
+    assert window.handler.state.file_to_get == ""
+    assert "cleared" not in window.calls
 
 
 def test_a_file_picked_from_the_phones_list_is_validated_and_loaded(
