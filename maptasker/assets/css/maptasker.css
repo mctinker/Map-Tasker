@@ -473,3 +473,18 @@ body:not(.body--dark) .gap-4.mb-6 {
     text-decoration: underline solid;
     outline: none;
 }
+
+/* A full-width drawer button whose label can be longer than the drawer is wide (Load Demo Configuration, Import With
+   Dependencies).  Quasar lets a button's content wrap, so a label that does not fit pushes its icon onto a line of its
+   own above it, and the button -- squeezed to its minimum height by the drawer's column -- cannot hold the two.  Keep
+   the icon at the start of the label, as on Get Local XML File, and let the label wrap beside it; the button is not
+   allowed to shrink, so a second line makes it taller. */
+.mt-long-label {
+    flex-shrink: 0;
+}
+.mt-long-label .q-btn__content {
+    flex-wrap: nowrap;
+}
+.mt-long-label .q-icon {
+    flex-shrink: 0;
+}

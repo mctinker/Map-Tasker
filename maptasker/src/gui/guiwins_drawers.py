@@ -368,6 +368,11 @@ def _create_drawer_search(self: MyGui) -> None:
     search.on_value_change(lambda event: drawer_search.filter(event.value or ""))
 
 
+# A full-width drawer button whose label can be longer than the drawer is wide: see .mt-long-label in maptasker.css, which
+# keeps the icon at the start of the label and lets the button grow when the label wraps.
+LONG_LABEL_BUTTON = "w-full justify-center mt-long-label"
+
+
 def _create_demo_button(self: MyGui) -> None:
     """'Load Demo Configuration', under Get Local XML File: a made-up backup for someone who has none to hand."""
     demo_button = (
@@ -378,7 +383,7 @@ def _create_demo_button(self: MyGui) -> None:
             icon="school",
         )
         .props("outline")
-        .classes("w-full justify-center")
+        .classes(LONG_LABEL_BUTTON)
     )
     with demo_button:
         ui.tooltip(
@@ -676,7 +681,7 @@ def _create_import_button(self: MyGui) -> None:
             on_click=self.event_handlers.carry.import_with_dependencies_event,
             icon="move_to_inbox",
         )
-        .classes("w-full justify-center")
+        .classes(LONG_LABEL_BUTTON)
         .style("margin-top:-6px")
     )
     with self.import_with_dependencies_button:

@@ -19,6 +19,8 @@ All notable changes to this project will be documented in this file!
 
 ### Fixed
 
+- Fixed: The icon on the Import With Dependencies button no longer spills out of the button in the right-hand panel. It now sits at the start of the label, as on Get Local XML File, and the button grows taller if the label needs a second line.
+
 ### Known Issues
 
 * It is unlikely but possible to have a previous MapTasker browser session preventing the startup of MapTasker.  You will get the error: 'ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8080): address already in use'. If
