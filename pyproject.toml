@@ -883,6 +883,7 @@ strict = [
     "tests/test_global_state.py",
     "tests/test_gototop_link.py",
     "tests/test_guiwins_scenemigrate.py",
+    "tests/test_healthck_shared_index.py",
     "tests/test_if_condition_rules.py",
     "tests/test_jump_links.py",
     "tests/test_lineout_settings.py",

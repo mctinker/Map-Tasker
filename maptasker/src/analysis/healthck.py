@@ -384,6 +384,22 @@ class ReferenceIndex:
     # had been checked for them -- see _check_resources and the note _limitations prints for it.
     resources_unchecked: int = 0
     findings: list[Finding] = field(default_factory=list[Finding])
+    # varxref's cross-reference of the whole configuration, which the variable check and the scope check both read.
+    # Worked out the first time one asks (see variable_index), so a check that skips both never pays for it, and
+    # held only as long as this scan: the next Health Check, after a new file is loaded or an edit, starts again.
+    variables: varxref.VariableIndex | None = None
+
+    def variable_index(self, state: RunState) -> varxref.VariableIndex:
+        """The where-used index of the loaded configuration, built once for the whole scan.
+
+        Walking every action, Profile and Scene for it is the most expensive thing a Health Check does, and the
+        variable check and the scope check each used to do it for themselves.  Nothing can change the
+        configuration between the passes of one scan, so they can share it; nothing outlives the scan, so
+        there is no cache to go stale.
+        """
+        if self.variables is None:
+            self.variables = varxref.build_index(state=state)
+        return self.variables
 
     def add(
         self,
@@ -932,7 +948,7 @@ def _check_variables(index: ReferenceIndex, state: RunState) -> None:
     Tags are prefixed VAR- so they sort together and can be searched for as a group, and
     are un-translated like every other tag here.
     """
-    for suspect in varxref.suspects(varxref.build_index(state=state)):
+    for suspect in varxref.suspects(index.variable_index(state)):
         # A near-duplicate's subject names both spellings ("%SheetID / %SheetId"); every
         # other class names one variable, and the split leaves it alone.
         names = [name.strip() for name in suspect.subject.split("/") if name.strip()]
@@ -1026,7 +1042,7 @@ def _check_scope(index: ReferenceIndex, state: RunState) -> None:
 
     The severity and the tag both come from scopecheck unchanged, as proflint's are.
     """
-    for issue in scopecheck.find_issues(state=state):
+    for issue in scopecheck.find_issues(state=state, index=index.variable_index(state)):
         index.add(issue.severity, issue.kind, issue.where, issue.detail)
 
 
