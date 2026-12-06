@@ -52,6 +52,51 @@ def test_a_file_in_the_wheel_that_git_does_not_track_is_named(tmp_path: Path, mo
         ps.check_contents(_wheel(tmp_path, ["maptasker/main.py", "maptasker/src/.claude/settings.local.json"]))
 
 
+def test_the_translation_sources_are_left_out_of_the_wheel_and_the_compiled_catalogs_are_not(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    tracked = {
+        "maptasker/main.py",
+        "maptasker/locale/de/LC_MESSAGES/messages.mo",
+        "maptasker/locale/de/LC_MESSAGES/messages.po",
+    }
+    monkeypatch.setattr(ps, "tracked_files", lambda: tracked)
+
+    ps.check_contents(_wheel(tmp_path, ["maptasker/main.py", "maptasker/locale/de/LC_MESSAGES/messages.mo"]))
+
+
+def test_a_compiled_catalog_missing_from_the_wheel_is_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        ps, "tracked_files", lambda: {"maptasker/main.py", "maptasker/locale/de/LC_MESSAGES/messages.mo"}
+    )
+
+    with pytest.raises(ps.SmokeError, match=r"not in the wheel, e\.g\. maptasker/locale/de/LC_MESSAGES/messages\.mo"):
+        ps.check_contents(_wheel(tmp_path, ["maptasker/main.py"]))
+
+
+def test_a_translation_source_that_gets_into_the_wheel_is_named(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        ps, "tracked_files", lambda: {"maptasker/main.py", "maptasker/locale/de/LC_MESSAGES/messages.po"}
+    )
+
+    with pytest.raises(ps.SmokeError, match=r"not tracked, e\.g\. maptasker/locale/de/LC_MESSAGES/messages\.po"):
+        ps.check_contents(_wheel(tmp_path, ["maptasker/main.py", "maptasker/locale/de/LC_MESSAGES/messages.po"]))
+
+
+def test_pyproject_keeps_the_sources_out_of_the_wheel_and_in_the_sdist() -> None:
+    import tomllib
+
+    build = tomllib.loads((_SCRIPT.parent.parent / "pyproject.toml").read_text(encoding="utf-8"))["tool"]["hatch"][
+        "build"
+    ]["targets"]
+
+    assert "*.po" in build["wheel"]["exclude"]
+    assert "maptasker/**/*" in build["sdist"]["include"]
+    assert not any(".po" in pattern for pattern in build["sdist"].get("exclude", []))
+
+
 def test_the_environment_paths_are_the_ones_each_platform_uses(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(sys, "platform", "linux")
     assert ps.venv_python(tmp_path) == tmp_path / "bin" / "python"
@@ -88,4 +133,6 @@ def test_the_wheel_in_this_checkout_holds_what_git_tracks() -> None:
         names = {name for name in zipfile.ZipFile(wheel).namelist() if name.startswith("maptasker/")}
 
     assert not [name for name in names if "/.claude/" in name]
-    assert names >= ps.tracked_files()
+    assert names >= ps.expected_in_wheel()
+    assert not [name for name in names if name.endswith(".po")], "the translation sources are not shipped"
+    assert [name for name in names if name.endswith(".mo")], "the compiled catalogs are"

@@ -5,8 +5,10 @@ start-up never made it into the wheel, that a module imports something the wheel
 console script is not wired to anything.  Those are found by what a user does first: install the wheel somewhere
 that is not this checkout, and run it.  This does that, in a scratch directory, and checks:
 
-  * the wheel holds every file the repository tracks under maptasker/, and nothing it does not (a stray local file
-    in the package folder is shipped with it -- one was: a ``.claude`` settings file with the author's paths in it);
+  * the wheel holds every file the repository tracks under maptasker/ except the translation sources (the .po files,
+    which stay out of it: only the compiled .mo catalogs are read when MapTasker runs), and nothing it does not (a
+    stray local file in the package folder is shipped with it -- one was: a ``.claude`` settings file with the
+    author's paths in it);
   * it installs, with its dependencies, into a fresh virtual environment;
   * every module in it imports there (a missing dependency, or a module that only works from the checkout);
   * ``maptasker -version`` runs, and says the wheel's own version;
@@ -33,6 +35,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = ROOT / "tests" / "data" / "synthetic_backup.xml"
 PACKAGE = "maptasker"
+# Tracked files the wheel leaves out on purpose: the translation sources.  translator.py loads the compiled messages.mo,
+# so a .po is about a third of the wheel's size for nothing at run time.  The sdist and the repository keep them, and
+# pyproject.toml's wheel 'exclude' is what keeps them out of the wheel.
+KEPT_OUT_OF_THE_WHEEL = (".po",)
 # A Project in the sample backup, which a Map of it has to name.
 SAMPLE_PROJECT = "Reminders"
 
@@ -87,10 +93,15 @@ def tracked_files() -> set[str]:
     return {line for line in listed.stdout.splitlines() if line}
 
 
+def expected_in_wheel() -> set[str]:
+    """What the wheel is meant to hold: every tracked file under maptasker/ but the ones kept out of it."""
+    return {name for name in tracked_files() if not name.endswith(KEPT_OUT_OF_THE_WHEEL)}
+
+
 def check_contents(wheel: Path) -> None:
-    """The wheel holds what the repository tracks under maptasker/, and nothing else."""
+    """The wheel holds what the repository tracks under maptasker/ (less the .po sources), and nothing else."""
     shipped = {name for name in zipfile.ZipFile(wheel).namelist() if name.startswith(f"{PACKAGE}/")}
-    tracked = tracked_files()
+    tracked = expected_in_wheel()
     missing, extra = sorted(tracked - shipped), sorted(shipped - tracked)
     problems = []
     if missing:

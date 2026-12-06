@@ -112,7 +112,10 @@ explicit = true
 packages = ["maptasker"]
 # Anything a tool leaves in the package folder is shipped with it unless named here: a .claude settings file with the
 # author's paths in it was (scripts/package_smoke.py checks the wheel holds what git tracks, and nothing else).
-exclude = [".claude", "Thumbs.db", ".DS_Store", "desktop.ini"]
+exclude = [".claude", "Thumbs.db", ".DS_Store", "desktop.ini", "*.po"]
+# The translation catalogs ship compiled (messages.mo, which is all translator.py loads); the .po sources are a third
+# of the wheel's size and are never read when MapTasker runs.  They stay in the repository and in the sdist, which
+# [tool.hatch.build.targets.sdist] above includes whole, for whoever builds or edits the translations.
 
 [dependency-groups]
 test = [
