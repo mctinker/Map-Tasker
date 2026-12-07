@@ -9,10 +9,12 @@ Module containing system constants for MapTasker.
 from __future__ import annotations
 
 import importlib.metadata
+import json
 import logging
 import os
 import re
 from enum import Enum
+from pathlib import Path
 
 import darkdetect  # pyright: ignore[reportMissingTypeStubs]  (no stubs are published for it)
 
@@ -392,78 +394,18 @@ TABLE_BORDER = f"\n<style> table, td, th {{ padding: 5px; border: 2px solid {TAB
 # which TOML writes with its UTC offset and which nothing compares with an older, naive entry.
 NOW_TIME = clock.now()
 
-OPENAI_MODELS = [
-    "gpt-5.5",
-    "gpt-5.5-pro",
-    "gpt-5.4",
-    "gpt-5.4-pro",
-    "gpt-5.4-mini",
-    "gpt-5.4-nano",
-    "gpt-5.3-Codex",
-    "gpt-5.2",
-    "gpt-5.2-pro",
-    "gpt-5.1",
-    "gpt-5",
-    "gpt-5-mini",
-    "gpt-5-nano",
-    "gpt-5-pro",
-    "gpt-4o",
-    "gpt-4o-latest",
-    "gpt-4o-mini",
-    "gpt-4.1",
-    "gpt-4.1-mini",
-    "gpt-4.1-nano",
-    "o1-mini",
-    "o1-pro",
-    "o1",
-    "o3",
-    "o3-pro",
-    "o4-mini",
-]
-LLAMA_MODELS = [
-    "aya",
-    "codegemma:2b",
-    "codellama:latest",
-    # "devstral",     # This model is 14gb!
-    "exaone-deep",
-    "gemma3:1b",
-    "gpt-oss",
-    "llama2",
-    "llama3.1",
-    "llama3.2",
-    "llama3.3",
-    "minimax-m3",
-    "mistral",
-    "mistral-nemo",
-    "phi3",
-    "phi4-mini",
-    "qwen3:1:latest",
-    "qwen3.5:0.8b",
-    "tinyllama",
-]
-# The Claude models the Analyze tab offers.  Ids are the exact strings the API takes: no date suffix,
-# which no current model has.
-ANTHROPIC_MODELS = [
-    "claude-fable-5-1",
-    "claude-haiku-4-5",
-    "claude-haiku-5-5",
-    "claude-opus-5",
-    "claude-opus-5-5",
-    "claude-sonnet-5",
-    "claude-sonnet-5-5",
-]
+# The AI models on offer are data: assets/json/ai_models.json, so a model can be added or retired without a code change.
+# The Claude ids there are the exact strings the API takes: no date suffix, which no current model has.
+_AI_MODELS_FILE = Path(__file__).resolve().parents[2] / "assets" / "json" / "ai_models.json"
+_AI_MODELS = json.loads(_AI_MODELS_FILE.read_text(encoding="utf-8"))
+OPENAI_MODELS: list[str] = _AI_MODELS["openai"]
+LLAMA_MODELS: list[str] = _AI_MODELS["llama"]
+# The Claude models the Analyze tab offers.
+ANTHROPIC_MODELS: list[str] = _AI_MODELS["anthropic"]
 # Those, and the earlier ones that are still served: what the extended list offers when the Models API
 # cannot be asked (no key yet, or no connection).
-ANTHROPIC_EXTENDED_MODELS = [
-    "claude-fable-5",
-    *ANTHROPIC_MODELS,
-    "claude-opus-4-5",
-    "claude-opus-4-6",
-    "claude-opus-4-7",
-    "claude-opus-4-8",
-    "claude-sonnet-4-5",
-    "claude-sonnet-4-6",
-]
+ANTHROPIC_EXTENDED_MODELS: list[str] = _AI_MODELS["anthropic_extended"]
+GEMINI_MODELS: list[str] = _AI_MODELS["gemini"]
 # Model names that were listed with the wrong spelling, and what Google actually calls them.  A
 # settings file saved while the wrong one was offered is carried over (see getputer).
 RENAMED_AI_MODELS = {"gemini-3.1-flash_lite": "gemini-3.1-flash-lite"}
@@ -472,17 +414,6 @@ RENAMED_AI_MODELS = {"gemini-3.1-flash_lite": "gemini-3.1-flash-lite"}
 RETIRED_AI_NAMES = ("DeepSeek",)
 RETIRED_AI_MODEL_PREFIXES = ("deepseek",)
 
-GEMINI_MODELS = [
-    "gemini-3.1-flash-lite",
-    "gemini-3.1-pro-preview",
-    "gemini-3.5-flash",
-    "gemini-3.5-flash-lite",
-    "gemini-3.6-flash",
-    "gemini-3.7-flash",
-    "gemini-3.8-flash",
-    "gemini-3.8-flash-lite",
-    "gemini-4-argon",
-]
 MODEL_GROUPS = {
     "OpenAI": OPENAI_MODELS,
     "Anthropic": ANTHROPIC_MODELS,

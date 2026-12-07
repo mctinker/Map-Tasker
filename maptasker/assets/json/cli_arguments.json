@@ -30,7 +30,7 @@
   },
   "groups": {"android": {"title": "mutually inclusive"}, "everything": {"exclusive": true}, "single": {"exclusive": true}, "color": {"title": "Output Color Options"}},
   "arguments": [
-    {"names": ["-ai_model"], "help": "The model to use for Profiles and Tasks Ai analysis.", "choices": "@ai_models", "nargs": 1, "required": false},
+    {"names": ["-ai_model"], "help": ["The model to use for Profiles and Tasks Ai analysis.", "   Enter '-ai_model list' for the models MapTasker knows of.", "   A name that is not on the list is accepted, with a warning.", ""], "metavar": "MODEL", "type": "ai_model", "nargs": 1, "required": false},
     {"names": ["-android_ipaddr"], "help": ["TCP/IP Address of Android device running Tasker server", "   Example: -android_ipaddr 192.168.0.210", "   Also requires -android_port and -android_file arguments", ""], "nargs": 1, "default": "", "required": false, "type": "ipaddr", "group": "android"},
     {"names": ["-android_port"], "help": [" Port number of Android device running Tasker server", "    Example: -android_port 1821", "Also requires -android_ipaddr and -android_file arguments", ""], "nargs": 1, "default": "", "required": false, "type": "port", "group": "android"},
     {"names": ["-android_file"], "help": [" File location of Tasker backup file on Android device", "    Example: -a-android_file /Tasker/configs/user/backup.xml", "Also requires -android_ipaddr and -android_port arguments", ""], "nargs": 1, "default": "", "required": false, "type": "file", "group": "android"},

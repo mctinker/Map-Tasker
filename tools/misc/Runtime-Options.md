@@ -25,7 +25,7 @@ _Generated from the MapTasker 16.1.0 source by `build_runtime_options_wiki.py`._
 
 | Option | Value | Default | What it does |
 | --- | --- | --- | --- |
-| `-ai_model` | _one of the choices below_ |  | The model to use for Profiles and Tasks Ai analysis.<br>_Choices:_ `gpt-5.5`, `gpt-5.5-pro`, `gpt-5.4`, `gpt-5.4-pro`, `gpt-5.4-mini`, `gpt-5.4-nano`, `gpt-5.3-Codex`, `gpt-5.2`, `gpt-5.2-pro`, `gpt-5.1`, `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `gpt-4o`, `gpt-4o-latest`, `gpt-4o-mini`, `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `o1-mini`, `o1-pro`, `o1`, `o3`, `o3-pro`, `o4-mini`, `aya`, `codegemma:2b`, `codellama:latest`, `exaone-deep`, `gemma3:1b`, `gpt-oss`, `llama2`, `llama3.1`, `llama3.2`, `llama3.3`, `minimax-m3`, `mistral`, `mistral-nemo`, `phi3`, `phi4-mini`, `qwen3:1:latest`, `qwen3.5:0.8b`, `tinyllama`, `claude-fable-5-1`, `claude-haiku-4-5`, `claude-haiku-5-5`, `claude-opus-5`, `claude-opus-5-5`, `claude-sonnet-5`, `claude-sonnet-5-5`, `gemini-3.1-flash-lite`, `gemini-3.1-pro-preview`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.6-flash`, `gemini-3.7-flash`, `gemini-3.8-flash`, `gemini-3.8-flash-lite`, `gemini-4-argon` |
+| `-ai_model` | `MODEL` |  | The model to use for Profiles and Tasks Ai analysis.<br>Enter '-ai_model list' for the models MapTasker knows of.<br>A name that is not on the list is accepted, with a warning. |
 | `-appearance` | `{system,light,dark}` | `system` | Display appearance mode: system (default), light, dark<br>Example: `-appearance dark` |
 | `-conditions` |  |  | Display the condition(s) for Profiles and Tasks |
 | `-debug` |  |  | Print and log debug information |

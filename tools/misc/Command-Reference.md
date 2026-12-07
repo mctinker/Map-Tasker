@@ -1505,7 +1505,7 @@ maptasker [arguments]
 
 | Argument | Choices | What it does |
 | --- | --- | --- |
-| `-ai_model` | the available AI models | The model to use for Profiles and Tasks Ai analysis. |
+| `-ai_model` |  | The model to use for Profiles and Tasks Ai analysis.<br>Enter '-ai_model list' for the models MapTasker knows of.<br>A name that is not on the list is accepted, with a warning. |
 | `-android_file` |  | File location of Tasker backup file on Android device<br>Example: -a-android_file /Tasker/configs/user/backup.xml<br>Also requires -android_ipaddr and -android_port arguments |
 | `-android_ipaddr` |  | TCP/IP Address of Android device running Tasker server<br>Example: -android_ipaddr 192.168.0.210<br>Also requires -android_port and -android_file arguments |
 | `-android_port` |  | Port number of Android device running Tasker server<br>Example: -android_port 1821<br>Also requires -android_ipaddr and -android_file arguments |

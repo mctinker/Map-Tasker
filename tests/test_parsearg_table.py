@@ -12,10 +12,8 @@ import json
 import sys
 
 import pytest
-from maptasker.src.core import parsearg
-from maptasker.src.core.sysconst import TYPES_OF_COLORS
-
-from tests.doubles import required
+from maptasker.src.core import parsearg, sysconst
+from maptasker.src.core.sysconst import MODEL_GROUPS, TYPES_OF_COLORS
 
 
 @pytest.fixture(scope="module")
@@ -33,8 +31,6 @@ def test_every_type_group_and_choice_the_table_names_exists(table: dict) -> None
         assert entry.get("type", "str") in parsearg._ARGUMENT_TYPES
         if "group" in entry:
             assert entry["group"] in table["groups"]
-        if isinstance(entry.get("choices"), str):
-            assert entry["choices"] in parsearg._ARGUMENT_CHOICES
         assert ("names" in entry) != ("expand" in entry)
 
 
@@ -89,13 +85,51 @@ def test_what_the_table_forbids_is_refused(argv: list[str], capsys: pytest.Captu
     assert capsys.readouterr().err
 
 
-def test_the_ai_models_offered_are_the_ones_the_program_knows() -> None:
-    parser = parsearg.build_parser()
-    action = next(action for action in parser._actions if "-ai_model" in action.option_strings)
+def test_the_help_names_no_models_and_points_to_the_list() -> None:
+    help_text = parsearg.build_parser().format_help()
 
-    choices = list(required(action.choices))
-    assert choices == parsearg._ARGUMENT_CHOICES["@ai_models"]()
-    assert len(choices) > 10
+    assert "[-ai_model MODEL]" in help_text
+    assert "-ai_model list" in help_text
+    assert "gpt-5" not in help_text
+    assert "claude-" not in help_text
+
+
+def test_ai_model_list_prints_every_model_by_provider_and_ends_the_run(capsys: pytest.CaptureFixture) -> None:
+    with pytest.raises(SystemExit) as ended:
+        _parse("-ai_model", "list")
+
+    assert ended.value.code == 0
+    shown = capsys.readouterr().out
+    for provider, models in MODEL_GROUPS.items():
+        assert f"{provider}:" in shown
+        for model in models:
+            assert f"  {model}\n" in shown + "\n"
+
+
+def test_a_listed_model_is_accepted_quietly(capsys: pytest.CaptureFixture) -> None:
+    assert _parse("-ai_model", "gpt-5.5").ai_model == ["gpt-5.5"]
+
+    assert "not one of the AI models" not in capsys.readouterr().err
+
+
+def test_an_unlisted_model_is_accepted_with_a_warning(capsys: pytest.CaptureFixture) -> None:
+    assert _parse("-ai_model", "gpt-9-turbo").ai_model == ["gpt-9-turbo"]
+
+    captured = capsys.readouterr()
+    assert "gpt-9-turbo" in captured.out + captured.err
+    assert "-ai_model list" in captured.out + captured.err
+
+
+def test_the_model_lists_come_from_the_data_file() -> None:
+    with open(sysconst._AI_MODELS_FILE, encoding="utf-8") as file:
+        data = json.load(file)
+
+    assert data["openai"] == sysconst.OPENAI_MODELS
+    assert data["llama"] == sysconst.LLAMA_MODELS
+    assert data["gemini"] == sysconst.GEMINI_MODELS
+    assert data["anthropic"] == sysconst.ANTHROPIC_MODELS
+    assert set(sysconst.ANTHROPIC_MODELS) <= set(data["anthropic_extended"])
+    assert all(len(models) == len(set(models)) for models in sysconst.MODEL_GROUPS.values())
 
 
 def test_hidden_options_stay_out_of_the_help() -> None:

@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file!
 ### Changed
 
 - Changed: MapTasker now keeps its notes, saved Task tests, Naming Rules, New-Phone ticks, caches and Timeline history in your Output Folder, shown at the top of the window as User Home, instead of in whatever folder you start it from, and moves them with it when you change the Output Folder. Your settings stay in a fixed per-user folder (MAPTASKER_HOME can name another), and files an earlier version left in the folder you start from are moved over the first time they are needed.
+- Changed: `maptasker -h` no longer prints about 60 AI model names in its usage line; `maptasker -ai_model list` shows them by provider instead. A model name that is not on the list is now accepted with a warning rather than refused, so a newly released model works straight away.
 
 ### Removed
 

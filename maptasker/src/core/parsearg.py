@@ -18,14 +18,7 @@ from maptasker.src.core import console
 from maptasker.src.core.mapfonts import get_monospaced_fonts
 from maptasker.src.core.maputils import validate_ip_address, validate_port
 from maptasker.src.core.mtexcept import MapTaskerError
-from maptasker.src.core.sysconst import (
-    ANTHROPIC_MODELS,
-    GEMINI_MODELS,
-    LLAMA_MODELS,
-    OPENAI_MODELS,
-    TYPES_OF_COLORS,
-    logger,
-)
+from maptasker.src.core.sysconst import MODEL_GROUPS, TYPES_OF_COLORS, logger
 
 
 # Validate the -view_limit value
@@ -159,6 +152,39 @@ def font_validation(x: str) -> str:
 
 
 ################################################################################
+# Validate the AI model entered
+################################################################################
+def model_list_text() -> str:
+    """The AI models MapTasker knows of, a provider to a paragraph, as '-ai_model list' prints them."""
+    lines = ["AI models MapTasker knows of (assets/json/ai_models.json), by provider:"]
+    for provider, models in MODEL_GROUPS.items():
+        lines.extend(["", f"{provider}:", *(f"  {model}" for model in models)])
+    lines.extend(["", "Any other name is passed to the provider as given."])
+    return "\n".join(lines)
+
+
+def ai_model_validation(x: str) -> str:
+    """
+    Check the AI model named on the command line
+    Args:
+        x: The model name, or 'list'
+    Returns:
+        x: The model name, unchanged
+    - 'list' prints the models that are known and ends the run, as '-h' does
+    - A name that is not known is accepted with a warning: providers add models faster than a list can follow
+    """
+    if x.strip().lower() == "list":
+        console.say(model_list_text())
+        raise SystemExit(0)
+    if x not in {model for models in MODEL_GROUPS.values() for model in models}:
+        console.warn(
+            f"'{x}' is not one of the AI models MapTasker lists (see '-ai_model list'); "
+            "it will be passed to the provider as given.",
+        )
+    return x
+
+
+################################################################################
 # Validate file location entered
 ################################################################################
 def file_validation(file: str) -> str:
@@ -193,14 +219,11 @@ _ARGUMENT_TYPES = {
     "port": port_validation,
     "file": file_validation,
     "font": font_validation,
+    "ai_model": ai_model_validation,
     "indent": indentation_validation,
     "view_limit": validate_view_limit,
     "int": int,
     "str": str,
-}
-# What an argument's "choices" may name rather than list: values the program already holds.
-_ARGUMENT_CHOICES = {
-    "@ai_models": lambda: OPENAI_MODELS + LLAMA_MODELS + ANTHROPIC_MODELS + GEMINI_MODELS,
 }
 # Table keys that are not add_argument's own, and so are not passed to it.
 _NOT_ARGPARSE = {"names", "group", "hidden", "comment"}
@@ -229,8 +252,6 @@ def _argument_keywords(entry: dict[str, Any]) -> dict[str, Any]:
         keywords["help"] = _text(keywords["help"])
     if "type" in keywords:
         keywords["type"] = _ARGUMENT_TYPES[keywords["type"]]
-    if isinstance(keywords.get("choices"), str):
-        keywords["choices"] = _ARGUMENT_CHOICES[keywords["choices"]]()
     return keywords
 
 
