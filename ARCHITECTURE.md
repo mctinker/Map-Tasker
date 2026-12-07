@@ -100,6 +100,7 @@ increase shows up in review with its reason.
 | build speed | the Map and Diagram build times, against a copy of `tests/data` scaled up, in units of a fixed piece of Python work so the machine does not matter; more than 25% slower fails | `scripts/perf_baseline.json` | `python scripts/perf_check.py` |
 | import layers | the table above | `[tool.importlinter]` | `lint-imports` |
 | package smoke test | the built wheel installs into an empty environment and runs: it holds every file git tracks under `maptasker/` and no more, every module imports, and `-version`, `-healthcheck` and `-export` work on a sample backup | -- | `python scripts/package_smoke.py` |
+| upgrade smoke test | the Upgrade button over a real install, with the real installer: the previous release (from the index) is upgraded to the built wheel by its own Upgrade code, and the built wheel to a newer version, with uv and with the pip fallback; the result must be the version asked for, pass `pip check` and still read a backup.  On Windows it goes through the helper that installs once MapTasker has closed | -- | `python scripts/upgrade_smoke.py --dist dist` |
 | dependency audit | the versions pinned in `uv.lock` against the known-vulnerability databases | -- | `scripts/dependency_audit.sh` |
 
 ## Continuous integration

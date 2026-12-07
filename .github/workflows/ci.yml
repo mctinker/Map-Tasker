@@ -255,3 +255,37 @@ jobs:
         with:
           name: dist
           path: dist/
+
+  # The Upgrade button, run for real over a real install.  package_smoke.py (the build job) installs the wheel but never
+  # upgrades one, and the Upgrade code is otherwise tested against mocks.  This installs the previous release from the
+  # index, upgrades it to the wheel just built with that release's own Upgrade code, then upgrades the built wheel to a
+  # newer version with its own (with uv, and with the pip fallback).  Windows is the reason it runs on all three
+  # systems: a running program's files cannot be replaced there, and the button goes through a helper that installs once
+  # MapTasker has closed.  See scripts/upgrade_smoke.py.
+  upgrade:
+    name: upgrade (${{ matrix.os == 'windows-latest' && 'windows' || matrix.os == 'macos-latest' && 'macos' || 'linux' }})
+    needs: build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+          enable-cache: true
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - name: Upgrade an installed MapTasker
+        run: uv run --no-project python scripts/upgrade_smoke.py --dist dist

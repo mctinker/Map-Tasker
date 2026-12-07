@@ -133,6 +133,10 @@ else
     # environment and runs it: the files it must hold, every module importing, and the command line reading a backup.
     # Needs a network (the dependencies come from the index).
     run_gate "package smoke test" uv run --no-sync python scripts/package_smoke.py --dist "$DIST"
+
+    # The Upgrade button over a real install: the previous release (from the index) upgraded to that wheel by its own
+    # Upgrade code, and that wheel upgraded to a newer version, with uv and with the pip fallback.  Needs a network.
+    run_gate "upgrade smoke test" uv run --no-sync python scripts/upgrade_smoke.py --dist "$DIST"
 fi
 
 printf '%s\n' "${BOLD}── summary${RESET}"

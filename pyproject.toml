@@ -927,6 +927,7 @@ strict = [
     "tests/test_tasks.py",
     "tests/test_taskstep_calls.py",
     "tests/test_tndesc.py",
+    "tests/test_upgrade_smoke.py",
     "tests/test_userhome.py",
     "tests/test_userintr_tasktests.py",
     "tests/test_variable_table_width.py",
