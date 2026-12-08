@@ -119,6 +119,21 @@ increase shows up in review with its reason.
 advisory is published on its own schedule and has nothing to do with the change being tested.  Dependabot
 (`.github/dependabot.yml`) opens a weekly pull request for the locked dependencies and the workflow actions.
 
+Mutation testing is run by hand, locally, and never on GitHub (`scripts/mutation_run.py`, with mutmut, configured under
+`[tool.mutmut]`): it changes the code in `core` and `mapgen` a little at a time and runs the tests that reach each change.  A
+change no test fails on is a *survivor* -- a line the tests execute but would not notice breaking -- and the report lists
+each one with the change that was made, as the test still to be written.  It is not a gate and not in `run-ci.sh`: it takes
+hours for all of it (about 34,000 mutants), so take a module at a time --
+`uv run --group mutation python scripts/mutation_run.py --module maptasker.src.mapgen.colors` -- or the whole in parts with
+`--shard 1/4` ... `--shard 4/4`.  The report shows the change made in every survivor (`--diffs N` limits that to the first N of each module), and
+reads them: for each function it says what kinds of change survived (numbers, texts, a value dropped, a comparison ...), what to
+assert, and which test files already reach it -- the one named for the module first.  A survivor that is a call's argument,
+most of them in one function, usually means a test's stand-in for that call drops its arguments.  A run in which mutants crash
+(mutmut's "segfault") says so at the top and is not to be trusted; on macOS the cause was darkdetect's theme call in a forked
+worker, which `tests/mutation_guard.py` keeps out.  mutmut keeps its results in the untracked `mutants/` folder, so a run can be stopped and
+resumed.  The tests that read the source text itself cannot run against rewritten source and are left out of it
+(`pytest_add_cli_args` under `[tool.mutmut]`).
+
 Tests are type-checked like the source (the typecheck ratchet above).  `tests/doubles.py` builds the stand-ins a test hands
 to code that wants a `RunState`, a `MyGui` or a `RunConfig` (`fake_state`, `fake_window`, `fake_config`) and narrows what a
 test knows to be there (`required` for a value that may be `None`, `expect` for one that is a result or an error message), so

@@ -153,6 +153,12 @@ dev = [
 ai-dev = [
     "maptasker[ai]",
 ]
+# mutmut, for the mutation run (scripts/mutation_run.py, run by hand, never on GitHub): it changes the code a little at
+# a time and reports the changes no test notices.  Slow, so it is neither in the test group nor in CI.
+mutation = [
+    {include-group = "test"},
+    "mutmut>=3.10.0",
+]
 # ai-translator, which pulls in openai.  Nothing in the repository imports it.
 translate = [
     "ai-translator>=0.1.0",
@@ -333,6 +339,9 @@ max-complexity = 12
 'scripts/docs_check.py' = ['S603']
 # release_guard.py asks GitHub through the `gh` CLI the runner already has, with a fixed command and the repository's own name.
 'scripts/release_guard.py' = ['S603', 'S607']
+# mutation_run.py runs mutmut from the project's own interpreter (S603), and imports it inside the function that uses it:
+# only a mutation run has mutmut installed, and the parts that are tested without one must not need it (PLC0415).
+'scripts/mutation_run.py' = ['PLC0415', 'S603']
 # xmldata.py reads a Tasker backup with the standard library's own C parser, which is several times faster than
 # defusedxml's pure-Python one (S314).  What defusedxml was there to refuse -- a document that declares an entity -- is
 # refused before the parse begins (see ENTITY_DECLARATION).  Shares from strangers are still read with defusedxml.
@@ -393,6 +402,48 @@ testpaths = ["tests"]
 # 52 tests are async and rely on the @pytest.mark.asyncio marker.
 asyncio_mode = "strict"
 asyncio_default_fixture_loop_scope = "function"
+
+# Mutation testing (scripts/mutation_run.py): mutmut changes the code in core and mapgen a little at a time -- a `<` to a
+# `<=`, a `+` to a `-`, a string emptied -- and runs the tests that reach it.  A change no test fails on is a "survivor":
+# a line the tests execute but would not notice breaking, which is the missing test.  mutmut copies what is named here
+# into mutants/ and runs the tests there, so the tests' own files (tools/, scripts/, the READMEs) are copied too.
+[tool.mutmut]
+source_paths = ["maptasker/src/core", "maptasker/src/mapgen"]
+pytest_add_cli_args_test_selection = ["tests/"]
+# Tests that read the source text itself (what names it holds, what the dead-code scan finds, the call sites of a helper)
+# or the git checkout: mutmut rewrites the source and runs where there is no checkout, so they fail before a single
+# mutant is tried.  Each is a check on the code's shape, not on what it does, which is what is being measured here.
+pytest_add_cli_args = [
+    # Loaded before anything else: keeps darkdetect's call into the macOS Objective-C runtime out of the run.  mutmut forks
+    # its workers from the process that ran the whole suite, and a fork of one that has made that call crashes with a
+    # segmentation fault in the first test that asks for the theme again, which mutmut reports as "segfault".
+    "-p",
+    "tests.mutation_guard",
+    "--ignore=tests/test_assettext.py",
+    "--ignore=tests/test_release_scripts.py",
+    "--deselect=tests/test_dead_code_check.py::test_nothing_in_the_source_is_unused",
+    "--deselect=tests/test_device_requests.py::test_a_request_made_on_the_event_loop_is_logged_with_its_caller",
+    "--deselect=tests/test_primitem.py::test_everything_the_program_uses_on_prime_items_is_declared",
+    "--deselect=tests/test_primitem.py::test_loading_a_backup_builds_the_tables_an_empty_one_starts_with",
+    "--deselect=tests/test_global_state.py::test_no_new_function_reads_the_global_run",
+    "--deselect=tests/test_translation_ratchet.py::test_the_committed_baseline_is_the_drift_found_now",
+    "--deselect=tests/test_drawer_search.py::test_every_command_is_in_the_section_it_was_proposed_to_be_in_and_only_there",
+    "--deselect=tests/test_gui_readiness.py::test_the_button_sits_with_the_redact_box_in_the_project_dialog",
+]
+timeout_constant = 15.0
+also_copy = [
+    "maptasker",
+    "tools",
+    "scripts",
+    "pyproject.toml",
+    "README.md",
+    "README_PyPl.md",
+    "README_translated",
+    "ARCHITECTURE.md",
+    "Changelog.md",
+    "sample.prj.xml",
+    "documentation_images",
+]
 
 [tool.coverage.run]
 source = ["maptasker"]
@@ -927,6 +978,8 @@ strict = [
     "tests/test_tasks.py",
     "tests/test_taskstep_calls.py",
     "tests/test_tndesc.py",
+    "tests/mutation_guard.py",
+    "tests/test_mutation_run.py",
     "tests/test_upgrade_smoke.py",
     "tests/test_userhome.py",
     "tests/test_userintr_tasktests.py",
