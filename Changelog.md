@@ -22,6 +22,8 @@ All notable changes to this project will be documented in this file!
 
 ### Fixed
 
+- Fixed: When the Android device cannot be reached, the error now says why in brackets, such as Connection refused or No route to host, instead of only that it is unreachable.
+- Fixed: An IP address or port with a stray space or line break beside it, as often happens when pasted, no longer makes Click Here to Set XML Details report a reachable Android device as unreachable. The extra space is now ignored.
 - Fixed: The icon on the Import With Dependencies button no longer spills out of the button in the right-hand panel. It now sits at the start of the label, as on Get Local XML File, and the button grows taller if the label needs a second line.
 
 ### Known Issues

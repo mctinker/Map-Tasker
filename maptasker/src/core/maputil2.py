@@ -404,8 +404,11 @@ def _device_call(
             response = getattr(requests, method)(url, **request_arguments)
         except InvalidSchema:
             error_message, retryable = f"Request failed for url: {url} .  Invalid url!", False
-        except RequestsConnectionError:
-            error_message, retryable = f"Request failed for url: {url} .  Connection error! {unreachable}", True
+        except RequestsConnectionError as error:
+            error_message, retryable = (
+                f"Request failed for url: {url} .  Connection error! {unreachable} [Cause: {_root_cause(error)}]",
+                True,
+            )
         except Timeout:
             waited = float(cast("float", request_arguments.get("timeout") or 0))
             if device is not None:
@@ -429,6 +432,21 @@ def _device_call(
 
     logger.debug(error_message)
     return None, error_message, retryable
+
+
+def _root_cause(error: BaseException) -> str:
+    """What the operating system or the library said at the bottom of a failed connection, in a few words.
+
+    requests wraps the real reason ('Connection refused', 'No route to host', 'Network is unreachable', a reset, a
+    name that did not resolve) three exceptions deep, under a message that is mostly the URL -- so the one fact that
+    says why the phone could not be reached is the one that was never shown.
+    """
+    seen = {id(error)}
+    while (inner := error.__cause__ or error.__context__) is not None and id(inner) not in seen:
+        seen.add(id(inner))
+        error = inner
+    reason = " ".join(str(error).split())
+    return f"{type(error).__name__}: {reason}"[:160]
 
 
 def spaced_attempts(attempts: int, interval_seconds: float) -> Iterator[int]:

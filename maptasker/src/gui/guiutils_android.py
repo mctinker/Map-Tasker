@@ -229,6 +229,17 @@ def remember_android_address_fields(
         dialog.on_value_change(lambda event: None if event.value else keep())
 
 
+def _reason_of(message: str) -> str:
+    """The part of a failed request's message that says why: the cause in brackets, else the status, else all of it."""
+    if "[Cause: " in message:
+        return message.split("[Cause: ", 1)[1].rsplit("]", 1)[0]
+    if "status code" in message:
+        return "status code " + message.split("status code", 1)[1].split(".", 1)[0].strip()
+    if "Timeout" in message:
+        return "no answer in time"
+    return message[:160]
+
+
 # Ping the Android evice to make sure it is reachable.
 async def ping_android_device(self: "MyGui", ipaddr: str, port: str) -> bool:
     """
@@ -237,6 +248,13 @@ async def ping_android_device(self: "MyGui", ipaddr: str, port: str) -> bool:
     Instead of a generic ping or raw socket connect, this utilizes the app's native
     'http_request' functionality inside a background thread pool to ensure total accuracy.
     """
+
+    # An address or port typed or pasted into a field with a space or a newline beside it is the same address to a
+    # person and a malformed URL to requests, which fails at once -- and the message below then says the device is
+    # unreachable when it was never asked.  Every caller hands over a field's value as it is, so it is trimmed here.
+    ipaddr, port = ipaddr.strip(), port.strip()
+
+    failure: list[str] = []
 
     # 1. Define the internal network check using your app's true HTTP handshake logic.
     # This executes inside a worker thread pool, keeping NiceGUI's loop operational.
@@ -253,7 +271,10 @@ async def ping_android_device(self: "MyGui", ipaddr: str, port: str) -> bool:
         # Android feature -- failed for anyone who had the server running perfectly
         # well but had never imported that Profile.  Nothing needs it any more (see
         # devicefiles.fetch_file_list_from_device), and the probe should not either.
-        return_code, _ = http_request(ipaddr, port, "/Tasker", "file", "")
+        return_code, answer = http_request(ipaddr, port, "/Tasker", "file", "")
+        if return_code not in (0, 6):
+            # Kept for the message below: the reason the device could not be reached is the one thing that says what to fix.
+            failure.append(str(answer))
         # 0 is a 200 and 6 is a 404 -- either way the server answered, which is the
         # whole question here.  Anything else is a connection failure, a timeout or a
         # server error, and none of those mean 'reachable'.
@@ -282,5 +303,8 @@ async def ping_android_device(self: "MyGui", ipaddr: str, port: str) -> bool:
         f"{translate_string('Error')}: {translate_string('Android device at')} {ipaddr}:{port} "
         f"{translate_string('is unreachable')}. {translate_string('Check your IP/Port and verify the Tasker HTTP server is running')}."
     )
+    if failure:
+        logger.warning(f"The Android device did not answer the probe: {failure[-1]}")
+        error_msg += f"  ({_reason_of(failure[-1])})"
     self.display_message_box(error_msg, "Red")
     return False

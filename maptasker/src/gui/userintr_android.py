@@ -1439,6 +1439,9 @@ class AndroidEventHandlers(HandlerGroup):
             else ((gui.file_entry.value or "") if hasattr(gui, "file_entry") and gui.file_entry else "")
         )
 
+        # A value pasted with a space or a newline beside it is not an address to the device.
+        android_ipaddr, android_port, android_file = android_ipaddr.strip(), android_port.strip(), android_file.strip()
+
         # Kept whether or not the device answers: the next try, in this session or the next,
         # should start from what was typed rather than from the default.
         remember_android_address(gui, android_ipaddr, android_port)

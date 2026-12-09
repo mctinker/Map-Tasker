@@ -67,6 +67,18 @@ async def test_a_phone_that_answers_is_reachable_whether_or_not_it_has_the_folde
 
 
 @pytest.mark.asyncio
+async def test_an_address_or_port_with_a_space_or_newline_beside_it_is_still_the_phone(
+    phone: FakeTasker, window: SimpleNamespace
+) -> None:
+    """A pasted address is padded as often as not, and a padded one is a malformed URL that never reaches the phone."""
+    assert await guiutils_android.ping_android_device(_gui(window), f" {phone.address} ", f"{phone.port}\n") is True
+
+    assert window.said == []
+    assert phone.seen("GET", "/file/Tasker")
+    assert f"{phone.address}:{phone.port}..." in window.notes[0][0]
+
+
+@pytest.mark.asyncio
 async def test_a_phone_that_is_not_there_is_called_unreachable_in_red(
     phone: FakeTasker, window: SimpleNamespace
 ) -> None:
@@ -79,6 +91,8 @@ async def test_a_phone_that_is_not_there_is_called_unreachable_in_red(
     assert colour == "Red"
     assert f"{phone.address}:{port}" in message
     assert "unreachable" in message
+    # And why, in the operating system's words, since "unreachable" is also what a blocked or reset connection says.
+    assert "ConnectionRefusedError" in message
 
 
 @pytest.mark.asyncio
