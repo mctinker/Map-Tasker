@@ -13,7 +13,8 @@
     "              actionc.action_codes; '' when MapTasker has no code for it, in which case the row is reference only.",
     "'changes'     a release that removed, renamed or changed something in a way that can break a configuration written",
     "              before it.  'keys' are the actions, events and states it affects; empty means it affects everything.",
-    "              'named' says what they are called for the reader.  'kind' is removed, renamed or changed.",
+    "              'named' says what they are called for the reader.  'kind' is removed, renamed or changed.  'post' is the release notes page, or the [dev] beta post, that lists it,",
+    "              and is left out where neither says so.",
     "",
     "",
     "'since' is the first Tasker version the author announced the item in: the [dev] beta post on r/tasker that lists it as added",
@@ -1824,6 +1825,7 @@
       "release": "5.0",
       "kind": "changed",
       "text": "A value starting with ~R or !~R in a match now means regular expression or negated regular expression.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.0.html",
       "keys": [],
       "named": []
     },
@@ -1831,6 +1833,7 @@
       "release": "5.0",
       "kind": "renamed",
       "text": "Lock Screen became Display > Turn Off.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.0.html",
       "keys": [
         "248t"
       ],
@@ -1842,6 +1845,7 @@
       "release": "5.0",
       "kind": "renamed",
       "text": "Scan Card became Scan Media.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.0.html",
       "keys": [
         "459t"
       ],
@@ -1853,6 +1857,7 @@
       "release": "5.0",
       "kind": "removed",
       "text": "Set Tasker Pref can no longer be called from other apps.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.0.html",
       "keys": [
         "133t"
       ],
@@ -1864,6 +1869,7 @@
       "release": "5.0",
       "kind": "removed",
       "text": "Set Time Zone is unavailable on Android 8 and later.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.0.html",
       "keys": [],
       "named": []
     },
@@ -1871,6 +1877,7 @@
       "release": "5.0",
       "kind": "renamed",
       "text": "Silent Mode became Vibrate Mode.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.0.html",
       "keys": [
         "310t"
       ],
@@ -1882,6 +1889,7 @@
       "release": "5.0",
       "kind": "changed",
       "text": "Splitter text in Variable Split and Array Set now accepts newlines.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.0.html",
       "keys": [
         "590t",
         "354t"
@@ -1895,6 +1903,7 @@
       "release": "5.0",
       "kind": "removed",
       "text": "Wifi Tether needs root on Android 7; the plugin is the alternative.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.0.html",
       "keys": [
         "113t"
       ],
@@ -1906,6 +1915,7 @@
       "release": "5.1",
       "kind": "removed",
       "text": "App creation no longer has the Use External Storage preference; it always uses internal storage.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.1.html",
       "keys": [],
       "named": []
     },
@@ -1913,6 +1923,7 @@
       "release": "5.2",
       "kind": "changed",
       "text": "Compose Email now lists only email apps.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.2.html",
       "keys": [
         "125t"
       ],
@@ -1924,6 +1935,7 @@
       "release": "5.5",
       "kind": "changed",
       "text": "HTTP actions accept user-installed HTTPS certificates.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.5.html",
       "keys": [
         "118t"
       ],
@@ -1935,6 +1947,7 @@
       "release": "5.7.1",
       "kind": "changed",
       "text": "%DATE is rendered with the system locale.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.7.html",
       "keys": [],
       "named": []
     },
@@ -1942,6 +1955,7 @@
       "release": "5.7.1",
       "kind": "changed",
       "text": "On Android 6 and later, Do Not Disturb, ringer and system volume actions use the Do Not Disturb permission.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.7.html",
       "keys": [
         "313t"
       ],
@@ -1953,6 +1967,7 @@
       "release": "5.7.1",
       "kind": "removed",
       "text": "The Android Cloud Backup option is gone; use Google Drive Backup.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.7.html",
       "keys": [],
       "named": []
     },
@@ -1960,6 +1975,7 @@
       "release": "5.7.1",
       "kind": "changed",
       "text": "The Do Not Disturb option None was renamed No Interruptions.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.7.html",
       "keys": [],
       "named": []
     },
@@ -1967,6 +1983,7 @@
       "release": "5.8",
       "kind": "changed",
       "text": "App Info always returns non-array variables, and arrays only when needed.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.8.html",
       "keys": [
         "335t"
       ],
@@ -1978,6 +1995,7 @@
       "release": "5.8",
       "kind": "changed",
       "text": "HTTP Request sends no body with GET and HEAD, and takes its upload content type from Headers.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.8.html",
       "keys": [
         "339t"
       ],
@@ -1989,6 +2007,7 @@
       "release": "5.8",
       "kind": "changed",
       "text": "In app events the first %evtprm value is now the package name.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.8.html",
       "keys": [
         "2078e"
       ],
@@ -2000,6 +2019,7 @@
       "release": "5.8",
       "kind": "changed",
       "text": "Output variables set to null are now empty instead of the text null.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.8.html",
       "keys": [],
       "named": []
     },
@@ -2007,6 +2027,7 @@
       "release": "5.8",
       "kind": "changed",
       "text": "The Mobile Network state now needs the READ_PHONE_STATE permission.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.8.html",
       "keys": [
         "110s"
       ],
@@ -2018,6 +2039,7 @@
       "release": "5.9.1",
       "kind": "changed",
       "text": "Reading the clipboard in the background on Android 10 needs WRITE_SECURE_SETTINGS.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.9.html",
       "keys": [
         "402t"
       ],
@@ -2029,6 +2051,7 @@
       "release": "5.9.1",
       "kind": "changed",
       "text": "Variable Clear clears all user variables only when Clear All Variables is selected.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.9.html",
       "keys": [
         "549t"
       ],
@@ -2040,6 +2063,7 @@
       "release": "5.9.3",
       "kind": "changed",
       "text": "Empty String values are treated as unset in every condition.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.9.3.html",
       "keys": [],
       "named": []
     },
@@ -2047,6 +2071,7 @@
       "release": "5.9.3",
       "kind": "changed",
       "text": "For File Modified, %evtprm(1) is now the path of the changed file, URL-decoded.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.9.3.html",
       "keys": [
         "222e"
       ],
@@ -2058,6 +2083,7 @@
       "release": "5.9.3",
       "kind": "changed",
       "text": "Kill App uses ADB Wifi when it is available.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.9.3.html",
       "keys": [
         "18t"
       ],
@@ -2069,6 +2095,7 @@
       "release": "5.9.3",
       "kind": "changed",
       "text": "Task names can no longer contain a percent sign.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.9.3.html",
       "keys": [],
       "named": []
     },
@@ -2076,6 +2103,7 @@
       "release": "5.10",
       "kind": "changed",
       "text": "Exit Tasks of active Profiles are no longer run at shutdown when Tasker is disabled.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.10.html",
       "keys": [],
       "named": []
     },
@@ -2083,6 +2111,7 @@
       "release": "5.10",
       "kind": "removed",
       "text": "The option to insert an SMS into the messaging database was removed.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.10.html",
       "keys": [
         "41t"
       ],
@@ -2094,6 +2123,7 @@
       "release": "5.11.13",
       "kind": "changed",
       "text": "End Call no longer works as before on Android 10 and later.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.11.html",
       "keys": [
         "733t"
       ],
@@ -2105,6 +2135,7 @@
       "release": "5.11.13",
       "kind": "changed",
       "text": "The Variable Value state no longer accepts built-in variables that are not monitored.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.11.html",
       "keys": [
         "165s"
       ],
@@ -2116,6 +2147,7 @@
       "release": "5.11.13",
       "kind": "changed",
       "text": "Wifi toggling is done through the Tasker Settings app.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.11.html",
       "keys": [
         "425t"
       ],
@@ -2127,6 +2159,7 @@
       "release": "5.12.18",
       "kind": "changed",
       "text": "Numbers in conditions are compared to 6 decimals instead of 3.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.12.html",
       "keys": [],
       "named": []
     },
@@ -2134,6 +2167,7 @@
       "release": "5.12.18",
       "kind": "changed",
       "text": "Ping always times out after 10 seconds.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.12.html",
       "keys": [
         "320t"
       ],
@@ -2145,6 +2179,7 @@
       "release": "5.12.18",
       "kind": "removed",
       "text": "Record Audio lost its Codec option; the codec follows the format.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.12.html",
       "keys": [
         "455t"
       ],
@@ -2156,6 +2191,7 @@
       "release": "5.12.18",
       "kind": "removed",
       "text": "The Device Idle state lost its Enabled option.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.12.html",
       "keys": [
         "16s"
       ],
@@ -2167,6 +2203,7 @@
       "release": "5.13.5",
       "kind": "changed",
       "text": "Return can no longer overwrite the %caller() array.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.13.html",
       "keys": [
         "126t"
       ],
@@ -2178,6 +2215,7 @@
       "release": "5.15.12",
       "kind": "changed",
       "text": "App Info clears its existing array variables before setting new ones.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.15.html",
       "keys": [
         "335t"
       ],
@@ -2189,6 +2227,7 @@
       "release": "5.15.12",
       "kind": "changed",
       "text": "Empty JavaScript local variables are empty strings, not undefined.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.15.html",
       "keys": [
         "131t",
         "129t"
@@ -2202,6 +2241,7 @@
       "release": "5.15.12",
       "kind": "changed",
       "text": "SQL Query clears its result array before each query.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.15.html",
       "keys": [
         "667t"
       ],
@@ -2213,6 +2253,7 @@
       "release": "5.15.12",
       "kind": "changed",
       "text": "Tasker targets API 30, so some shell commands behave differently.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.15.html",
       "keys": [
         "123t"
       ],
@@ -2224,6 +2265,7 @@
       "release": "5.15.12",
       "kind": "renamed",
       "text": "Text Dialog became Text/Image Dialog.",
+      "post": "https://tasker.joaoapps.com/changes/changes5.15.html",
       "keys": [
         "377t"
       ],
@@ -2235,6 +2277,7 @@
       "release": "6.0.9",
       "kind": "removed",
       "text": "The WebView Scene element lost its App Cache API option.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.0.html",
       "keys": [],
       "named": []
     },
@@ -2242,6 +2285,7 @@
       "release": "6.1.26",
       "kind": "changed",
       "text": "ADB Wifi's default timeout is now 10 seconds, not 1.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.1.html",
       "keys": [
         "375t"
       ],
@@ -2253,6 +2297,7 @@
       "release": "6.1.26",
       "kind": "changed",
       "text": "Input Dialog is multi-line by default.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.1.html",
       "keys": [
         "360t"
       ],
@@ -2264,6 +2309,7 @@
       "release": "6.1.26",
       "kind": "renamed",
       "text": "Power Menu Action became Device Control (Power Menu Action).",
+      "post": "https://tasker.joaoapps.com/changes/changes6.1.html",
       "keys": [
         "384t"
       ],
@@ -2275,6 +2321,7 @@
       "release": "6.1.26",
       "kind": "renamed",
       "text": "Refactor Into Task became Convert Into Task.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.1.html",
       "keys": [],
       "named": []
     },
@@ -2282,6 +2329,7 @@
       "release": "6.1.26",
       "kind": "changed",
       "text": "Toggle Split Screen does not work on Android 13 and later.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.1.html",
       "keys": [
         "244t"
       ],
@@ -2293,6 +2341,7 @@
       "release": "6.1.26",
       "kind": "changed",
       "text": "Variables passed to a Task keep their original value outside it when changed inside.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.1.html",
       "keys": [],
       "named": []
     },
@@ -2300,6 +2349,7 @@
       "release": "6.1.26",
       "kind": "renamed",
       "text": "Wifi Tether became WiFi Tether (Hotspot).",
+      "post": "https://tasker.joaoapps.com/changes/changes6.1.html",
       "keys": [
         "113t"
       ],
@@ -2311,6 +2361,7 @@
       "release": "6.2.18",
       "kind": "changed",
       "text": "Bluetooth and Network Access toggling use the Tasker Settings app.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.2.html",
       "keys": [
         "294t",
         "173t"
@@ -2324,6 +2375,7 @@
       "release": "6.2.18",
       "kind": "changed",
       "text": "Intent Received writes bundle extras as JSON instead of Bundle.toString().",
+      "post": "https://tasker.joaoapps.com/changes/changes6.2.html",
       "keys": [
         "599e"
       ],
@@ -2335,6 +2387,7 @@
       "release": "6.2.18",
       "kind": "changed",
       "text": "Notify icons use the system colour by default instead of white.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.2.html",
       "keys": [
         "523t"
       ],
@@ -2346,6 +2399,7 @@
       "release": "6.2.18",
       "kind": "changed",
       "text": "Test Net's Local Network IP Address returns an array of all addresses, not one value.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.2.html",
       "keys": [
         "341t"
       ],
@@ -2357,6 +2411,7 @@
       "release": "6.2.18",
       "kind": "changed",
       "text": "Wifi Connected and Wifi Near need the NEARBY_WIFI_DEVICES permission on Android 13.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.2.html",
       "keys": [
         "160s",
         "170s"
@@ -2370,6 +2425,7 @@
       "release": "6.3.12",
       "kind": "changed",
       "text": "HTTP Request sets its default content type only if you did not.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.3.html",
       "keys": [
         "339t"
       ],
@@ -2381,6 +2437,7 @@
       "release": "6.3.12",
       "kind": "changed",
       "text": "Run Shell now sets %err when the command ends in error.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.3.html",
       "keys": [
         "123t"
       ],
@@ -2392,6 +2449,7 @@
       "release": "6.3.12",
       "kind": "changed",
       "text": "Wifi, Bluetooth and Kill App use the Device Owner permission when it is available.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.3.html",
       "keys": [
         "425t",
         "294t",
@@ -2407,6 +2465,7 @@
       "release": "6.4.13",
       "kind": "changed",
       "text": "Data Backup cannot run while the device is locked.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.4.html",
       "keys": [
         "322t"
       ],
@@ -2418,6 +2477,7 @@
       "release": "6.4.13",
       "kind": "changed",
       "text": "WiFi Net now uses the Tasker Settings app.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.4.html",
       "keys": [
         "341t"
       ],
@@ -2429,6 +2489,7 @@
       "release": "6.5.9",
       "kind": "changed",
       "text": "Calendar Insert moved into the new Calendar category.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.5.html",
       "keys": [
         "567t"
       ],
@@ -2440,6 +2501,7 @@
       "release": "6.5.9",
       "kind": "changed",
       "text": "Importing a Task or Profile ignores arguments of the wrong type instead of skipping the whole action.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.5.html",
       "keys": [],
       "named": []
     },
@@ -2447,6 +2509,7 @@
       "release": "6.6.18",
       "kind": "changed",
       "text": "Airplane Mode, Wifi, Bluetooth, Kill App, Mobile Data and Sound Mode use Shizuku when it is available.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.6.html",
       "keys": [
         "333t",
         "425t",
@@ -2468,6 +2531,7 @@
       "release": "6.6.18",
       "kind": "removed",
       "text": "App Factory is no longer updated.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.6.html",
       "keys": [],
       "named": []
     },
@@ -2475,6 +2539,7 @@
       "release": "6.6.18",
       "kind": "changed",
       "text": "Notifications no longer group unless the Group setting is used, even on Android 16.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.6.html",
       "keys": [
         "523t"
       ],
@@ -2486,6 +2551,7 @@
       "release": "6.6.18",
       "kind": "changed",
       "text": "Work Profile was renamed Work Profile/Private Space and now toggles both.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.6.html",
       "keys": [
         "441t",
         "194s"
@@ -2499,6 +2565,7 @@
       "release": "6.7.8",
       "kind": "changed",
       "text": "Array Push and Array Pop on a global fire Variable Set for each changed position, and Array Pop also fires Variable Cleared for the element it removes.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.7.html",
       "keys": [
         "355t",
         "356t"
@@ -2512,6 +2579,7 @@
       "release": "6.7.8",
       "kind": "changed",
       "text": "Device Boot no longer fires on Android 15 and later after the app was force stopped.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.7.html",
       "keys": [
         "411e"
       ],
@@ -2523,6 +2591,7 @@
       "release": "6.7.8",
       "kind": "changed",
       "text": "Wifi Connect shows an error if the device's location setting is off.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.7.html",
       "keys": [
         "398t"
       ],
@@ -2534,6 +2603,7 @@
       "release": "6.7.8",
       "kind": "changed",
       "text": "Silent and Vibrate modes can no longer override Do Not Disturb.",
+      "post": "https://tasker.joaoapps.com/changes/changes6.7.html",
       "keys": [
         "310t"
       ],
@@ -2545,6 +2615,7 @@
       "release": "6.8.0",
       "kind": "changed",
       "text": "Perform Task now refuses a Task name that holds a variable, and the name's case has to match.",
+      "post": "https://www.reddit.com/r/tasker/comments/1y6zwnj/tasker_680beta_ai_helper_overlay_who_needs_ui/",
       "keys": [
         "130t"
       ],
@@ -2556,6 +2627,7 @@
       "release": "6.8.0",
       "kind": "changed",
       "text": "Perform Task no longer stops the calling Task with an error when the called Task is rejected, such as one already running with Abort New, if Continue Task After Error is on.",
+      "post": "https://www.reddit.com/r/tasker/comments/1y6zwnj/tasker_680beta_ai_helper_overlay_who_needs_ui/",
       "keys": [
         "130t"
       ],
@@ -2567,6 +2639,7 @@
       "release": "6.8.0",
       "kind": "changed",
       "text": "Array Push and Array Pop on a global now handle their events in bulk instead of one at a time.",
+      "post": "https://www.reddit.com/r/tasker/comments/1y6zwnj/tasker_680beta_ai_helper_overlay_who_needs_ui/",
       "keys": [
         "355t",
         "356t"

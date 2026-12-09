@@ -132,6 +132,21 @@ def test_an_item_a_beta_had_before_the_release_notes_says_which_release_and_link
             assert item.post.startswith("https://www.reddit.com/r/tasker/comments/"), item
 
 
+def test_a_change_links_the_notes_or_beta_post_that_lists_it_and_the_table_carries_the_link() -> None:
+    changes = compat.changes()
+    silent = next(change for change in changes if change.text.startswith("Silent and Vibrate"))
+
+    assert silent.post == "https://tasker.joaoapps.com/changes/changes6.7.html"
+    for change in changes:
+        if change.post:
+            assert change.post.startswith(
+                ("https://tasker.joaoapps.com/changes/changes", "https://www.reddit.com/r/tasker/comments/")
+            ), change
+    assert all(change.post for change in changes)
+    rows = {row.note: row for row in compat.table(PrimeItems)}
+    assert rows[silent.text].source == silent.post
+
+
 def test_the_first_beta_an_item_was_announced_in_is_never_after_the_release_that_the_notes_name() -> None:
     """Except where a later post is the evidence: a thing a beta added after the release notes' series began."""
     for item in compat.items():

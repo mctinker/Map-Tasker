@@ -144,6 +144,7 @@ class Change:
     text: str
     keys: tuple[str, ...]  # what it affects; () = everything
     named: tuple[str, ...]  # the same, by name, for the reader
+    post: str = ""  # the release notes page that lists it; "" where there is none (a beta the notes do not cover yet)
 
 
 @cache
@@ -180,7 +181,7 @@ def items() -> list[Item]:
 def changes() -> list[Change]:
     """Every removal, rename and change in the table, oldest first."""
     return [
-        Change(row["release"], row["kind"], row["text"], tuple(row["keys"]), tuple(row["named"]))
+        Change(row["release"], row["kind"], row["text"], tuple(row["keys"]), tuple(row["named"]), row.get("post", ""))
         for row in _table()["changes"]
     ]
 
@@ -401,7 +402,7 @@ def table(state: RunState) -> list[TableRow]:
     for change in changes():
         count = sum(len(used.get(key, ())) for key in change.keys) if loaded and change.keys else None
         named = ", ".join(change.named) if change.named else "Everything"
-        rows.append(TableRow(change.release, change.kind.capitalize(), named, change.text, count))
+        rows.append(TableRow(change.release, change.kind.capitalize(), named, change.text, count, change.post))
     return sorted(rows, key=lambda row: version_key(row.release), reverse=True)
 
 
