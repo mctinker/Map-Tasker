@@ -443,19 +443,23 @@ def _text_issues(items: list[_Item], scene: Element) -> list[_Issue]:
     return issues
 
 
+def _has_picture(item: _Item) -> bool:
+    """Whether the element carries a picture of its own: an icon or an image file, in any of its arguments."""
+    return any(child.findtext("nme") or child.findtext("fle") for child in item.element.findall("Img"))
+
+
 def _label_issues(items: list[_Item]) -> list[_Issue]:
-    """A button with no words on it, and a picture or shape that is tapped and has none either."""
+    """A button with neither words nor a picture, and a tapped shape with no words.
+
+    A picture is a label: a Button with an icon or image on it, and an Image, say what they are by that.
+    """
     issues: list[_Issue] = []
     for item in items:
-        if item.kind == "Button" and not item.args.text(_TEXT_ARG).strip():
-            icon = item.args.image(_ICON_ARG)[0]
-            severity = INFO if icon else WARNING
-            issues.append(
-                _Issue(
-                    NO_LABEL, severity, item.where, f"{item.label} has no text" + (" (an icon only)" if icon else "")
-                )
-            )
-        elif item.kind in {"Image", *_SHAPES} and item.tapped:
+        if _has_picture(item) or item.args.text(_TEXT_ARG).strip():
+            continue
+        if item.kind == "Button":
+            issues.append(_Issue(NO_LABEL, WARNING, item.where, f"{item.label} has no text, icon or image"))
+        elif item.kind in _SHAPES and item.tapped:
             issues.append(_Issue(NO_LABEL, INFO, item.where, f"{item.label} is tapped and has no text"))
     return issues
 

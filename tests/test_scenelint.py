@@ -369,23 +369,34 @@ def test_anything_with_a_tap_task_is_held_to_the_size_and_other_things_are_not(t
     assert _taps(tmp_path, scene(text("Label", "More", (100, 100, 500, 100)))) == []
 
 
-def test_a_button_with_no_words_is_a_warning_and_with_only_an_icon_an_info(tmp_path: Path) -> None:
-    def labels(body: str) -> list[scenelint.Problem]:
-        return [problem for problem in _problems(tmp_path, body) if problem.tag == scenelint.NO_LABEL]
-
-    assert [problem.severity for problem in labels(scene(button("B", "", (100, 100, 400, 300))))] == [scenelint.WARNING]
-    assert [problem.severity for problem in labels(scene(button("B", "", (100, 100, 400, 300), icon="star")))] == [
-        scenelint.INFO
-    ]
-    assert labels(scene(button("B", "Go", (100, 100, 400, 300)))) == []
+def _labels(tmp_path: Path, body: str) -> list[scenelint.Problem]:
+    return [problem for problem in _problems(tmp_path, body) if problem.tag == scenelint.NO_LABEL]
 
 
-def test_a_tapped_picture_has_no_words_and_an_untapped_one_does_not_need_any(tmp_path: Path) -> None:
-    def labels(body: str) -> list[scenelint.Problem]:
-        return [problem for problem in _problems(tmp_path, body) if problem.tag == scenelint.NO_LABEL]
+def test_a_button_with_neither_words_nor_an_icon_is_a_warning(tmp_path: Path) -> None:
+    problems = _labels(tmp_path, scene(button("B", "", (100, 100, 400, 300))))
 
-    assert len(labels(scene(image("Close", (100, 100, 400, 300), tap=True)))) == 1
-    assert labels(scene(image("Logo", (100, 100, 400, 300)))) == []
+    assert [problem.severity for problem in problems] == [scenelint.WARNING]
+    assert "no text, icon or image" in problems[0].detail
+    assert _labels(tmp_path, scene(button("B", "Go", (100, 100, 400, 300)))) == []
+
+
+def test_a_picture_is_a_label_so_an_icon_button_and_a_tapped_image_are_left_alone(tmp_path: Path) -> None:
+    assert _labels(tmp_path, scene(button("B", "", (100, 100, 400, 300), icon="star"))) == []
+    assert _labels(tmp_path, scene(image("Close", (100, 100, 400, 300), tap=True))) == []
+    from_file = button("B", "", (100, 100, 400, 300)).replace(
+        '<Img sr="arg7" ve="2"/>', '<Img sr="arg7" ve="2"><fle>/sdcard/go.png</fle></Img>'
+    )
+    assert _labels(tmp_path, scene(from_file)) == []
+
+
+def test_a_tapped_shape_with_no_words_is_reported_and_an_untapped_one_is_not(tmp_path: Path) -> None:
+    tapped = rectangle("Hot spot", (100, 100, 400, 300), "#FF336699").replace(
+        "<flags>", "<clickTask>5</clickTask><flags>"
+    )
+
+    assert len(_labels(tmp_path, scene(tapped))) == 1
+    assert _labels(tmp_path, scene(rectangle("Panel", (100, 100, 400, 300), "#FF336699"))) == []
 
 
 # ##################################################################################
