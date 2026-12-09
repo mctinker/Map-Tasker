@@ -10,6 +10,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import importlib.util
+import os
 import sys
 import zipfile
 from pathlib import Path
@@ -180,7 +181,7 @@ def test_the_environment_is_isolated_and_names_the_local_index(tmp_path: Path, m
 def test_the_pip_run_has_no_uv_on_its_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     uv_folder = tmp_path / "tools"
     uv_folder.mkdir()
-    uv = uv_folder / "uv"
+    uv = uv_folder / ("uv.exe" if os.name == "nt" else "uv")  # shutil.which only finds a Windows file by its extension
     uv.write_text("#!/bin/sh\n")
     uv.chmod(0o755)
     other = tmp_path / "other"

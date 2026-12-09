@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 
 import pytest
@@ -86,7 +87,7 @@ def test_what_the_table_forbids_is_refused(argv: list[str], capsys: pytest.Captu
 
 
 def test_the_help_names_no_models_and_points_to_the_list() -> None:
-    help_text = parsearg.build_parser().format_help()
+    help_text = _plain_help()
 
     assert "[-ai_model MODEL]" in help_text
     assert "-ai_model list" in help_text
@@ -132,8 +133,13 @@ def test_the_model_lists_come_from_the_data_file() -> None:
     assert all(len(models) == len(set(models)) for models in sysconst.MODEL_GROUPS.values())
 
 
+def _plain_help() -> str:
+    """The parser's help without colour: Python 3.14's argparse colours it when FORCE_COLOR is set, as CI sets it."""
+    return re.sub(r"\x1b\[[0-9;]*m", "", parsearg.build_parser().format_help())
+
+
 def test_hidden_options_stay_out_of_the_help() -> None:
-    help_text = parsearg.build_parser().format_help()
+    help_text = _plain_help()
 
     assert "-view_limit" not in help_text
     assert "-guiview" not in help_text
