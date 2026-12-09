@@ -450,6 +450,29 @@ class V2Property:
     label: str  # how the designer's tree names the component
 
 
+@dataclass(frozen=True)
+class V2Component:
+    """One Version 2 component, with the components it sits inside."""
+
+    path: tuple[Any, ...]  # as sceneedit_v2tree.v2_flatten's
+    node: dict[str, Any]
+    label: str  # how the designer's tree names it
+    ancestors: tuple[dict[str, Any], ...]  # outermost first, not including this one
+
+
+def v2_components(layout: V2Layout) -> Iterator[V2Component]:
+    """Every component of a layout, outermost first, each with the components around it.
+
+    Here, and not in the caller, for v2_string_properties' reason.  The ancestors are what a check of a colour or a size
+    needs: a Text has no background of its own, it has whatever the Box or Column around it set.
+    """
+    rows = sceneedit_v2tree.v2_flatten(layout)
+    by_path = {row.path: row.node for row in rows}
+    for row in rows:
+        around = tuple(by_path[row.path[:end]] for end in range(0, len(row.path), 2) if row.path[:end] in by_path)
+        yield V2Component(row.path, row.node, row.label, around)
+
+
 def v2_string_properties(layout: V2Layout, wanted: dict[str, tuple[str, ...]]) -> Iterator[V2Property]:
     """The string properties of a layout's components, for the component types and properties in `wanted`.
 

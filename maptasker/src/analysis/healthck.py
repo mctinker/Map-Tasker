@@ -26,6 +26,7 @@ from maptasker.src.analysis import (
     profconflict,
     proflint,
     resrefs,
+    scenelint,
     scopecheck,
     selftrigger,
     taskflow,
@@ -234,6 +235,20 @@ CATEGORIES: tuple[Category, ...] = (
         "A Perform Task that asks for a Return value from a Task that returns none.",
     ),
     Category(
+        scenelint.OFFSCREEN,
+        GROUP_BEHAVIOUR,
+        "A Legacy Scene element outside the canvas, or running off its edge.",
+    ),
+    Category(
+        scenelint.OVERLAP,
+        GROUP_BEHAVIOUR,
+        "Legacy Scene controls or texts whose boxes partly cover one another.",
+    ),
+    Category(scenelint.SMALL_TEXT, GROUP_BEHAVIOUR, "Scene text under 12 sp."),
+    Category(scenelint.CONTRAST, GROUP_BEHAVIOUR, "Scene text too close in colour to the colour behind it."),
+    Category(scenelint.TAP_TARGET, GROUP_BEHAVIOUR, "Something a Scene lets you tap that is under 48 dp across."),
+    Category(scenelint.NO_LABEL, GROUP_BEHAVIOUR, "A Scene button or field with no text for a screen reader."),
+    Category(
         errcheck.IGNORED_ERROR,
         GROUP_BEHAVIOUR,
         "A web request, shell command, Perform Task or file write that carries on after a failure, with nothing reading %err.",
@@ -267,6 +282,7 @@ _PASS_TAGS = {
     "overlap": profconflict.TAGS,
     "selftrigger": selftrigger.TAGS,
     "params": taskparams.TAGS,
+    "scenelint": scenelint.TAGS,
     "scope": scopecheck.TAGS,
     "plugins": plugchk.TAGS,
     "resources": resrefs.TAGS,
@@ -1089,6 +1105,20 @@ def _check_task_params(index: ReferenceIndex, state: RunState) -> None:
         )
 
 
+def _check_scene_layout(index: ReferenceIndex, state: RunState) -> None:
+    """Fold the layout and accessibility check of every Scene into this report.
+
+    Folded in for _check_task_params' reason: a question about how the configuration will BEHAVE -- here, how a Scene
+    will look and feel in the hand -- answered from the file alone.  The Scene preview draws a Scene and nothing
+    judged it; this reads the same geometry for elements off the edge or on top of one another, and the sizes and
+    colours for text that is small or faint and for tap targets and controls that are too small or have no words.
+
+    The severity and the tag both come from scenelint unchanged, as proflint's are.
+    """
+    for problem in scenelint.lint_problems(state=state):
+        index.add(problem.severity, problem.tag, problem.where, problem.detail, related=problem.related)
+
+
 def _check_errors(index: ReferenceIndex, state: RunState) -> None:
     """Fold the check for failures that are thrown away into this report.
 
@@ -1416,6 +1446,27 @@ def _task_params_note(index: ReferenceIndex) -> list[str]:
     ]
 
 
+def _scene_layout_note(index: ReferenceIndex) -> list[str]:
+    """The closing note on how the Scene checks judge, when there is a finding of that kind to read it against."""
+    if not any(item.tag in scenelint.TAGS for item in index.findings):
+        return []
+    return [
+        "",
+        "NOTE ON SCENE LAYOUT AND ACCESSIBILITY",
+        "-" * _REPORT_WIDTH,
+        "The findings tagged SCENE- are judgements from the file, not from a phone.  Sizes in dp",
+        "are a Legacy Scene's pixels over 2.75, the preview's own default density, because the",
+        "file does not say which phone it was drawn on.  Limits used: 48 dp to tap, 12 sp to",
+        "read, and a contrast of 4.5 to 1 (3 to 1 for text of 18 sp and over).  An element a",
+        "Task shows later is left out of the off-screen, overlap and position checks.  A colour",
+        "that is a variable or a gradient, or that sits over an image, is not judged, and a",
+        "Version 2 colour is judged only when it is a hex colour and not a Material role, whose",
+        "value is the phone's own theme.  A Version 2 Material control already has a 48 dp touch",
+        "area, so only a tappable Image, Box or the like is held to the size.",
+        "",
+    ]
+
+
 def _ignored_errors_note(index: ReferenceIndex) -> list[str]:
     """The closing note on what ERROR-IGNORED cannot know, when there is a finding of that kind to read it against."""
     if not any(item.tag in errcheck.TAGS for item in index.findings):
@@ -1481,6 +1532,7 @@ def _limitations(index: ReferenceIndex) -> list[str]:
     notes += _overlaps_note(index)
     notes += _self_triggers_note(index)
     notes += _task_params_note(index)
+    notes += _scene_layout_note(index)
     notes += _ignored_errors_note(index)
     notes += _device_check_notes(index)
 
@@ -1627,6 +1679,7 @@ def collect_findings(skip: Collection[str] = (), *, state: RunState) -> Referenc
         ("overlap", _check_overlaps),
         ("selftrigger", _check_self_triggers),
         ("params", _check_task_params),
+        ("scenelint", _check_scene_layout),
         ("errors", _check_errors),
         ("plugins", _check_plugins),
         ("resources", _check_resources),

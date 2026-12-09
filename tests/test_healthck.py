@@ -30,6 +30,7 @@ from maptasker.src.analysis import (
     profconflict,
     proflint,
     resrefs,
+    scenelint,
     scopecheck,
     selftrigger,
     taskflow,
@@ -817,6 +818,7 @@ def test_every_tag_the_folded_in_passes_raise_is_offered(report: str) -> None:
         | scopecheck.TAGS
         | selftrigger.TAGS
         | taskparams.TAGS
+        | scenelint.TAGS
     )
     assert declared - offered == set()
 
