@@ -54,7 +54,7 @@ from typing import TYPE_CHECKING, Any
 
 from maptasker.src.core import scenelayout
 from maptasker.src.core.htmlsafe import contrast_ratio
-from maptasker.src.core.mapjump import SCENE, Target, scene_component_part, scene_element_parts
+from maptasker.src.core.mapjump import SCENE, Target, scene_element_parts
 from maptasker.src.core.maputil2 import as_json_list, as_json_object
 from maptasker.src.core.scenegeom import (
     DEFAULT_DENSITY,
@@ -525,33 +525,33 @@ def _v2_hex(value: object) -> _Rgba | None:
 
 def _v2_node_issues(component: scenemodel.V2Component, place: Target, behind: _Rgba | None) -> list[_Issue]:
     """The problems with one Version 2 component, its background colour being `behind`."""
-    node, label, path = component.node, component.label, component.path
+    node, label = component.node, component.label
     kind = str(node.get("type", ""))
 
-    def where(prop: str = "") -> Target:
-        return place.at_part(scene_component_part(path, prop), f"component {label}")
-
+    # The Scene, not the component.  The Map anchors a V2 component's line only when it holds a variable
+    # (mapjump.v2_property_holds_a_variable), so a click on a component of its own would find no line to land on.
+    # The finding's detail names the component, and the Scene is where the click goes.
     issues: list[_Issue] = []
     words = str(node.get("text") or "").strip()
     size = _number(node.get("textSize"))
     if kind == "Text" and words and size is not None and 0 < size < MIN_TEXT_SP and not node.get("autoSize"):
-        issues.append(_Issue(SMALL_TEXT, INFO, where("textSize"), f"{label} is {size:g} sp"))
+        issues.append(_Issue(SMALL_TEXT, INFO, place, f"{label} is {size:g} sp"))
     text = _v2_hex(node.get("color"))
     if kind == "Text" and words and text is not None and behind is not None:
-        found = _contrast_issue(label, where("color"), _ratio(text, [behind]), size or _DEFAULT_TEXT_SP)
+        found = _contrast_issue(label, place, _ratio(text, [behind]), size or _DEFAULT_TEXT_SP)
         if found is not None:
             issues.append(found)
     dimensions = _v2_size(node)
     if kind not in _V2_MATERIAL and _v2_clickable(node) and dimensions and min(dimensions) < MIN_TAP_DP:
-        issues.append(_Issue(TAP_TARGET, INFO, where(), f"{label} is {dimensions[0]:g} x {dimensions[1]:g} dp"))
+        issues.append(_Issue(TAP_TARGET, INFO, place, f"{label} is {dimensions[0]:g} x {dimensions[1]:g} dp"))
     if kind == "Button" and not words and not node.get("content"):
-        issues.append(_Issue(NO_LABEL, WARNING, where(), f"{label} has no text"))
+        issues.append(_Issue(NO_LABEL, WARNING, place, f"{label} has no text"))
     if (
         kind == "TextInput"
         and not str(node.get("label") or "").strip()
         and not str(node.get("placeholder") or "").strip()
     ):
-        issues.append(_Issue(NO_LABEL, INFO, where(), f"{label} has no label or placeholder"))
+        issues.append(_Issue(NO_LABEL, INFO, place, f"{label} has no label or placeholder"))
     return issues
 
 
@@ -589,7 +589,7 @@ def _problem(tag: str, issues: list[_Issue]) -> Problem:
         tag,
         issues[0].where,
         f"{_HEADINGS[tag]} ({len(issues)}): {named}{more}.",
-        [issue.where for issue in issues[1 : _RELATED + 1]],
+        [issue.where for issue in issues[1:] if issue.where != issues[0].where][:_RELATED],
     )
 
 

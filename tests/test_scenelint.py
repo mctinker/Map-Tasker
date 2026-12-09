@@ -414,11 +414,16 @@ def _clickable() -> dict[str, Any]:
     return {"handlers": [{"events": [{"type": "click"}], "actions": [{"type": "DismissLayout"}]}]}
 
 
-def test_v2_small_text_is_reported_and_its_anchor_names_the_property(tmp_path: Path) -> None:
+def test_v2_small_text_is_reported_and_lands_on_the_scene_because_the_map_has_no_line_for_the_component(
+    tmp_path: Path,
+) -> None:
     problems = _problems(tmp_path, v2_scene(_column(_text_node("tiny", textSize="10"))))
 
     assert _kinds(problems) == [(scenelint.SMALL_TEXT, scenelint.INFO)]
-    assert problems[0].where.part == "children/0#textSize"
+    assert problems[0].where.part == ""
+    assert problems[0].where.name == "S"
+    assert "Text 'tiny'" in problems[0].detail
+    assert problems[0].related == []
 
 
 def test_v2_text_at_twelve_or_auto_sized_is_left_alone(tmp_path: Path) -> None:
