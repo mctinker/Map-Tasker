@@ -13,17 +13,21 @@ from typing import Any
 import pytest
 from maptasker.src.core.primitem import RunState
 from maptasker.src.core.runcfg import RunConfig, current_config
-from maptasker.src.core.sysconst import NO_PROJECT
+from maptasker.src.core.sysconst import NO_PROJECT, NORMAL_TAB, FormatLine
 from maptasker.src.mapgen import taskuniq
 
 
 class _Output:
+    """Records every line written: its level and text in `lines`, and all three arguments in `written`."""
+
     def __init__(self) -> None:
         self.lines: list[tuple[int, str]] = []
+        self.written: list[tuple[int, str, object]] = []
         self.output_lines: list[str] = ["a twisty is closed by rewriting the last line"]
 
-    def add_line_to_output(self, level: int, text: str, _how: object) -> None:
+    def add_line_to_output(self, level: int, text: str, how: object) -> None:
         self.lines.append((level, text))
+        self.written.append((level, text, how))
 
     def text(self) -> str:
         return "\n".join(text for _level, text in self.lines)
@@ -92,6 +96,51 @@ def test_projects_without_tasks_stay_quiet_when_one_Task_was_asked_for() -> None
     assert state.output_lines.lines == []
 
 
+_BARE_STYLE = ["", "trailing_comments_color", FormatLine.add_end_span]
+
+
+def test_projects_without_tasks_are_written_at_the_right_level_in_the_right_style() -> None:
+    """Heading opens a list (1), each Project is a plain line (0), and a closing line ends it (3)."""
+    state = _state()
+    taskuniq.process_missing_tasks_and_profiles(["Empty One", "Empty Two"], [], state=state)
+
+    assert state.output_lines.written == [
+        (1, f"{NORMAL_TAB}<hr>{NORMAL_TAB}<em>Projects Without Tasks...</em><br>", _BARE_STYLE),
+        (0, "Project Empty One has no <em>Named</em> Tasks", _BARE_STYLE),
+        (0, "Project Empty Two has no <em>Named</em> Tasks", _BARE_STYLE),
+        (3, "<br>", FormatLine.dont_format_line),
+    ]
+
+
+def test_projects_without_profiles_are_written_at_the_right_level_in_the_right_style() -> None:
+    """The heading's own style carries a line break; the Projects and closing line are as for Tasks."""
+    state = _state()
+    taskuniq.process_missing_tasks_and_profiles([], ["Bare One", "Bare Two"], state=state)
+
+    heading_style = ["<br>", "trailing_comments_color", FormatLine.add_end_span]
+    assert state.output_lines.written == [
+        (1, f"{NORMAL_TAB}<em>Projects Without Profiles...</em><br>", heading_style),
+        (0, "- Project 'Bare One' has no Profiles", _BARE_STYLE),
+        (0, "- Project 'Bare Two' has no Profiles", _BARE_STYLE),
+        (3, "<br>", FormatLine.dont_format_line),
+    ]
+
+
+def test_the_anchor_is_written_unformatted_before_the_profileless_list() -> None:
+    """The anchor is a bare link target: it must not be coloured or wrapped."""
+    state = _state()
+    taskuniq.process_missing_tasks_and_profiles([], ["Bare One"], state=state, directory=True)
+    assert state.output_lines.written[0] == (5, '<a id="no_profile_projects"></a>', FormatLine.dont_format_line)
+    assert state.output_lines.written[1][0] == 1
+
+
+def test_both_lists_are_written_one_after_the_other_each_closed() -> None:
+    """Projects without Tasks come first; each list closes itself."""
+    state = _state()
+    taskuniq.process_missing_tasks_and_profiles(["Empty One"], ["Bare One"], state=state)
+    assert [level for level, _text in state.output_lines.lines] == [1, 0, 3, 1, 0, 3]
+
+
 # ##################################################################################
 # The heading
 # ##################################################################################
@@ -104,11 +153,31 @@ def test_the_heading_marks_the_run_as_listing_unattached_tasks() -> None:
     assert "<details>" not in state.output_lines.text()
 
 
+def test_the_heading_is_a_ruler_then_a_coloured_line_then_an_open_list() -> None:
+    """The ruler and the open-list lines are bare; the heading itself is coloured."""
+    state = _state()
+    taskuniq.add_heading(save_twisty=False, state=state)
+
+    assert state.output_lines.written == [
+        (1, "<hr>", FormatLine.dont_format_line),
+        (
+            1,
+            f"{NORMAL_TAB}Named Tasks that are not called by any Profile...<br>",
+            ["", "trailing_comments_color", FormatLine.add_end_span],
+        ),
+        (1, "", FormatLine.dont_format_line),
+    ]
+
+
 def test_the_heading_goes_under_a_twisty_when_details_are_hidden() -> None:
     """The hidden form folds the whole list behind the heading."""
     state = _state()
     taskuniq.add_heading(save_twisty=True, state=state)
     assert "<details><summary>" in state.output_lines.text()
+    [(level, text, how)] = [line for line in state.output_lines.written if "<details>" in line[1]]
+    assert level == 5
+    assert "Named Tasks that are not called by any Profile" in text
+    assert how == ["", "trailing_comments_color", FormatLine.add_end_span]
 
 
 # ##################################################################################
@@ -122,7 +191,17 @@ def printed(monkeypatch: pytest.MonkeyPatch) -> list:
     def fake(
         tasks: list, project: str, profile: str, details: list, found: list, extra: bool, config: object, state: object
     ) -> bool:
-        calls.append({"tasks": tasks, "project": project, "details": details})
+        calls.append(
+            {
+                "tasks": tasks,
+                "project": project,
+                "profile": profile,
+                "details": details,
+                "found": found,
+                "extra": extra,
+                "config": config,
+            }
+        )
         return False
 
     monkeypatch.setattr(taskuniq, "output_task_list", fake)
@@ -149,6 +228,44 @@ def test_an_unattached_task_is_counted_and_printed_under_its_project(
     assert call["project"] == "Home"
     assert "in Project 'Home'" in call["details"][0]
     assert "Task ID" not in call["details"][0]
+    assert call["tasks"] == [{"name": "Lonely", "xml": None}]
+    assert call["profile"] == ""
+    assert call["extra"] is False
+    assert call["found"] == []
+
+
+def test_the_count_carries_on_from_the_one_passed_in(monkeypatch: pytest.MonkeyPatch, printed: list) -> None:
+    """Each Task adds one to the running count of unattached Tasks, and the heading already out stays out."""
+    state = _state({"7": {"name": "Lonely", "xml": None}})
+    monkeypatch.setattr(taskuniq, "get_project_for_solo_task", lambda *_args, **_kwargs: ("Home", None))
+    config = current_config(state).with_changes(display_detail_level=3)
+
+    have_heading, _specific, count = taskuniq.process_solo_task_with_no_profile(
+        "7", ["seen"], 4, True, [], False, config, state=state
+    )
+
+    assert (have_heading, count) == (True, 5)
+    assert state.output_lines.written == []  # no second heading
+    assert printed[0]["found"] == ["seen"]
+
+
+def test_the_printers_answer_is_passed_back(monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the printer says it found the Task asked for, the walk has to hear it."""
+    state = _state({"7": {"name": "Lonely", "xml": None}})
+    monkeypatch.setattr(taskuniq, "get_project_for_solo_task", lambda *_args, **_kwargs: ("Home", None))
+    monkeypatch.setattr(taskuniq, "output_task_list", lambda *_args, **_kwargs: True)
+    _have_heading, specific, _count = _solo(state, "Home", display_detail_level=3)
+    assert specific is True
+
+
+def test_the_project_phrase_is_exactly_as_the_report_shows_it(
+    monkeypatch: pytest.MonkeyPatch,
+    printed: list,
+) -> None:
+    state = _state({"7": {"name": "Lonely", "xml": None}})
+    monkeypatch.setattr(taskuniq, "get_project_for_solo_task", lambda *_args, **_kwargs: ("Home", None))
+    _solo(state, "Home", display_detail_level=3)
+    assert printed[0]["details"] == [" ...in Project 'Home'&nbsp;&nbsp;> <em>No Profile</em>"]
 
 
 def test_debug_adds_the_task_id(monkeypatch: pytest.MonkeyPatch, printed: list) -> None:
@@ -156,7 +273,7 @@ def test_debug_adds_the_task_id(monkeypatch: pytest.MonkeyPatch, printed: list) 
     state = _state({"7": {"name": "Lonely", "xml": None}})
     monkeypatch.setattr(taskuniq, "get_project_for_solo_task", lambda *_args, **_kwargs: ("Home", None))
     _solo(state, "Home", display_detail_level=3, debug=True)
-    assert "with Task ID: 7" in printed[0]["details"][0]
+    assert printed[0]["details"] == [" with Task ID: 7 ...in Project 'Home'&nbsp;&nbsp;> <em>No Profile</em>"]
 
 
 def test_a_task_in_no_project_gets_no_project_phrase(monkeypatch: pytest.MonkeyPatch, printed: list) -> None:
@@ -174,9 +291,36 @@ def test_a_low_detail_level_counts_the_task_without_printing_it(
     """Detail 2 or less wants the count, not the list."""
     state = _state({"7": {"name": "Lonely", "xml": None}})
     monkeypatch.setattr(taskuniq, "get_project_for_solo_task", lambda *_args, **_kwargs: ("Home", None))
-    have_heading, _specific, count = _solo(state, "Home", display_detail_level=2)
-    assert (have_heading, count) == (False, 1)
+    have_heading, specific, count = _solo(state, "Home", display_detail_level=2)
+    assert (have_heading, specific, count) == (False, False, 1)
     assert printed == []
+
+
+def test_the_project_is_looked_up_by_the_tasks_own_id(monkeypatch: pytest.MonkeyPatch, printed: list) -> None:
+    """Asking about the wrong Task would name the wrong Project."""
+    state = _state({"7": {"name": "Lonely", "xml": None}})
+    asked: list = []
+
+    def lookup(task_id: str, no_tasks: list, **_kwargs: Any) -> tuple:
+        asked.append((task_id, no_tasks))
+        return "Home", None
+
+    monkeypatch.setattr(taskuniq, "get_project_for_solo_task", lookup)
+    config = current_config(state).with_changes(display_detail_level=3)
+    taskuniq.process_solo_task_with_no_profile("7", [], 0, False, ["Empty"], False, config, state=state)
+    assert asked == [("7", ["Empty"])]
+
+
+def test_the_heading_is_a_twisty_when_the_details_are_to_be_hidden(
+    monkeypatch: pytest.MonkeyPatch,
+    printed: list,
+) -> None:
+    """The caller says the list is to be folded away; the heading has to be the thing that folds."""
+    state = _state({"7": {"name": "Lonely", "xml": None}})
+    monkeypatch.setattr(taskuniq, "get_project_for_solo_task", lambda *_args, **_kwargs: ("Home", None))
+    config = current_config(state).with_changes(display_detail_level=3)
+    taskuniq.process_solo_task_with_no_profile("7", [], 0, False, [], True, config, state=state)
+    assert "<details><summary>" in state.output_lines.text()
 
 
 # ##################################################################################
@@ -202,6 +346,20 @@ def walked(monkeypatch: pytest.MonkeyPatch) -> list:
     return seen
 
 
+def test_the_walk_starts_with_no_heading_written(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The first Task is the one to write the heading, so it must be told there is none yet; and the next is told one is."""
+    state = _state({"1": {"name": "A"}, "2": {"name": "B"}})
+    told: list = []
+
+    def fake(_task_id: str, _found: list, count: int, have_heading: bool, *_args: Any, **_kwargs: Any) -> tuple:
+        told.append((have_heading, count))
+        return True, False, count + 1
+
+    monkeypatch.setattr(taskuniq, "process_solo_task_with_no_profile", fake)
+    _walk(state, found=[])
+    assert told == [(False, 0), (True, 1)]
+
+
 def test_only_tasks_no_profile_called_are_walked(walked: list) -> None:
     """The ones already shown under a Profile are skipped."""
     state = _state({"1": {"name": "A"}, "2": {"name": "B"}, "3": {"name": "C"}})
@@ -214,6 +372,15 @@ def test_the_list_is_closed_after_the_tasks(walked: list) -> None:
     state = _state({"1": {"name": "A"}})
     _walk(state, found=[])
     assert [level for level, _text in state.output_lines.lines] == [0, 3, 3]
+    assert state.output_lines.written == [(level, "", FormatLine.dont_format_line) for level in (0, 3, 3)]
+
+
+@pytest.mark.parametrize(("detail", "levels"), [(0, [3, 3]), (1, [0, 3, 3]), (3, [0, 3, 3])])
+def test_the_blank_line_is_only_for_a_run_with_some_detail(walked: list, detail: int, levels: list) -> None:
+    """A summary run (detail 0) is packed tight; any detail above it gets the spacing."""
+    state = _state({"1": {"name": "A"}})
+    _walk(state, found=[], display_detail_level=detail)
+    assert [level for level, _text in state.output_lines.lines] == levels
 
 
 def test_nothing_to_print_still_closes_the_list(walked: list) -> None:
@@ -221,6 +388,7 @@ def test_nothing_to_print_still_closes_the_list(walked: list) -> None:
     state = _state({"1": {"name": "A"}})
     _walk(state, found=["1"])
     assert [level for level, _text in state.output_lines.lines] == [3]
+    assert state.output_lines.written == [(3, "", FormatLine.dont_format_line)]
 
 
 def test_a_single_task_run_stops_the_walk_at_once(walked: list) -> None:
@@ -229,6 +397,7 @@ def test_a_single_task_run_stops_the_walk_at_once(walked: list) -> None:
     state.found_named_items["single_task_found"] = True
     _walk(state, found=[])
     assert walked == []
+    assert state.output_lines.written == [(3, "", FormatLine.dont_format_line)]  # the list is still closed
 
 
 def test_finding_the_named_task_ends_the_walk_and_says_so(walked: list) -> None:
@@ -237,6 +406,7 @@ def test_finding_the_named_task_ends_the_walk_and_says_so(walked: list) -> None:
     _walk(state, found=[], single_task_name="A")
     assert walked == ["1"]
     assert state.found_named_items["single_task_found"] is True
+    assert [level for level, _text in state.output_lines.lines] == [0, 3, 3]  # and the list is still closed
 
 
 def test_the_twisty_setting_is_off_during_the_walk_and_back_after(monkeypatch: pytest.MonkeyPatch) -> None:
