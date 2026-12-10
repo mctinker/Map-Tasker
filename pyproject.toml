@@ -944,6 +944,7 @@ strict = [
     "tests/test_healthck_shared_index.py",
     "tests/test_if_condition_rules.py",
     "tests/test_jump_links.py",
+    "tests/test_lineout_lines.py",
     "tests/test_lineout_settings.py",
     "tests/test_livemon.py",
     "tests/test_main.py",
