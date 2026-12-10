@@ -738,3 +738,207 @@ def test_a_span_is_added_only_when_there_is_text_after() -> None:
 def test_a_formatline_member_means_what_it_says(end_span: bool | FormatLine, closed: bool) -> None:
     line = fmt.format_html("project_color", "", "text", end_span)
     assert line.endswith("</span>") is closed
+
+
+# ##################################################################################
+# The sanitizer, one rule at a time.  (Found by mutation testing: each of these was a change that
+# left every test above passing.)
+# ##################################################################################
+def _sanitized(markup: str) -> str:
+    """What the sanitizer makes of this markup."""
+    sanitizer = htmlsafe.HTMLDocumentSanitizer()
+    sanitizer.feed(markup)
+    sanitizer.close()
+    return sanitizer.sanitized()
+
+
+def test_a_url_with_whitespace_inside_a_safe_scheme_is_kept_with_the_whitespace_removed() -> None:
+    """Browsers ignore tabs and newlines inside a URL, so they are taken out rather than the URL refused."""
+    assert htmlsafe.safe_url("htt\nps://ok.com/a\tb") == "https://ok.com/ab"
+    assert htmlsafe.image_source("htt\nps://ok.com/a\tb.png") == "https://ok.com/ab.png"
+    assert htmlsafe.image_source("data:image/\npng;base64,A\tAA") == "data:image/png;base64,AAA"
+
+
+def test_an_attribute_that_is_not_allowed_does_not_stop_the_ones_after_it() -> None:
+    assert _sanitized('<p onclick="x" title="t">a</p>') == '<p title="t">a</p>'
+    assert _sanitized("<td colspan>a</td>") == "<td>a</td>"  # no value: nothing to keep
+    assert _sanitized('<td nowrap rowspan="3">a</td>') == '<td rowspan="3">a</td>'
+
+
+def test_attributes_are_written_in_order_separated_by_one_space() -> None:
+    assert _sanitized('<td colspan="2" rowspan="3">a</td>') == '<td colspan="2" rowspan="3">a</td>'
+
+
+def test_an_attribute_name_is_read_without_regard_to_case() -> None:
+    assert _sanitized('<a HREF="https://ok.com" TITLE="t">a</a>') == '<a href="https://ok.com" title="t">a</a>'
+    assert _sanitized('<P STYLE="color: red; background: url(x)">a</P>') == '<p style="color: red">a</p>'
+
+
+def test_a_style_attribute_loses_its_unsafe_declarations_and_only_a_style_attribute_does() -> None:
+    assert _sanitized('<p style="color: red; background: url(http://x/y)">a</p>') == '<p style="color: red">a</p>'
+    assert _sanitized('<p style="background: url(http://x/y)">a</p>') == "<p>a</p>"  # nothing left, so no attribute
+    # Another attribute's value is not a style, and is not cleaned as one.
+    assert _sanitized('<p title="a; url(b)">a</p>') == '<p title="a; url(b)">a</p>'
+
+
+def test_href_and_src_both_refuse_a_script_link() -> None:
+    assert _sanitized('<a href="javascript:alert(1)">a</a>') == "<a>a</a>"
+    assert _sanitized('<img src="javascript:alert(1)">') == "<img>"
+    assert _sanitized('<img src="https://ok.com/a.png">') == '<img src="https://ok.com/a.png">'
+
+
+def test_a_quote_in_an_attribute_value_cannot_close_the_attribute() -> None:
+    """Without this, a title of  x" onmouseover="alert(1)  would add an attribute of its own."""
+    assert (
+        _sanitized("""<p title='x" onmouseover="alert(1)'>a</p>""")
+        == '<p title="x&quot; onmouseover=&quot;alert(1)">a</p>'
+    )
+    assert _sanitized("""<p title="it's">a</p>""") == '<p title="it&#x27;s">a</p>'
+
+
+def test_text_keeps_its_quotes_but_not_its_markup() -> None:
+    assert _sanitized("""<p>say "hi" &amp; 'bye' &lt;b&gt;</p>""") == """<p>say "hi" &amp; 'bye' &lt;b&gt;</p>"""
+
+
+def test_a_void_element_is_written_and_never_left_open() -> None:
+    assert _sanitized("<p>a<br>b<hr>c</p>") == "<p>a<br>b<hr>c</p>"
+    assert _sanitized('<img src="https://ok.com/a.png" alt="x">') == '<img src="https://ok.com/a.png" alt="x">'
+
+
+def test_everything_inside_nested_dropped_elements_is_dropped() -> None:
+    """The count has to go up for each one: the first to close must not reopen the content."""
+    assert _sanitized("<p>a</p><form><form>x</form>y</form><p>b</p>") == "<p>a</p><p>b</p>"
+
+
+def test_an_element_that_is_dropped_loses_its_children_even_when_they_are_allowed() -> None:
+    assert _sanitized("<iframe><p>x</p><br></iframe>z") == "z"
+
+
+@pytest.mark.parametrize("markup", ["<iframe/>", "<script/>", "<embed/>", "<form/>"])
+def test_a_self_closing_dropped_element_is_not_written(markup: str) -> None:
+    assert _sanitized(f"a{markup}b") == "ab"
+
+
+def test_a_self_closing_tag_inside_a_dropped_element_is_dropped_with_it() -> None:
+    assert _sanitized("<form>x<br/>y<hr/></form>z") == "z"
+
+
+def test_a_self_closing_tag_is_written_under_its_proper_name() -> None:
+    assert _sanitized("a<bold/>b") == "a<b>b"
+    assert _sanitized("a<br/>b") == "a<br>b"
+
+
+def test_a_closing_tag_that_was_never_opened_closes_nothing_else() -> None:
+    assert _sanitized("<div>a</p>b</div>") == "<div>ab</div>"
+    assert _sanitized("<p>a</br>b</p>") == "<p>ab</p>"  # a void element has no closing tag
+
+
+def test_whitespace_collapses_outside_a_pre_and_stays_inside_it() -> None:
+    assert _sanitized("<p>a   b\n c</p>") == "<p>a b c</p>"
+    assert _sanitized("<pre>a   b\nc</pre>") == "<pre>a   b&#10;c</pre>"
+
+
+def test_whitespace_collapses_again_after_a_pre_is_closed() -> None:
+    assert _sanitized("<pre>a  b</pre><p>c   d</p>") == "<pre>a  b</pre><p>c d</p>"
+    assert _sanitized("<pre>a</pre><pre>b  c</pre>") == "<pre>a</pre><pre>b  c</pre>"
+
+
+def test_a_pre_inside_a_pre_does_not_end_the_outer_one() -> None:
+    assert _sanitized("<pre><pre>a</pre>b  c</pre>") == "<pre><pre>a</pre>b  c</pre>"
+    assert _sanitized("<pre><pre>a</pre></pre> b  c") == "<pre><pre>a</pre></pre> b c"
+
+
+def test_every_kind_of_line_ending_in_a_pre_is_the_one_escape() -> None:
+    assert _sanitized("<pre>a\rb\r\nc\nd</pre>") == "<pre>a&#10;b&#10;c&#10;d</pre>"
+
+
+# ##################################################################################
+# An embedded document's container.
+# ##################################################################################
+_CONTAINER_TAIL = "white-space: normal; max-width: 100%; overflow-x: auto"
+
+
+def test_a_document_with_no_body_style_gets_only_the_container_rules() -> None:
+    assert htmlsafe.embed_html_document("<body><p>x</p></body>") == f'<div style="{_CONTAINER_TAIL}"><p>x</p></div>'
+    assert htmlsafe.embed_html_document("<p>x</p>") == f'<div style="{_CONTAINER_TAIL}"><p>x</p></div>'
+    assert htmlsafe.embed_html_document('<body style=""><p>x</p></body>') == (
+        f'<div style="{_CONTAINER_TAIL}"><p>x</p></div>'
+    )
+
+
+def test_a_body_style_in_single_quotes_is_read_like_one_in_double_quotes() -> None:
+    expected = f'<div style="margin: 0; {_CONTAINER_TAIL}"><p>x</p></div>'
+    assert htmlsafe.embed_html_document("<body style='margin: 0'><p>x</p></body>") == expected
+    assert htmlsafe.embed_html_document('<body style="margin: 0"><p>x</p></body>') == expected
+
+
+def test_quotes_in_a_body_style_cannot_close_the_container_s_own() -> None:
+    body = """<body style='font-family: "Arial"'><p>x</p></body>"""
+    assert htmlsafe.embed_html_document(body) == (
+        f'<div style="font-family: &quot;Arial&quot;; {_CONTAINER_TAIL}"><p>x</p></div>'
+    )
+
+
+def test_a_body_that_states_its_own_color_is_not_given_another() -> None:
+    """The check is on declarations, so it has to hold with or without spaces after the semicolons."""
+    tight = htmlsafe.embed_html_document('<body style="background:#222;color:#fff"><p>x</p></body>')
+    spaced = htmlsafe.embed_html_document('<body style="background: #222; color: #fff"><p>x</p></body>')
+    assert tight == f'<div style="background:#222; color:#fff; {_CONTAINER_TAIL}"><p>x</p></div>'
+    assert spaced == f'<div style="background: #222; color: #fff; {_CONTAINER_TAIL}"><p>x</p></div>'
+
+
+def test_a_background_alone_gets_a_text_color_to_suit_it() -> None:
+    dark = htmlsafe.embed_html_document('<body style="background: #222"><p>x</p></body>')
+    light = htmlsafe.embed_html_document('<body style="background: #eee"><p>x</p></body>')
+    assert dark == f'<div style="background: #222; color: {htmlsafe.LIGHT_TEXT}; {_CONTAINER_TAIL}"><p>x</p></div>'
+    assert light == f'<div style="background: #eee; color: {htmlsafe.DARK_TEXT}; {_CONTAINER_TAIL}"><p>x</p></div>'
+
+
+@pytest.mark.parametrize(
+    ("style", "expected"),
+    [
+        ("background: #222; color: red", "#222"),  # the color comes before the background in the search
+        ("background: red url(x)", "red"),  # a word that is no color is passed over
+        ("background: #222 no-repeat", "#222"),
+        ("background: url(data:x) red", "red"),  # a colon inside the value
+        ("color: red", ""),
+    ],
+)
+def test_the_background_color_is_found_among_other_declarations_and_words(style: str, expected: str) -> None:
+    assert htmlsafe._background_from_style(style) == expected
+
+
+# ##################################################################################
+# Colors.
+# ##################################################################################
+def test_luminance_weighs_green_most_then_red_then_blue() -> None:
+    assert htmlsafe._relative_luminance((255, 0, 0)) == pytest.approx(0.2126)
+    assert htmlsafe._relative_luminance((0, 255, 0)) == pytest.approx(0.7152)
+    assert htmlsafe._relative_luminance((0, 0, 255)) == pytest.approx(0.0722)
+    assert htmlsafe._relative_luminance((255, 255, 255)) == pytest.approx(1.0)
+
+
+def test_a_very_dark_channel_is_scaled_linearly_not_by_the_gamma_curve() -> None:
+    assert htmlsafe._relative_luminance((10, 10, 10)) == pytest.approx(10 / 255 / 12.92)
+
+
+def test_a_color_with_an_alpha_channel_is_read_as_the_color_under_it() -> None:
+    assert htmlsafe._color_to_rgb("rgba(10, 20, 30, 0.5)") == (10, 20, 30)
+    assert htmlsafe._color_to_rgb("#0a141e80") == (10, 20, 30)
+    assert htmlsafe.darker("#80808080", 0.5) == "#404040"
+
+
+def test_a_color_exactly_half_as_bright_as_the_middle_is_light(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The line between dark and light is 0.5, and 0.5 itself is on the light side."""
+    monkeypatch.setattr(htmlsafe, "_relative_luminance", lambda _rgb: 0.5)
+    assert htmlsafe.is_dark_color("#808080") is False
+    monkeypatch.setattr(htmlsafe, "_relative_luminance", lambda _rgb: 0.49)
+    assert htmlsafe.is_dark_color("#808080") is True
+
+
+def test_a_color_at_exactly_the_minimum_contrast_is_kept(monkeypatch: pytest.MonkeyPatch) -> None:
+    colors = {"background_color": "white"}
+    monkeypatch.setattr(htmlsafe, "contrast_ratio", lambda _color, _background: htmlsafe.MINIMUM_CONTRAST_RATIO)
+    assert htmlsafe.legible_color("#aaaaaa", "black", colors) == "#aaaaaa"
+    monkeypatch.setattr(htmlsafe, "contrast_ratio", lambda _color, _background: htmlsafe.MINIMUM_CONTRAST_RATIO - 0.01)
+    assert htmlsafe.legible_color("#aaaaaa", "black", colors) == "black"

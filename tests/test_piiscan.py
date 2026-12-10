@@ -620,3 +620,305 @@ def test_what_is_not_on_the_properties_line_still_names_the_object() -> None:
     }
     assert "mt-task-41" in places
     assert "mt-task-41-eproperties" not in places
+
+
+# ##################################################################################
+# The edges of each rule, and the exact words of each finding.  (Found by mutation testing: each of these
+# was a change that left every test above passing.)
+# ##################################################################################
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("123-4567", True),  # seven digits: the shortest number
+        ("12-3456", False),  # and the same digits are not a number when one short...
+        ("123456", False),
+        ("+1 (415) 555-0123", True),
+        ("123456789012345", True),  # fifteen: the longest
+        ("1234567890123456", False),  # sixteen is too long
+        ("1212121", False),  # two different digits: a placeholder
+        ("1231231", True),  # three: enough
+        ("12-12-12-1", False),  # the dashes are not digits, so they do not make it varied
+        ("000-000-0000", False),
+    ],
+)
+def test_what_counts_as_a_phone_number(text: str, expected: bool) -> None:
+    assert piiscan._is_phone(text) is expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("12.3456,78.9012", True),
+        ("90.0000,180.0000", True),  # the poles and the date line are places
+        ("-90.0000,-180.0000", True),
+        ("90.0001,10.0000", False),
+        ("10.0000,180.0001", False),
+        ("91.0000,10.0000", False),
+        ("10.0000,181.0000", False),
+        ("0.0000,0.0000", False),  # nowhere in particular: an unset condition
+        ("0.0000,5.0000", True),  # one half unset is still a place
+        ("5.0000,0.0000", True),
+        ("abc,def", False),
+        ("1.2345,2.3456,3.4567", False),
+    ],
+)
+def test_what_counts_as_a_coordinate_pair(text: str, expected: bool) -> None:
+    assert piiscan._is_coordinate_pair(text) is expected
+
+
+@pytest.mark.parametrize(
+    ("loc", "expected"),
+    [
+        ("<lat>-3.11</lat><long>-60.0</long>", True),
+        ("<lat>0</lat><long>5.5</long>", True),  # one half is enough
+        ("<lat>5.5</lat><long>0</long>", True),
+        ("<lat>0.0</lat><long>0.0</long>", False),  # created and never filled in
+        ("<long>5.5</long>", False),  # no latitude to read
+        ("", False),
+        ("<lat>north</lat><long>5.5</long>", False),
+    ],
+)
+def test_a_location_condition_carries_a_place_only_when_it_has_one(loc: str, expected: bool) -> None:
+    condition = ET.fromstring(f"<Loc>{loc}</Loc>")
+    assert piiscan._has_coordinates(condition) is expected
+
+
+def test_each_finding_names_the_place_it_was_found_in(problems: list[piiscan.Problem]) -> None:
+    found = sorted((problem.tag, problem.detail.split("  Found")[1].split(".  ")[0]) for problem in problems)
+    assert found == [
+        ("PII-EMAIL", " in this action's settings"),
+        ("PII-LOCATION", " in this Profile's location condition"),
+        ("PII-PHONE", " in Scene 'Panel'"),
+        ("SECRET-API-KEY", " in the value of %ApiKey"),
+        ("SECRET-CREDENTIAL", " in the 'Password' setting"),
+        ("SECRET-CREDENTIAL", " in the 'Username' setting"),
+        ("SECRET-CREDENTIAL", " in the Tasker preferences"),
+        ("SECRET-TOKEN", " in the 'File To Send' setting"),
+    ]
+
+
+def test_an_argument_with_no_name_is_reported_by_its_number() -> None:
+    action = ET.fromstring('<Action sr="act0"><code>99999</code><Str sr="arg5">mail x@example.com</Str></Action>')
+    collect = piiscan._Collector()
+    piiscan._scan_action(collect, Target(TASK, "1", "T"), action)
+    [problem] = collect.problems()
+    assert "Found in argument 5." in problem.detail
+
+
+def test_a_name_argument_does_not_stop_the_arguments_after_it_being_read() -> None:
+    """Perform Task's arg0 is a Task's name and is never read; the argument after it still is."""
+    action = ET.fromstring(
+        '<Action sr="act0"><code>130</code>'
+        '<Str sr="arg0">bob@example.com</Str><Str sr="arg1">mail alice@example.org</Str></Action>'
+    )
+    collect = piiscan._Collector()
+    piiscan._scan_action(collect, Target(TASK, "1", "T"), action)
+    assert [problem.tag for problem in collect.problems()] == ["PII-EMAIL"]
+
+    redacted = ET.fromstring(ET.tostring(action))
+    counts: dict[str, int] = {}
+    piiscan._redact_action(redacted, counts)
+    assert counts == {"PII-EMAIL": 1}
+    assert [child.text for child in redacted.findall("Str")] == ["bob@example.com", "mail [REDACTED:EMAIL]"]
+
+
+def test_the_same_finding_in_the_same_place_is_one_line_with_a_count() -> None:
+    collect = piiscan._Collector()
+    where = Target(TASK, "1", "T")
+    for _ in range(3):
+        collect.text(where, "somewhere", "write to x@example.com")
+    [problem] = collect.problems()
+    assert "Found 3 times in somewhere." in problem.detail
+    collect.text(where, "somewhere", "write to x@example.com")
+    assert "Found 4 times in somewhere." in collect.problems()[0].detail
+
+
+def test_a_finding_in_a_profile_no_project_owns_still_names_the_profile() -> None:
+    _load(
+        """<TaskerData sr="" dvi="1" tv="6.3.13">
+  <Profile sr="prof12" ve="2">
+    <id>12</id><nme>Orphan</nme>
+    <Loc sr="con0"><cname>Home</cname><lat>-3.1112</lat><long>-60.0068</long><rad>30.0</rad></Loc>
+    <pc>mail x@example.com</pc>
+    <Time sr="con1"><fh>mail y@example.com</fh></Time>
+  </Profile>
+</TaskerData>"""
+    )
+    found = piiscan.lint_problems(state=PrimeItems)
+    assert {_where(problem) for problem in found} == {"Profile 'Orphan' (id 12)"}
+    assert {problem.detail.split("  Found")[1].split(".  ")[0] for problem in found} == {
+        " in this Profile's location condition",
+        " in this Profile's own properties",
+        " in this Profile's conditions",
+    }
+
+
+# ##################################################################################
+# The redactor, counted exactly.
+# ##################################################################################
+def test_the_redactor_counts_what_it_replaced(loaded: ET.Element) -> None:
+    result = piiscan.redact_tree(loaded)
+    assert result.counts == {
+        "SECRET-CREDENTIAL": 3,
+        "SECRET-TOKEN": 1,
+        "PII-EMAIL": 1,
+        "PII-LOCATION": 1,
+        "PII-PHONE": 1,
+        "SECRET-API-KEY": 1,
+    }
+    assert result.total == 8
+    assert result.summary() == (
+        "PII-EMAIL x1, PII-LOCATION x1, PII-PHONE x1, SECRET-API-KEY x1, SECRET-CREDENTIAL x3, SECRET-TOKEN x1"
+    )
+
+
+def test_redacting_twice_in_one_run_adds_the_counts_up() -> None:
+    """Each helper adds to the dict it is given; a second call must not start the tag over."""
+    counts: dict[str, int] = {}
+
+    for _ in range(2):
+        condition = ET.fromstring("<Loc><lat>-3.11</lat><long>-60.0</long></Loc>")
+        piiscan._redact_location(condition, counts)
+        assert [condition.findtext("lat"), condition.findtext("long")] == ["0.0", "0.0"]
+    assert counts == {"PII-LOCATION": 2}
+
+    for _ in range(2):
+        element = ET.fromstring("<Str>a@example.com and b@example.org</Str>")
+        piiscan._redact_text_element(element, counts)
+        assert element.text == "[REDACTED:EMAIL] and [REDACTED:EMAIL]"
+    assert counts == {"PII-LOCATION": 2, "PII-EMAIL": 4}
+
+    for _ in range(2):
+        action = ET.fromstring('<Action sr="act0"><code>351</code><Str sr="arg9">simon</Str></Action>')
+        piiscan._redact_action(action, counts)
+    assert counts["SECRET-CREDENTIAL"] == 2
+
+
+def test_a_location_with_no_place_in_it_is_left_alone_and_not_counted() -> None:
+    counts: dict[str, int] = {}
+    condition = ET.fromstring("<Loc><lat>0.0</lat><long>0.0</long></Loc>")
+    piiscan._redact_location(condition, counts)
+    assert counts == {}
+
+
+def test_a_redacted_preference_is_counted_and_marked() -> None:
+    root = ET.fromstring('<TaskerData><Setting sr="prefs0"><n>lcD</n><t>s</t><v>4815</v></Setting></TaskerData>')
+    result = piiscan.redact_tree(root)
+    assert result.counts == {"SECRET-CREDENTIAL": 1}
+    assert required(root.find("Setting/v")).text == "[REDACTED:PASSWORD]"
+
+
+def test_an_empty_or_variable_preference_is_not_redacted() -> None:
+    root = ET.fromstring(
+        '<TaskerData><Setting sr="prefs0"><n>lcD</n><t>s</t><v>%code</v></Setting>'
+        '<Setting sr="prefs1"><n>lcD</n><t>s</t><v>  </v></Setting></TaskerData>'
+    )
+    assert piiscan.redact_tree(root).counts == {}
+
+
+def test_the_tree_is_walked_for_its_actions_and_then_for_everything_else() -> None:
+    """An action's own element is handled once, by the action pass, and not again by the general one."""
+    root = ET.fromstring(
+        '<TaskerData><Task sr="task1"><Action sr="act0"><code>548</code><Str sr="arg0">a@example.com</Str></Action>'
+        '</Task><Variable sr="vars0"><n>%X</n><v>b@example.com</v></Variable></TaskerData>'
+    )
+    result = piiscan.redact_tree(root)
+    assert result.counts == {"PII-EMAIL": 2}
+    assert required(root.find("Task/Action/Str")).text == "[REDACTED:EMAIL]"
+    assert required(root.find("Variable/v")).text == "[REDACTED:EMAIL]"
+
+
+# ##################################################################################
+# The notice.
+# ##################################################################################
+_NOTICE_TAIL = (
+    "Anything marked [REDACTED:...] has to be filled in again after importing, and any "
+    "location condition has had its coordinates zeroed. "
+    "This is a first pass, not a guarantee: a password or key that looks like an "
+    "ordinary word cannot be recognized, and names are never changed because the file "
+    "uses them to refer to itself. Read the file before sharing it. "
+)
+
+
+def test_the_notice_says_how_many_values_were_replaced_and_what_they_were() -> None:
+    notice = piiscan.redaction_notice(piiscan.Redaction({"SECRET-API-KEY": 2, "PII-EMAIL": 1}))
+    assert notice == (
+        " MapTasker redacted export. "
+        "3 value(s) were replaced with [REDACTED:...] markers (PII-EMAIL x1, SECRET-API-KEY x2). " + _NOTICE_TAIL
+    )
+
+
+def test_the_notice_says_so_when_nothing_was_found() -> None:
+    """Nothing found is not the same as nothing there, and the file has to say so."""
+    notice = piiscan.redaction_notice(piiscan.Redaction({}))
+    assert notice == (
+        " MapTasker redacted export. "
+        "Nothing matching a known secret or personal detail was found to replace. " + _NOTICE_TAIL
+    )
+
+
+# ##################################################################################
+# The Outbound Inventory's question: is this action sending a credential?
+# ##################################################################################
+def _action(xml: str) -> ET.Element:
+    return ET.fromstring(xml)
+
+
+def test_an_action_with_a_secret_in_an_argument_and_one_outside_reports_both_once() -> None:
+    action = _action(
+        '<Action sr="act0"><code>339</code>'
+        '<Str sr="arg6">Authorization: Bearer abcdefghij0123456789KLMNOP</Str>'
+        "<Bundle><Vals><key>sk-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789</key></Vals></Bundle></Action>"
+    )
+    assert piiscan.credentials_in_action(action) == ["TOKEN", "API-KEY"]
+
+
+def test_a_secret_outside_the_arguments_is_found_and_one_inside_is_not_read_twice() -> None:
+    """The elements below the arguments are the ones read as a whole; the arguments are read one by one."""
+    outside = _action(
+        '<Action sr="act0"><code>548</code><Str sr="arg0">hello</Str>'
+        "<Bundle><Vals><key>sk-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789</key></Vals></Bundle></Action>"
+    )
+    assert piiscan.credentials_in_action(outside) == ["API-KEY"]
+
+    # Two arguments, only the second holds the key: it is reported by the argument pass, once.
+    inside = _action(
+        '<Action sr="act0"><code>548</code><Str sr="arg0">hello</Str>'
+        '<Str sr="arg1">sk-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789</Str></Action>'
+    )
+    assert piiscan.credentials_in_action(inside) == ["API-KEY"]
+
+
+def test_an_argument_that_is_not_marked_as_one_is_read_with_the_rest() -> None:
+    """A child with an 'sr' that does not begin 'arg' is not an argument."""
+    action = _action(
+        '<Action sr="act0"><code>548</code><Str sr="other">sk-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789</Str></Action>'
+    )
+    assert piiscan.credentials_in_action(action) == ["API-KEY"]
+
+
+def test_a_field_called_password_is_reported_by_name_and_an_empty_one_is_not() -> None:
+    assert piiscan.credentials_in_action(
+        _action('<Action sr="act0"><code>351</code><Str sr="arg10">correct-horse</Str></Action>')
+    ) == ["PASSWORD"]
+    assert (
+        piiscan.credentials_in_action(
+            _action('<Action sr="act0"><code>351</code><Str sr="arg10">%MyPass</Str></Action>')
+        )
+        == []
+    )
+    assert (
+        piiscan.credentials_in_action(_action('<Action sr="act0"><code>351</code><Str sr="arg10"></Str></Action>'))
+        == []
+    )
+
+
+def test_an_action_with_nothing_in_it_carries_no_credential() -> None:
+    assert piiscan.credentials_in_action(_action('<Action sr="act0"><code>548</code></Action>')) == []
+    # An email address is personal, not a credential.
+    assert (
+        piiscan.credentials_in_action(
+            _action('<Action sr="act0"><code>548</code><Str sr="arg0">x@example.com</Str></Action>')
+        )
+        == []
+    )
