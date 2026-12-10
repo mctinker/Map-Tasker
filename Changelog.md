@@ -2,29 +2,15 @@
 
 All notable changes to this project will be documented in this file!
 
-## [16.1.0] 09-Dec-2026
+## [16.1.1] ??-Dec-2026
 
 ### Added
 
-- Added: __Migrate to V2__, a new button on the Edit Scene dialog of a Legacy Scene, builds a Scenes V2 draft as a new Scene beside the original, turning its elements into V2 components and its tap and long-tap Tasks into event handlers. It then lists everything that has no V2 equivalent, such as Spinners, Menus, a check-change Task or a font, so you know what is left to finish.
-- Added: The Health Check now finds a Profile whose own Task changes the thing its condition watches, such as a variable, Wi-Fi, the clipboard or a notification, so it fires itself again or switches itself off and on and keeps the phone awake. It tags these SELF-TRIGGER and grades a change the Task always makes as a warning and one that may be guarded as info.
-- Added: The Health Check now checks each Perform Task against the Task it calls, reporting a %par1 or %par2 that is passed and never read, one that is read but not passed, a Return value nobody reads, and a Return value requested from a Task that returns none. These are tagged PARAM-UNUSED, PARAM-MISSING, RETURN-UNREAD and RETURN-MISSING, and can be unticked in the category chooser.
-- Added: The Health Check now looks over every Scene's layout and accessibility, flagging elements off the edge or overlapping, text under 12 sp, low-contrast text, tap targets under 48 dp and buttons with no text, icon or image. These are tagged SCENE-OFFSCREEN, SCENE-OVERLAP, SCENE-SMALL-TEXT, SCENE-CONTRAST, SCENE-TAP-TARGET and SCENE-NO-LABEL, and each links to the element in the Scene.
-- Added: __Load Demo Configuration__, a new button above Get XML from Android Device, opens a small made-up Tasker backup with Projects, Profiles, Tasks, Scenes and variables, so there is something to explore before you have a backup of your own. It opens a fresh copy each time, so you can edit it freely.
-
 ### Changed
-
-- Changed: MapTasker now keeps its notes, saved Task tests, Naming Rules, New-Phone ticks, caches and Timeline history in your Output Folder, shown at the top of the window as User Home, instead of in whatever folder you start it from, and moves them with it when you change the Output Folder. Your settings stay in a fixed per-user folder (MAPTASKER_HOME can name another), and files an earlier version left in the folder you start from are moved over the first time they are needed.
-- Changed: The Compatibility Check table's Link column now links each change to the Tasker release notes page, or for the 6.8.0 beta its announcement post, that lists it, as it already did for new actions.
-- Changed: `maptasker -h` no longer prints about 60 AI model names in its usage line; `maptasker -ai_model list` shows them by provider instead. A model name that is not on the list is now accepted with a warning rather than refused, so a newly released model works straight away.
 
 ### Removed
 
 ### Fixed
-
-- Fixed: When the Android device cannot be reached, the error now says why in brackets, such as Connection refused or No route to host, instead of only that it is unreachable.
-- Fixed: An IP address or port with a stray space or line break beside it, as often happens when pasted, no longer makes Click Here to Set XML Details report a reachable Android device as unreachable. The extra space is now ignored.
-- Fixed: The icon on the Import With Dependencies button no longer spills out of the button in the right-hand panel. It now sits at the start of the label, as on Get Local XML File, and the button grows taller if the label needs a second line.
 
 ### Known Issues
 
@@ -38,6 +24,20 @@ you have closed all pre-existing MapTasker browser tabs and you still get this e
 
 ## Older History Logs
 
+## [16.1.0] 09-Dec-2026
+
+- Added: __Migrate to V2__, a new button on the Edit Scene dialog of a Legacy Scene, builds a Scenes V2 draft as a new Scene beside the original, turning its elements into V2 components and its tap and long-tap Tasks into event handlers. It then lists everything that has no V2 equivalent, such as Spinners, Menus, a check-change Task or a font, so you know what is left to finish.
+- Added: The Health Check now finds a Profile whose own Task changes the thing its condition watches, such as a variable, Wi-Fi, the clipboard or a notification, so it fires itself again or switches itself off and on and keeps the phone awake. It tags these SELF-TRIGGER and grades a change the Task always makes as a warning and one that may be guarded as info.
+- Added: The Health Check now checks each Perform Task against the Task it calls, reporting a %par1 or %par2 that is passed and never read, one that is read but not passed, a Return value nobody reads, and a Return value requested from a Task that returns none. These are tagged PARAM-UNUSED, PARAM-MISSING, RETURN-UNREAD and RETURN-MISSING, and can be unticked in the category chooser.
+- Added: The Health Check now looks over every Scene's layout and accessibility, flagging elements off the edge or overlapping, text under 12 sp, low-contrast text, tap targets under 48 dp and buttons with no text, icon or image. These are tagged SCENE-OFFSCREEN, SCENE-OVERLAP, SCENE-SMALL-TEXT, SCENE-CONTRAST, SCENE-TAP-TARGET and SCENE-NO-LABEL, and each links to the element in the Scene.
+- Added: __Load Demo Configuration__, a new button above Get XML from Android Device, opens a small made-up Tasker backup with Projects, Profiles, Tasks, Scenes and variables, so there is something to explore before you have a backup of your own. It opens a fresh copy each time, so you can edit it freely.
+- Changed: MapTasker now keeps its notes, saved Task tests, Naming Rules, New-Phone ticks, caches and Timeline history in your Output Folder, shown at the top of the window as User Home, instead of in whatever folder you start it from, and moves them with it when you change the Output Folder. Your settings stay in a fixed per-user folder (MAPTASKER_HOME can name another), and files an earlier version left in the folder you start from are moved over the first time they are needed.
+- Changed: The Compatibility Check table's Link column now links each change to the Tasker release notes page, or for the 6.8.0 beta its announcement post, that lists it, as it already did for new actions.
+- Changed: `maptasker -h` no longer prints about 60 AI model names in its usage line; `maptasker -ai_model list` shows them by provider instead. A model name that is not on the list is now accepted with a warning rather than refused, so a newly released model works straight away.
+- Fixed: When the Android device cannot be reached, the error now says why in brackets, such as Connection refused or No route to host, instead of only that it is unreachable.
+- Fixed: An IP address or port with a stray space or line break beside it, as often happens when pasted, no longer makes Click Here to Set XML Details report a reachable Android device as unreachable. The extra space is now ignored.
+- Fixed: The icon on the Import With Dependencies button no longer spills out of the button in the right-hand panel. It now sits at the start of the label, as on Get Local XML File, and the button grows taller if the label needs a second line.
+- 
 ## [16.0.3] 01-Dec-2026
 
 - Added: Tasker 6.8.0-beta support
