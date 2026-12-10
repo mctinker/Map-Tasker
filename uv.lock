@@ -1527,7 +1527,7 @@ wheels = [
 
 [[package]]
 name = "maptasker"
-version = "16.1.0"
+version = "16.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "darkdetect" },
