@@ -40,7 +40,7 @@ from tests.action_codes_snapshot import (
 # Measured from the literal table.  Hard-coded rather than derived so that a snapshot
 # regenerated against a damaged table is caught here instead of silently becoming the
 # new baseline.
-EXPECTED_CODES = 758
+EXPECTED_CODES = 759
 EXPECTED_ARGS = 1704
 
 # The 340 entries that task_all_actions.json cannot supply, by kind.  Tasker publishes
