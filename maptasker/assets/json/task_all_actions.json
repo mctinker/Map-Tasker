@@ -52,7 +52,7 @@
                 "name": "Enable Debugging (Check Help)",
                 "type": 3,
                 "sortOrder": 2147482652,
-                "helpResId": 2131954438,
+                "helpResId": 2131954528,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -62,7 +62,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482653,
-                "helpResId": 2131954439,
+                "helpResId": 2131954529,
                 "isMandatory": false
             }
         ]
@@ -444,7 +444,7 @@
                 "spec": "t:3",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131956018,
+                "helpResId": 2131956109,
                 "isMandatory": true
             }
         ]
@@ -598,7 +598,7 @@
                 "spec": "t:3",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131956017,
+                "helpResId": 2131956108,
                 "isMandatory": true
             },
             {
@@ -614,7 +614,7 @@
                 "spec": "t:3",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131952679,
+                "helpResId": 2131952768,
                 "isMandatory": true
             },
             {
@@ -623,7 +623,7 @@
                 "spec": "inpval:3",
                 "type": 1,
                 "sortOrder": 2147482651,
-                "helpResId": 2131952676,
+                "helpResId": 2131952765,
                 "isMandatory": true
             },
             {
@@ -632,7 +632,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482652,
-                "helpResId": 2131952677,
+                "helpResId": 2131952766,
                 "isMandatory": true
             },
             {
@@ -641,7 +641,7 @@
                 "spec": "inpval:3:?",
                 "type": 1,
                 "sortOrder": 2147482653,
-                "helpResId": 2131952678,
+                "helpResId": 2131952767,
                 "isMandatory": false
             },
             {
@@ -649,7 +649,7 @@
                 "name": "Replace Variables In Arrays",
                 "type": 3,
                 "sortOrder": 2147482654,
-                "helpResId": 2131952680,
+                "helpResId": 2131952769,
                 "isMandatory": true,
                 "default": "false"
             }
@@ -675,7 +675,7 @@
                 "spec": "t:5:?",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131952686,
+                "helpResId": 2131952775,
                 "isMandatory": false
             }
         ]
@@ -1432,7 +1432,7 @@
                 "name": "Disallow/Allow",
                 "type": 0,
                 "sortOrder": 2147482648,
-                "helpResId": 2131956977,
+                "helpResId": 2131957070,
                 "isMandatory": true
             },
             {
@@ -1440,7 +1440,7 @@
                 "name": "Reject",
                 "type": 3,
                 "sortOrder": 2147482649,
-                "helpResId": 2131952903,
+                "helpResId": 2131952992,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -1449,7 +1449,7 @@
                 "name": "Silence",
                 "type": 3,
                 "sortOrder": 2147482650,
-                "helpResId": 2131952904,
+                "helpResId": 2131952993,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -1458,7 +1458,7 @@
                 "name": "Skip Call Log",
                 "type": 3,
                 "sortOrder": 2147482651,
-                "helpResId": 2131952905,
+                "helpResId": 2131952994,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -1467,7 +1467,7 @@
                 "name": "Skip Notification",
                 "type": 3,
                 "sortOrder": 2147482652,
-                "helpResId": 2131952906,
+                "helpResId": 2131952995,
                 "isMandatory": true,
                 "default": "false"
             }
@@ -1776,7 +1776,7 @@
                 "name": "Back Out",
                 "type": 3,
                 "sortOrder": 2147482651,
-                "helpResId": 2131954478,
+                "helpResId": 2131954569,
                 "isMandatory": true,
                 "default": "false"
             }
@@ -2352,7 +2352,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131957608,
+                "helpResId": 2131957703,
                 "isMandatory": true
             },
             {
@@ -2399,7 +2399,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482654,
-                "helpResId": 2131953062,
+                "helpResId": 2131953151,
                 "isMandatory": false
             },
             {
@@ -2490,7 +2490,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482647,
-                "helpResId": 2131954560,
+                "helpResId": 2131954651,
                 "isMandatory": false
             }
         ]
@@ -3906,7 +3906,7 @@
                 "spec": "true",
                 "type": 3,
                 "sortOrder": 2,
-                "helpResId": 2131954612,
+                "helpResId": 2131954703,
                 "isMandatory": true,
                 "default": "true"
             },
@@ -3915,7 +3915,7 @@
                 "name": "Tasker Layout",
                 "type": 3,
                 "sortOrder": 3,
-                "helpResId": 2131954619,
+                "helpResId": 2131954710,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -3925,7 +3925,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 4,
-                "helpResId": 2131954616,
+                "helpResId": 2131954707,
                 "onlyShowIfOtherArgsHaveValue": [
                     2
                 ],
@@ -3937,7 +3937,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 5,
-                "helpResId": 2131954622,
+                "helpResId": 2131954713,
                 "onlyShowIfOtherArgsHaveValue": [
                     2
                 ],
@@ -3949,7 +3949,7 @@
                 "spec": "img:1:?",
                 "type": 1,
                 "sortOrder": 6,
-                "helpResId": 2131954614,
+                "helpResId": 2131954705,
                 "onlyShowIfOtherArgsHaveValue": [
                     2
                 ],
@@ -3961,7 +3961,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 7,
-                "helpResId": 2131954615,
+                "helpResId": 2131954706,
                 "onlyShowIfOtherArgsHaveValue": [
                     2
                 ],
@@ -3973,7 +3973,7 @@
                 "spec": "col:1:?",
                 "type": 1,
                 "sortOrder": 8,
-                "helpResId": 2131954620,
+                "helpResId": 2131954711,
                 "onlyShowIfOtherArgsHaveValue": [
                     2
                 ],
@@ -3985,7 +3985,7 @@
                 "spec": "col:1:?",
                 "type": 1,
                 "sortOrder": 9,
-                "helpResId": 2131954610,
+                "helpResId": 2131954701,
                 "onlyShowIfOtherArgsHaveValue": [
                     2
                 ],
@@ -4009,7 +4009,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 11,
-                "helpResId": 2131954617,
+                "helpResId": 2131954708,
                 "onlyShowIfOtherArgsHaveValue": [
                     2
                 ],
@@ -4021,7 +4021,7 @@
                 "spec": "false",
                 "type": 3,
                 "sortOrder": 12,
-                "helpResId": 2131954618,
+                "helpResId": 2131954709,
                 "onlyShowIfOtherArgsHaveValue": [
                     2
                 ],
@@ -4034,7 +4034,7 @@
                 "spec": "m:1:?",
                 "type": 1,
                 "sortOrder": 13,
-                "helpResId": 2131954611,
+                "helpResId": 2131954702,
                 "onlyShowIfOtherArgsHaveValue": [
                     2
                 ],
@@ -4046,7 +4046,7 @@
                 "spec": "true",
                 "type": 3,
                 "sortOrder": 14,
-                "helpResId": 2131954613,
+                "helpResId": 2131954704,
                 "onlyShowIfOtherArgsHaveValue": [
                     2
                 ],
@@ -4059,7 +4059,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 15,
-                "helpResId": 2131954621,
+                "helpResId": 2131954712,
                 "onlyShowIfOtherArgsHaveValue": [
                     2
                 ],
@@ -4180,7 +4180,7 @@
                 "spec": "true",
                 "type": 3,
                 "sortOrder": 2147482651,
-                "helpResId": 2131954486,
+                "helpResId": 2131954577,
                 "isMandatory": true,
                 "default": "true"
             }
@@ -4476,7 +4476,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482655,
-                "helpResId": 2131954394,
+                "helpResId": 2131954484,
                 "isMandatory": false
             }
         ]
@@ -4952,7 +4952,7 @@
                 "name": "Force High Accuracy",
                 "type": 3,
                 "sortOrder": 2147482656,
-                "helpResId": 2131956404,
+                "helpResId": 2131956497,
                 "isMandatory": true,
                 "default": "false"
             }
@@ -5008,7 +5008,7 @@
                 "spec": "dttmms:1",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131958710,
+                "helpResId": 2131958814,
                 "isMandatory": true
             },
             {
@@ -5017,7 +5017,7 @@
                 "spec": "dttmms:1",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131958709,
+                "helpResId": 2131958813,
                 "isMandatory": true
             },
             {
@@ -5026,7 +5026,7 @@
                 "spec": "apppakc:1:?",
                 "type": 1,
                 "sortOrder": 2147482651,
-                "helpResId": 2131954695,
+                "helpResId": 2131954786,
                 "isMandatory": false
             },
             {
@@ -5057,7 +5057,7 @@
                 "name": "Get Cell Info",
                 "type": 3,
                 "sortOrder": 2147482648,
-                "helpResId": 2131956695,
+                "helpResId": 2131956788,
                 "isMandatory": true,
                 "default": "false"
             }
@@ -5090,7 +5090,7 @@
                 "spec": "t:3",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131956170,
+                "helpResId": 2131956263,
                 "isMandatory": true
             }
         ]
@@ -5114,7 +5114,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954571,
+                "helpResId": 2131954662,
                 "isMandatory": true
             },
             {
@@ -5123,7 +5123,7 @@
                 "spec": "s:1:?",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954570,
+                "helpResId": 2131954661,
                 "isMandatory": false
             },
             {
@@ -5132,7 +5132,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954584,
+                "helpResId": 2131954675,
                 "isMandatory": false
             }
         ]
@@ -5171,7 +5171,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954698,
+                "helpResId": 2131954789,
                 "isMandatory": false
             },
             {
@@ -5180,7 +5180,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954698,
+                "helpResId": 2131954789,
                 "isMandatory": false
             },
             {
@@ -5189,7 +5189,7 @@
                 "spec": "dttms:1:?",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954699,
+                "helpResId": 2131954790,
                 "isMandatory": false
             },
             {
@@ -5198,7 +5198,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482651,
-                "helpResId": 2131954703,
+                "helpResId": 2131954794,
                 "isMandatory": false
             }
         ]
@@ -6996,7 +6996,7 @@
                 "spec": "mattdevi:1",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954534,
+                "helpResId": 2131954625,
                 "isMandatory": true
             },
             {
@@ -7377,7 +7377,7 @@
                 "spec": "t:3",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131956020,
+                "helpResId": 2131956111,
                 "isMandatory": true
             },
             {
@@ -7386,7 +7386,7 @@
                 "spec": "t:3:?",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131958045,
+                "helpResId": 2131958142,
                 "isMandatory": false
             },
             {
@@ -7395,7 +7395,7 @@
                 "spec": "inpval:3:?",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131956021,
+                "helpResId": 2131956112,
                 "isMandatory": false
             },
             {
@@ -7404,7 +7404,7 @@
                 "spec": "t:3:?",
                 "type": 1,
                 "sortOrder": 2147482651,
-                "helpResId": 2131958044,
+                "helpResId": 2131958141,
                 "isMandatory": false
             },
             {
@@ -7412,7 +7412,7 @@
                 "name": "Do Maths",
                 "type": 3,
                 "sortOrder": 2147482652,
-                "helpResId": 2131953539,
+                "helpResId": 2131953629,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -7432,7 +7432,7 @@
                 "name": "Keep Existing",
                 "type": 3,
                 "sortOrder": 2147482654,
-                "helpResId": 2131954872,
+                "helpResId": 2131954963,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -7881,7 +7881,7 @@
                 "name": "Icon",
                 "type": 4,
                 "sortOrder": 2147482649,
-                "isMandatory": true
+                "isMandatory": false
             },
             {
                 "id": 3,
@@ -8046,7 +8046,7 @@
                 "name": "Icon",
                 "type": 4,
                 "sortOrder": 2147482649,
-                "isMandatory": true
+                "isMandatory": false
             },
             {
                 "id": 3,
@@ -8124,7 +8124,7 @@
                 "name": "Icon",
                 "type": 4,
                 "sortOrder": 2147482649,
-                "isMandatory": true
+                "isMandatory": false
             },
             {
                 "id": 3,
@@ -8192,7 +8192,7 @@
                 "name": "Icon",
                 "type": 4,
                 "sortOrder": 2147482649,
-                "isMandatory": true
+                "isMandatory": false
             },
             {
                 "id": 3,
@@ -8340,7 +8340,7 @@
                 "name": "Output Variables",
                 "type": 5,
                 "sortOrder": 2147482647,
-                "helpResId": 2131956085,
+                "helpResId": 2131956176,
                 "isMandatory": true
             },
             {
@@ -8356,7 +8356,7 @@
                 "spec": "t:3",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954734,
+                "helpResId": 2131954825,
                 "isMandatory": true
             },
             {
@@ -8365,7 +8365,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954733,
+                "helpResId": 2131954824,
                 "isMandatory": true
             },
             {
@@ -8374,7 +8374,7 @@
                 "spec": "t:3:?",
                 "type": 1,
                 "sortOrder": 2147482651,
-                "helpResId": 2131957595,
+                "helpResId": 2131957690,
                 "isMandatory": false
             },
             {
@@ -8383,7 +8383,7 @@
                 "spec": "t:3:?",
                 "type": 1,
                 "sortOrder": 2147482652,
-                "helpResId": 2131956083,
+                "helpResId": 2131956174,
                 "isMandatory": false
             },
             {
@@ -8392,7 +8392,7 @@
                 "spec": "t:3:?",
                 "type": 1,
                 "sortOrder": 2147482653,
-                "helpResId": 2131957595,
+                "helpResId": 2131957690,
                 "isMandatory": false
             },
             {
@@ -8401,7 +8401,7 @@
                 "spec": "t:3:?",
                 "type": 1,
                 "sortOrder": 2147482654,
-                "helpResId": 2131956084,
+                "helpResId": 2131956175,
                 "isMandatory": false
             },
             {
@@ -8417,7 +8417,7 @@
                 "name": "Do Maths",
                 "type": 3,
                 "sortOrder": 2147482656,
-                "helpResId": 2131953540,
+                "helpResId": 2131953630,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -8426,7 +8426,7 @@
                 "name": "Output Offset Type",
                 "type": 0,
                 "sortOrder": 2147482657,
-                "helpResId": 2131956087,
+                "helpResId": 2131956178,
                 "isMandatory": true
             },
             {
@@ -8435,7 +8435,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482658,
-                "helpResId": 2131956086,
+                "helpResId": 2131956177,
                 "isMandatory": true
             },
             {
@@ -8444,7 +8444,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482659,
-                "helpResId": 2131958715,
+                "helpResId": 2131958819,
                 "isMandatory": false
             }
         ]
@@ -8576,7 +8576,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954533,
+                "helpResId": 2131954624,
                 "isMandatory": false
             },
             {
@@ -8585,7 +8585,7 @@
                 "spec": "t:3:?",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954532,
+                "helpResId": 2131954623,
                 "isMandatory": false
             },
             {
@@ -8689,7 +8689,7 @@
                 "name": "Copy To Cache",
                 "type": 3,
                 "sortOrder": 2147482650,
-                "helpResId": 2131953159,
+                "helpResId": 2131953249,
                 "isMandatory": true,
                 "default": "false"
             }
@@ -8993,7 +8993,7 @@
                 "name": "Action",
                 "type": 0,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954535,
+                "helpResId": 2131954626,
                 "isMandatory": true
             },
             {
@@ -9002,7 +9002,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954539,
+                "helpResId": 2131954630,
                 "isMandatory": false
             },
             {
@@ -9011,7 +9011,7 @@
                 "spec": "t:3:?",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954539,
+                "helpResId": 2131954630,
                 "isMandatory": false
             },
             {
@@ -9019,7 +9019,7 @@
                 "name": "Type",
                 "type": 0,
                 "sortOrder": 2147482651,
-                "helpResId": 2131954540,
+                "helpResId": 2131954631,
                 "isMandatory": true
             },
             {
@@ -9028,7 +9028,7 @@
                 "spec": "imgs:3:?",
                 "type": 1,
                 "sortOrder": 2147482652,
-                "helpResId": 2131954537,
+                "helpResId": 2131954628,
                 "isMandatory": false
             },
             {
@@ -9037,7 +9037,7 @@
                 "spec": "col:1:?",
                 "type": 1,
                 "sortOrder": 2147482653,
-                "helpResId": 2131954538,
+                "helpResId": 2131954629,
                 "isMandatory": false
             },
             {
@@ -9046,7 +9046,7 @@
                 "spec": "16:1000:66",
                 "type": 0,
                 "sortOrder": 2147482654,
-                "helpResId": 2131954536,
+                "helpResId": 2131954627,
                 "isMandatory": true,
                 "min": 16,
                 "max": 1000,
@@ -9496,7 +9496,7 @@
                 "name": "Only Monitor",
                 "type": 3,
                 "sortOrder": 2147482648,
-                "helpResId": 2131957409,
+                "helpResId": 2131957503,
                 "isMandatory": true,
                 "default": "false"
             }
@@ -9530,7 +9530,7 @@
                 "spec": "false",
                 "type": 3,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954542,
+                "helpResId": 2131954633,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -9540,7 +9540,7 @@
                 "spec": "false",
                 "type": 3,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954544,
+                "helpResId": 2131954635,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -9550,7 +9550,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482651,
-                "helpResId": 2131954543,
+                "helpResId": 2131954634,
                 "isMandatory": false
             }
         ]
@@ -9662,7 +9662,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954569,
+                "helpResId": 2131954660,
                 "isMandatory": true
             },
             {
@@ -9671,7 +9671,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954566,
+                "helpResId": 2131954657,
                 "isMandatory": true
             },
             {
@@ -9680,7 +9680,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954565,
+                "helpResId": 2131954656,
                 "isMandatory": true
             },
             {
@@ -9689,7 +9689,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482651,
-                "helpResId": 2131954567,
+                "helpResId": 2131954658,
                 "isMandatory": false
             },
             {
@@ -9698,7 +9698,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482652,
-                "helpResId": 2131954568,
+                "helpResId": 2131954659,
                 "isMandatory": false
             },
             {
@@ -10097,7 +10097,7 @@
                 "spec": "s:4",
                 "type": 1,
                 "sortOrder": 2147482647,
-                "helpResId": 2131958629,
+                "helpResId": 2131958733,
                 "isMandatory": true
             },
             {
@@ -10209,7 +10209,7 @@
                 "name": "Mode",
                 "type": 0,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954547,
+                "helpResId": 2131954638,
                 "isMandatory": true
             },
             {
@@ -10234,7 +10234,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482651,
-                "helpResId": 2131958992,
+                "helpResId": 2131959096,
                 "isMandatory": false
             },
             {
@@ -10243,7 +10243,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482652,
-                "helpResId": 2131958994,
+                "helpResId": 2131959098,
                 "isMandatory": false
             },
             {
@@ -10252,7 +10252,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482653,
-                "helpResId": 2131958991,
+                "helpResId": 2131959095,
                 "isMandatory": false
             },
             {
@@ -10261,7 +10261,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482654,
-                "helpResId": 2131958993,
+                "helpResId": 2131959097,
                 "isMandatory": false
             }
         ]
@@ -10595,7 +10595,7 @@
                 "spec": "img:1:?",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131953004,
+                "helpResId": 2131953093,
                 "isMandatory": false
             },
             {
@@ -10603,7 +10603,7 @@
                 "name": "Is Sensitive Data",
                 "type": 3,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954696,
+                "helpResId": 2131954787,
                 "isMandatory": true,
                 "default": "false"
             }
@@ -10789,7 +10789,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131958078,
+                "helpResId": 2131958175,
                 "isMandatory": true
             },
             {
@@ -10797,7 +10797,7 @@
                 "name": "Prevent JSON Smart Search",
                 "type": 3,
                 "sortOrder": 2147482650,
-                "helpResId": 2131958077,
+                "helpResId": 2131958174,
                 "isMandatory": true,
                 "default": "false"
             }
@@ -10861,7 +10861,7 @@
                 "spec": "a:1",
                 "type": 1,
                 "sortOrder": 2147482647,
-                "helpResId": 2131957566,
+                "helpResId": 2131957660,
                 "isMandatory": true
             },
             {
@@ -10869,7 +10869,7 @@
                 "name": "Icon",
                 "type": 4,
                 "sortOrder": 2147482648,
-                "helpResId": 2131957565,
+                "helpResId": 2131957659,
                 "isMandatory": true
             }
         ]
@@ -11307,7 +11307,7 @@
                 "spec": "sv2:1",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954574,
+                "helpResId": 2131954665,
                 "isMandatory": true
             },
             {
@@ -11316,7 +11316,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954587,
+                "helpResId": 2131954678,
                 "isMandatory": false
             },
             {
@@ -11325,7 +11325,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954562,
+                "helpResId": 2131954653,
                 "isMandatory": false
             },
             {
@@ -11334,7 +11334,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482651,
-                "helpResId": 2131954604,
+                "helpResId": 2131954695,
                 "isMandatory": false
             },
             {
@@ -11343,7 +11343,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482652,
-                "helpResId": 2131954605,
+                "helpResId": 2131954696,
                 "isMandatory": false
             },
             {
@@ -11352,7 +11352,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482653,
-                "helpResId": 2131954603,
+                "helpResId": 2131954694,
                 "isMandatory": false
             },
             {
@@ -11361,7 +11361,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482654,
-                "helpResId": 2131954572,
+                "helpResId": 2131954663,
                 "isMandatory": false
             },
             {
@@ -11370,7 +11370,7 @@
                 "spec": "true",
                 "type": 3,
                 "sortOrder": 2147482655,
-                "helpResId": 2131954557,
+                "helpResId": 2131954648,
                 "isMandatory": true,
                 "default": "true"
             },
@@ -11380,7 +11380,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482656,
-                "helpResId": 2131954585,
+                "helpResId": 2131954676,
                 "isMandatory": false
             },
             {
@@ -11389,7 +11389,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482657,
-                "helpResId": 2131954559,
+                "helpResId": 2131954650,
                 "isMandatory": false
             },
             {
@@ -11398,7 +11398,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482658,
-                "helpResId": 2131954556,
+                "helpResId": 2131954647,
                 "isMandatory": false
             },
             {
@@ -11406,7 +11406,7 @@
                 "name": "Show Over Everything",
                 "type": 3,
                 "sortOrder": 2147482659,
-                "helpResId": 2131954586,
+                "helpResId": 2131954677,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -11423,7 +11423,7 @@
                 "name": "Long-Click Root To Dismiss",
                 "type": 3,
                 "sortOrder": 2147482661,
-                "helpResId": 2131954573,
+                "helpResId": 2131954664,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -11433,7 +11433,7 @@
                 "spec": "disp:1:?",
                 "type": 1,
                 "sortOrder": 2147482662,
-                "helpResId": 2131954561,
+                "helpResId": 2131954652,
                 "isMandatory": false
             },
             {
@@ -11442,7 +11442,7 @@
                 "spec": "true",
                 "type": 3,
                 "sortOrder": 2147482663,
-                "helpResId": 2131954563,
+                "helpResId": 2131954654,
                 "isMandatory": true,
                 "default": "true"
             }
@@ -11582,7 +11582,7 @@
                 "name": "Ignore DND",
                 "type": 3,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954704,
+                "helpResId": 2131954795,
                 "isMandatory": true,
                 "default": "false"
             }
@@ -11724,6 +11724,12 @@
                 "isMandatory": true
             }
         ]
+    },
+    {
+        "code": 489,
+        "categoryCode": 65,
+        "name": "Stop Ringtone",
+        "args": []
     },
     {
         "code": 211,
@@ -12298,7 +12304,7 @@
                 "name": "Convert Orientation",
                 "type": 3,
                 "sortOrder": 2147482650,
-                "helpResId": 2131953152,
+                "helpResId": 2131953242,
                 "isMandatory": true,
                 "default": "false"
             }
@@ -12470,7 +12476,7 @@
                 "spec": "img:1:?",
                 "type": 1,
                 "sortOrder": 2147482655,
-                "helpResId": 2131954608,
+                "helpResId": 2131954699,
                 "isMandatory": false
             },
             {
@@ -12479,7 +12485,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482656,
-                "helpResId": 2131954609,
+                "helpResId": 2131954700,
                 "onlyShowIfOtherArgsHaveValue": [
                     8
                 ],
@@ -12610,7 +12616,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482647,
-                "helpResId": 2131954598,
+                "helpResId": 2131954689,
                 "isMandatory": true
             },
             {
@@ -12619,7 +12625,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954592,
+                "helpResId": 2131954683,
                 "isMandatory": true
             },
             {
@@ -12628,7 +12634,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954593,
+                "helpResId": 2131954684,
                 "isMandatory": true
             },
             {
@@ -12637,7 +12643,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954596,
+                "helpResId": 2131954687,
                 "isMandatory": false
             },
             {
@@ -12646,7 +12652,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482651,
-                "helpResId": 2131954597,
+                "helpResId": 2131954688,
                 "isMandatory": false
             },
             {
@@ -12655,7 +12661,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482652,
-                "helpResId": 2131954594,
+                "helpResId": 2131954685,
                 "isMandatory": false
             },
             {
@@ -12664,7 +12670,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482653,
-                "helpResId": 2131954595,
+                "helpResId": 2131954686,
                 "isMandatory": false
             }
         ]
@@ -12789,7 +12795,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482647,
-                "helpResId": 2131954599,
+                "helpResId": 2131954690,
                 "isMandatory": false
             },
             {
@@ -12798,7 +12804,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954564,
+                "helpResId": 2131954655,
                 "isMandatory": false
             },
             {
@@ -12807,7 +12813,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954584,
+                "helpResId": 2131954675,
                 "isMandatory": false
             },
             {
@@ -12816,7 +12822,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954600,
+                "helpResId": 2131954691,
                 "isMandatory": false
             },
             {
@@ -12825,7 +12831,7 @@
                 "spec": "false",
                 "type": 3,
                 "sortOrder": 2147482651,
-                "helpResId": 2131954531,
+                "helpResId": 2131954622,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -12835,7 +12841,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482652,
-                "helpResId": 2131954491,
+                "helpResId": 2131954582,
                 "isMandatory": false
             }
         ]
@@ -12852,7 +12858,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482647,
-                "helpResId": 2131954577,
+                "helpResId": 2131954668,
                 "isMandatory": false
             },
             {
@@ -12861,7 +12867,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954582,
+                "helpResId": 2131954673,
                 "isMandatory": false
             },
             {
@@ -12870,7 +12876,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954583,
+                "helpResId": 2131954674,
                 "isMandatory": false
             },
             {
@@ -12879,7 +12885,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954581,
+                "helpResId": 2131954672,
                 "isMandatory": false
             },
             {
@@ -12888,7 +12894,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482651,
-                "helpResId": 2131954576,
+                "helpResId": 2131954667,
                 "isMandatory": false
             },
             {
@@ -12897,7 +12903,7 @@
                 "spec": "true",
                 "type": 3,
                 "sortOrder": 2147482652,
-                "helpResId": 2131954575,
+                "helpResId": 2131954666,
                 "isMandatory": true,
                 "default": "true"
             },
@@ -12907,7 +12913,7 @@
                 "spec": "0:10000:400",
                 "type": 0,
                 "sortOrder": 2147482653,
-                "helpResId": 2131954579,
+                "helpResId": 2131954670,
                 "isMandatory": true,
                 "min": 0,
                 "max": 10000,
@@ -12919,7 +12925,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482654,
-                "helpResId": 2131954580,
+                "helpResId": 2131954671,
                 "isMandatory": false
             }
         ]
@@ -13418,7 +13424,7 @@
                 "name": "Do Maths",
                 "type": 3,
                 "sortOrder": 2147482650,
-                "helpResId": 2131953539,
+                "helpResId": 2131953629,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -13427,7 +13433,7 @@
                 "name": "Append",
                 "type": 3,
                 "sortOrder": 2147482651,
-                "helpResId": 2131952668,
+                "helpResId": 2131952757,
                 "isMandatory": true,
                 "default": "false"
             },
@@ -13733,7 +13739,7 @@
                 "spec": "t:1",
                 "type": 1,
                 "sortOrder": 2147482648,
-                "helpResId": 2131954601,
+                "helpResId": 2131954692,
                 "isMandatory": true
             },
             {
@@ -13742,7 +13748,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482649,
-                "helpResId": 2131954602,
+                "helpResId": 2131954693,
                 "isMandatory": false
             }
         ]
@@ -13943,7 +13949,7 @@
                 "spec": "col:1:?",
                 "type": 1,
                 "sortOrder": 2147482650,
-                "helpResId": 2131954629,
+                "helpResId": 2131954720,
                 "isMandatory": false
             },
             {
@@ -13960,7 +13966,7 @@
                 "spec": "t:3:?",
                 "type": 1,
                 "sortOrder": 2147482652,
-                "helpResId": 2131954640,
+                "helpResId": 2131954731,
                 "isMandatory": false
             },
             {
@@ -13969,7 +13975,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482653,
-                "helpResId": 2131954641,
+                "helpResId": 2131954732,
                 "isMandatory": false
             },
             {
@@ -13978,7 +13984,7 @@
                 "spec": "imgs:3:?",
                 "type": 1,
                 "sortOrder": 2147482654,
-                "helpResId": 2131954634,
+                "helpResId": 2131954725,
                 "isMandatory": false
             },
             {
@@ -13987,7 +13993,7 @@
                 "spec": "col:1:?",
                 "type": 1,
                 "sortOrder": 2147482655,
-                "helpResId": 2131954633,
+                "helpResId": 2131954724,
                 "isMandatory": false
             },
             {
@@ -13996,7 +14002,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482656,
-                "helpResId": 2131954638,
+                "helpResId": 2131954729,
                 "isMandatory": false
             },
             {
@@ -14005,7 +14011,7 @@
                 "spec": "m:1:?",
                 "type": 1,
                 "sortOrder": 2147482657,
-                "helpResId": 2131954639,
+                "helpResId": 2131954730,
                 "isMandatory": false
             },
             {
@@ -14014,7 +14020,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482658,
-                "helpResId": 2131954631,
+                "helpResId": 2131954722,
                 "isMandatory": false
             },
             {
@@ -14023,7 +14029,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482659,
-                "helpResId": 2131954630,
+                "helpResId": 2131954721,
                 "isMandatory": false
             },
             {
@@ -14032,7 +14038,7 @@
                 "spec": "t:20:?",
                 "type": 1,
                 "sortOrder": 2147482660,
-                "helpResId": 2131954632,
+                "helpResId": 2131954723,
                 "isMandatory": false
             },
             {
@@ -14041,7 +14047,7 @@
                 "spec": "true",
                 "type": 3,
                 "sortOrder": 2147482661,
-                "helpResId": 2131954635,
+                "helpResId": 2131954726,
                 "isMandatory": true,
                 "default": "true"
             },
@@ -14051,7 +14057,7 @@
                 "spec": "t:20",
                 "type": 1,
                 "sortOrder": 2147482662,
-                "helpResId": 2131954636,
+                "helpResId": 2131954727,
                 "isMandatory": true
             },
             {
@@ -14060,7 +14066,7 @@
                 "spec": "true",
                 "type": 3,
                 "sortOrder": 2147482663,
-                "helpResId": 2131954628,
+                "helpResId": 2131954719,
                 "isMandatory": true,
                 "default": "true"
             },
@@ -14070,7 +14076,7 @@
                 "spec": "t:1:?",
                 "type": 1,
                 "sortOrder": 2147482664,
-                "helpResId": 2131954637,
+                "helpResId": 2131954728,
                 "isMandatory": false
             },
             {

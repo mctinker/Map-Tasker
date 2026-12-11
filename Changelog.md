@@ -6,6 +6,9 @@ All notable changes to this project will be documented in this file!
 
 ### Added
 
+- Added: Tasker 6.8.1-beta support. The Compatibility Check now knows the new Stop Ringtone action, so it flags a configuration that uses it when you target an older Tasker.
+- Added:
+
 ### Changed
 
 ### Removed

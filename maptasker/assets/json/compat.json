@@ -452,6 +452,12 @@
       "date": "2026-11-27",
       "min_android": 27,
       "beta": true
+    },
+    {
+      "version": "6.8.1",
+      "date": "2026-12-10",
+      "min_android": 27,
+      "beta": true
     }
   ],
   "target_api": [
@@ -1818,6 +1824,15 @@
       "note": "Triggers an event in a Scenes V2 scene",
       "post": "https://www.reddit.com/r/tasker/comments/1ull0si/dev_tasker_676beta_inline_projects_in_new_ui/",
       "released": "6.7.8"
+    },
+    {
+      "key": "489t",
+      "kind": "action",
+      "name": "Stop Ringtone",
+      "since": "6.8.1",
+      "android": 0,
+      "note": "Stops a ringtone, alarm or notification sound started by Play Ringtone",
+      "post": "https://www.reddit.com/r/tasker/comments/1yhmm9r/dev_tasker_681beta_mcp_widgets_in_scenes_v2_hide/"
     }
   ],
   "changes": [
