@@ -265,7 +265,7 @@ def start_up(state: RunState) -> None:
     # NOTE: FOR DEVELOPMENT ONLY!!! 'build_all = True' ONLY WITH A NEW UPDATE OF TASKER!
     # It rebuilds tables from the network and a backup xml and then exits, so shipping it
     # as True would end every user's startup.  tests/test_build_all.py asserts it is False.
-    build_all = False
+    build_all = "-build_all" in sys.argv
     if build_all:
         rebuild_action_tables(state=state)
         raise MapTaskerError(exit_code=0)
