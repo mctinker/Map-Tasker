@@ -535,6 +535,12 @@ V2_COMPONENT_SCHEMA: dict[str, tuple[V2Prop, ...]] = {
         V2Prop("allowFileAccess", "Allow file access", "choice", ("true", "false")),
         V2Prop("height", "Height", "number"),
     ),
+    # provider is "<package>/<receiver class>" and widgetId is the number Android gave the widget when Tasker bound it
+    # on the phone: a number MapTasker cannot allocate, so it is shown and kept but never invented.
+    "Widget": (
+        V2Prop("provider", "Widget provider", "widget"),
+        V2Prop("widgetId", "Widget id"),
+    ),
     "Video": (
         V2Prop("source", "Source"),
         V2Prop("autoPlay", "Auto play", "choice", ("true", "false")),

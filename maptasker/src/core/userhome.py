@@ -38,6 +38,7 @@ from maptasker.src.core.sysconst import (
     NOTES_FILE,
     RESOURCES_CACHE_FILE,
     TASK_TESTS_FILE,
+    WIDGETS_CACHE_FILE,
     logger,
 )
 
@@ -49,6 +50,7 @@ HOME_VARIABLE = "MAPTASKER_HOME"
 DATA_NAMES = (
     NOTES_FILE,
     APPS_CACHE_FILE,
+    WIDGETS_CACHE_FILE,
     RESOURCES_CACHE_FILE,
     NAMING_RULES_FILE,
     NEWPHONE_FILE,

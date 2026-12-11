@@ -124,6 +124,16 @@ V2_PALETTE: tuple[V2PaletteEntry, ...] = (
     V2PaletteEntry("ProgressBar", "Progress Bar", "Display", "A progress indicator."),
     V2PaletteEntry("Text", "Text", "Display", "A run of text. Accepts %variables."),
     V2PaletteEntry("WebView", "WebView", "Display", "An embedded web page, or HTML held in a variable."),
+    # Added in Tasker 6.8.1 beta.  The type and both property keys were read off a Scene exported from that beta
+    # (XML/Widget_Scene.scn.xml): {"type": "Widget", "id": "Widget2", "provider": "<package>/<receiver class>",
+    # "widgetId": "1123"}.  The group is a guess -- the sample says nothing about where Tasker's Add Element sheet
+    # lists it -- and so is "verified" only for the type and keys, which is all that flag promises.
+    V2PaletteEntry(
+        "Widget",
+        "Widget",
+        "Display",
+        "A widget from an installed app, drawn and working as it does on the home screen.",
+    ),
     # ---- Input ----
     V2PaletteEntry("Button", "Button", "Input", "A labelled button. Add a click handler to make it do something."),
     V2PaletteEntry("Camera", "Camera", "Input", "A live camera preview."),

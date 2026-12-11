@@ -37,6 +37,7 @@ from maptasker.src.gui.guiwins_canvas import (
     register_canvas_events,
     v2_selection_props,
 )
+from maptasker.src.gui.guiwins_widgets import build_widget_picker_dialog
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -529,6 +530,54 @@ def _build_icon_field(item: sceneedit_v2props.V2Props, prop: sceneedit_v2.V2Prop
         glyph.name = sceneview_v2base.v2_icon(text)
 
     icon_changed(item, prop.key, str(item.get(prop.key, "")))
+
+
+def _build_picked_field(item: sceneedit_v2props.V2Props, prop: sceneedit_v2.V2Prop, state: RunState) -> None:
+    """A property typed into or picked from a list of what the device has: an icon, or a Widget's provider."""
+    if prop.kind == "widget":
+        _build_widget_field(item, prop, state=state)
+    else:
+        _build_icon_field(item, prop)
+
+
+def _build_widget_field(item: sceneedit_v2props.V2Props, prop: sceneedit_v2.V2Prop, state: RunState) -> None:
+    """A Widget component's provider: type "package/receiver class", or pick one the phone listed.
+
+    Typed into as well as picked from, since a phone not yet fetched from, or a widget a newer Android adds, leaves the
+    list without the one wanted.  What is typed is stored exactly as typed.
+
+    Picking a DIFFERENT widget removes the component's widgetId: that number is what Android gave the earlier widget when
+    Tasker bound it on the phone, and it means nothing for another.  Android hands out a new one on the phone, which
+    MapTasker has no way to do, so the field says to check the widget there.
+    """
+    field = (
+        ui.input(
+            translate_string(prop.label),
+            value=str(item.get(prop.key, "")),
+            on_change=lambda e, k=prop.key, d=item: sceneedit_v2props.v2_set_prop(d, k, str(e.value or "")),
+        )
+        .props("dense")
+        .classes("w-full")
+    )
+
+    def picked(provider: str) -> None:
+        if provider != str(item.get(prop.key, "")) and item.get("widgetId"):
+            sceneedit_v2props.v2_set_prop(item, "widgetId", "")
+            ui.notify(
+                translate_string(
+                    "The widget id was cleared: Android assigns a new one on the phone. Check the widget there."
+                ),
+                type="info",
+            )
+        field.set_value(provider)
+
+    with field.add_slot("append"):
+        pick_button = ui.button(
+            icon="widgets",
+            on_click=lambda _e=None: build_widget_picker_dialog(state, picked),
+        ).props("flat dense round size=sm")
+        with pick_button:
+            ui.tooltip(translate_string("Pick one of the widgets the phone offers."))
 
 
 def _build_icon_dialog(field: ui.input) -> None:
@@ -1048,8 +1097,8 @@ class _V2Designer:
             _build_state_field(target, state_field, state=self.state)
         elif prop.kind in ("color", "colorvar"):
             _build_colour_field(target, prop, state=self.state)
-        elif prop.kind == "icon":
-            _build_icon_field(target, prop)
+        elif prop.kind in ("icon", "widget"):
+            _build_picked_field(target, prop, state=self.state)
         else:
             text_input = (
                 ui.input(

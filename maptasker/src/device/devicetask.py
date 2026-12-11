@@ -517,6 +517,7 @@ def poll_for_result(
     subject: str,
     *,
     scaled_as: str = "",
+    first_after: float = 0.0,
 ) -> tuple[str, str]:
     """Wait for a helper Task's file to appear, whole.  Returns (text, error_message).
 
@@ -526,6 +527,8 @@ def poll_for_result(
         subject: what the file holds, for the error messages ("application list").
         scaled_as: for a helper whose time grows with the phone's configuration, its name for devicewait: `attempts`
             is then the least it is given, more when this phone's size or its last run says so (devicewait.poll_attempts),
+        first_after: seconds to leave the phone alone before the first read.  The phone's file route flashes a message for
+            a file that is not there, so a helper that takes a while to make its file should not be asked for it at once.
             and how long it took is remembered for the next.
 
     'Whole' is the reason this polls on content rather than on existence: the Task writes
@@ -536,6 +539,8 @@ def poll_for_result(
     """
 
     last_error = f"The Android device did not produce {'an' if subject[0] in 'aeiou' else 'a'} {subject}."
+    if first_after > 0:
+        time.sleep(first_after)
     started = time.monotonic()
     if scaled_as:
         attempts = devicewait.poll_attempts(ip_address, ip_port, scaled_as, attempts, RESULT_POLL_SECONDS)

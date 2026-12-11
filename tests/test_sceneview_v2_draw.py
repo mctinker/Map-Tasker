@@ -280,3 +280,56 @@ async def test_modifiers_reach_the_components_style() -> None:
         (styled,) = [e for e in _drawn(user) if e._style.get("opacity") == "0.5"]
         assert styled._style["cursor"] == "pointer"
         assert styled._style["padding"] == "8px"
+
+
+# ##################################################################################
+# A Widget is drawn on the phone; here it is a box that says which
+# ##################################################################################
+_CLAUDE_WIDGET = "com.anthropic.claude/com.anthropic.claude.widget.ClaudeAppWidgetReceiver"
+
+
+@pytest.fixture(autouse=True)
+def _no_widgets_fetched() -> None:
+    """Each test starts with the phone never asked, whatever an earlier test in this process fetched."""
+    from maptasker.src.core import widgetinv
+
+    widgetinv._state.clear()
+
+
+async def _widget_texts(node: dict[str, Any]) -> list[str]:
+    layout = {"root": {"type": "Column", "children": [{"type": "Widget", **node}]}}
+    async with open_page(_draw(layout)) as user:
+        return _texts(user)
+
+
+@pytest.mark.asyncio
+async def test_a_widget_the_phone_was_not_asked_about_is_named_by_its_receiver_class() -> None:
+    texts = await _widget_texts({"id": "Widget2", "provider": _CLAUDE_WIDGET, "widgetId": "1123"})
+
+    assert "ClaudeAppWidgetReceiver" in texts
+    assert "com.anthropic.claude" in texts
+
+
+@pytest.mark.asyncio
+async def test_a_widget_the_phone_listed_takes_its_label_and_its_cells() -> None:
+    from maptasker.src.core import widgetinv
+    from maptasker.src.core.widgetinv import WidgetEntry
+
+    widgetinv.store_fetched_widgets(
+        "phone:1", [WidgetEntry(_CLAUDE_WIDGET, "Claude", target_cells_width=4, target_cells_height=2)]
+    )
+
+    texts = await _widget_texts({"id": "Widget2", "provider": _CLAUDE_WIDGET})
+
+    assert "Claude" in texts
+    assert "com.anthropic.claude, 4\N{MULTIPLICATION SIGN}2 cells" in texts
+
+
+@pytest.mark.asyncio
+async def test_a_widget_with_no_provider_says_none_is_chosen() -> None:
+    assert "No widget chosen" in await _widget_texts({"id": "Widget1"})
+
+
+@pytest.mark.asyncio
+async def test_a_widget_named_by_a_variable_shows_the_variable() -> None:
+    assert "%which" in await _widget_texts({"id": "Widget1", "provider": "%which"})

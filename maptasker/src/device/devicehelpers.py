@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from maptasker.src.core import maputil2
 from maptasker.src.core.sysconst import logger
+from maptasker.src.device import devicewidgets
 from maptasker.src.device.devicecheck import ID_CHECK_TASK_NAME, build_id_check_task, objects_in, parse_tasker_xml
 from maptasker.src.device.devicefiles import FILE_LIST_TASK_NAME, build_file_list_task
 from maptasker.src.device.deviceinv import HELPER_TASK_NAME, build_helper_task
@@ -75,6 +76,7 @@ def current_helper_builders(state: RunState) -> dict[str, Callable[[], EditableT
                 ID_CHECK_TASK_NAME: build_id_check_task,
                 OPEN_SHARE_TASK_NAME: build_open_share_task,
                 HELPER_TASK_NAME: build_helper_task,
+                devicewidgets.HELPER_TASK_NAME: devicewidgets.build_helper_task,
                 RUN_TASK_HELPER_NAME: build_run_task_helper,
             }.items()
         },

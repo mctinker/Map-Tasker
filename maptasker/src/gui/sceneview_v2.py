@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 from nicegui import ui
 
+from maptasker.src.core import widgetinv
 from maptasker.src.core.maputil2 import as_json_list, as_json_object, translate_string
 from maptasker.src.core.sysconst import V2_MATERIAL_PALETTE
 from maptasker.src.gui.sceneview import PLACEHOLDER_EDGE, PLACEHOLDER_FILL, VARIABLE_FILL, PreviewOptions, V2Editing
@@ -910,6 +911,31 @@ def _v2_draw_video(node: V2Node, _options: PreviewOptions, _depth: int) -> None:
         placeholder_box("movie", caption, detail.rsplit("/", 1)[-1])
 
 
+def _v2_draw_widget(node: V2Node, _options: PreviewOptions, _depth: int) -> None:
+    """Widget: an app's home-screen widget, which only the phone can draw.
+
+    A widget is a view another app builds on the device; nothing in a backup, and nothing a browser has, can show it.  So
+    this is the same labelled box a Video or a Camera gets, saying which widget it is.  When the phone's widget list has
+    been fetched (widgetinv) the box takes the widget's own shape and the caption its real name; otherwise it is the
+    receiver class and a fixed height.  Whatever size the Scene gives it still applies, as it does on the phone.
+    """
+    provider = str(node.get("provider", "")).strip()
+    known = widgetinv.find_widget(provider) if provider else None
+    if not provider:
+        caption, detail = "Widget", translate_string("No widget chosen")
+    elif widgetinv.is_variable(provider):
+        caption, detail = "Widget", provider
+    elif known is not None:
+        cells = f", {known.cells} cells" if known.cells else ""
+        caption, detail = known.label or widgetinv.short_class(provider), f"{known.package}{cells}"
+    else:
+        caption, detail = widgetinv.short_class(provider), widgetinv.split_provider(provider)[0]
+    aspect = known.aspect if known is not None else 0.0
+    shape = f"aspect-ratio: {aspect:.3f}; max-height: 360px;" if aspect else "height: 140px;"
+    with ui.element("div").style(f"position: relative; width: 100%; {shape} flex: none;"):
+        placeholder_box("widgets", caption, detail)
+
+
 def _v2_draw_camera(node: V2Node, _options: PreviewOptions, _depth: int) -> None:
     """Camera: a live preview from one of the device's lenses."""
     with ui.element("div").style("position: relative; width: 100%; height: 140px; flex: none;"):
@@ -1006,6 +1032,7 @@ _V2_DRAWERS: dict[str, Callable[[V2Node, PreviewOptions, int], None]] = {
     "Image": _v2_draw_image,
     "WebView": _v2_draw_web_view,
     "Video": _v2_draw_video,
+    "Widget": _v2_draw_widget,
     "Camera": _v2_draw_camera,
     "Placeholder": _v2_draw_placeholder,
 }

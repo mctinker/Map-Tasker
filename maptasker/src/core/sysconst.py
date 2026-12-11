@@ -104,6 +104,9 @@ LEGACY_SYSTEM_SETTINGS_FILE = ".MapTasker_Settings.pkl"
 # directory) because it is the same kind of thing: remembered, per-installation, and
 # no loss if it is deleted.
 APPS_CACHE_FILE = "MapTasker_Apps.json"
+# Where the widgets a device offers are kept between runs, keyed by device -- see widgetinv.py.  The same kind of
+# thing as the Application list, and kept beside it.
+WIDGETS_CACHE_FILE = "MapTasker_Widgets.json"
 
 # What every Map/Diagram popout window is named, plus the view it holds: "maptasker_map",
 # "maptasker_diagram", and with "Open View In New Window" on a unique suffix after that.

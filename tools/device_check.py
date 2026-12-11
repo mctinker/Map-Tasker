@@ -272,6 +272,36 @@ def _helper_round_trip(device: Device) -> Outcome:
     )
 
 
+def _widget_list(device: Device) -> Outcome:
+    """Ask the phone for the home-screen widgets it offers, through the Java Function helper Task.
+
+    The helper is a chain of Java Function calls reasoned from Android's API and never run on a phone (see
+    devicewidgets), so this is the check that settles whether it works.  On a failure it says what the phone wrote, and on
+    success it keeps the first few widgets in `measured`, to put right whatever is wrong with a column.
+    """
+    from maptasker.src.core import widgetinv
+    from maptasker.src.core.primitem import PrimeItems
+    from maptasker.src.device import devicewidgets
+
+    started = time.monotonic()
+    code, message = devicewidgets.fetch_widgets_from_device(device.address, device.port, state=PrimeItems)
+    seconds = time.monotonic() - started
+    if code != 0:
+        return Outcome(FAIL, message, measured={"seconds": round(seconds, 1)})
+    listed = widgetinv.widgets()
+    sample = [
+        f"{entry.label or '?'} | {entry.provider} | {entry.cells or '-'} | {entry.resizable} | {', '.join(entry.places) or '-'}"
+        for entry in listed[:5]
+    ]
+    blank = sum(1 for entry in listed if not entry.label)
+    sized = sum(1 for entry in listed if entry.aspect)
+    return Outcome(
+        PASS,
+        f"{message} {blank} without a label, {sized} of {len(listed)} with a size.",
+        measured={"seconds": round(seconds, 1), "widgets": len(listed), "first_five": sample},
+    )
+
+
 def _import_probe(device: Device) -> Outcome:
     """Import a trivial Task three ways, which separates "this phone will not take an import" from "it will not take
     THESE Tasks", and finds what Tasker refuses a second time: the same name under a new id, or a new name under the
@@ -432,6 +462,13 @@ CHECKS = (
         "A helper Task is installed, run and its answer read",
         "api/import, POST api/tasks and the answer file work together",
         _helper_round_trip,
+        needs_backup=True,
+    ),
+    Check(
+        "widget-list",
+        "The phone lists its home-screen widgets",
+        "a chain of Java Function calls on AppWidgetManager.getInstalledProviders returns each provider and its size (reasoned 2026-12-11, not yet run)",
+        _widget_list,
         needs_backup=True,
     ),
     Check(

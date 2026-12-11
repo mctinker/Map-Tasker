@@ -62,6 +62,7 @@ One per command that saves its results.  Each is stamped with the date and time 
 | `MapTasker_Timeline_date_time.txt` | Output folder | 'Timeline' | What has changed in your own configuration since an earlier snapshot.  It is the comparison report under another name, so that 'what changed since Tuesday' does not land on top of a comparison of two separate files. |
 | `MapTasker_Trend_date_time.txt` | Current folder | -- | _Not yet described -- see build_generated_files_doc.py._ |
 | `MapTasker_VarXref_date_time.txt` | Output folder | 'Variables Xref' | Every variable, and everywhere it is set and read. |
+| `MapTasker_Widgets.json` | Current folder | -- | Where the widgets a device offers are kept between runs, keyed by device -- see widgetinv.py.  The same kind of thing as the Application list, and kept beside it. |
 | `Tasker` | Current folder | -- | _Not yet described -- see build_generated_files_doc.py._ |
 | `trend_metrics` | Current folder | -- | _Not yet described -- see build_generated_files_doc.py._ |
 
