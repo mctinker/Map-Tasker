@@ -25,6 +25,7 @@ from unittest import mock
 import pytest
 from maptasker.src.analysis import (
     errcheck,
+    globalrace,
     healthck,
     plugchk,
     profconflict,
@@ -818,6 +819,7 @@ def test_every_tag_the_folded_in_passes_raise_is_offered(report: str) -> None:
         | scopecheck.TAGS
         | selftrigger.TAGS
         | taskparams.TAGS
+        | globalrace.TAGS
         | scenelint.TAGS
     )
     assert declared - offered == set()

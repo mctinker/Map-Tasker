@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file!
 ### Added
 
 - Added: Tasker 6.8.1-beta support. The Compatibility Check now knows the new Stop Ringtone action, so it flags a configuration that uses it when you target an older Tasker.
+- Added: The Health Check now flags a global variable that Tasks able to run at the same time each read, change and write back, such as `%Count = %Count + 1` in two Tasks, where one update can overwrite the other. It is tagged GLOBAL-RACE, is a warning only when both Tasks start in the same moment or a Wait sits between the read and the write, and links to each Task and Profile involved.
 - Added:
 
 ### Changed

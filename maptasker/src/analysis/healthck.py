@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING, Any
 
 from maptasker.src.analysis import (
     errcheck,
+    globalrace,
     plugchk,
     profconflict,
     proflint,
@@ -210,6 +211,11 @@ CATEGORIES: tuple[Category, ...] = (
         "Two Profiles that can be active together and leave a volume, the brightness, a switch or a variable set two ways.",
     ),
     Category(
+        globalrace.RACE,
+        GROUP_BEHAVIOUR,
+        "A global variable that Tasks able to run at the same time each read, change and write back.",
+    ),
+    Category(
         selftrigger.SELF_TRIGGER,
         GROUP_BEHAVIOUR,
         "A Profile whose own Task changes the variable, switch, clipboard or notification its condition watches.",
@@ -280,6 +286,7 @@ _PASS_TAGS = {
     "behaviour": proflint.TAGS,
     "errors": errcheck.TAGS,
     "overlap": profconflict.TAGS,
+    "globalrace": globalrace.TAGS,
     "selftrigger": selftrigger.TAGS,
     "params": taskparams.TAGS,
     "scenelint": scenelint.TAGS,
@@ -1075,6 +1082,22 @@ def _check_overlaps(index: ReferenceIndex, state: RunState) -> None:
         index.add(problem.severity, problem.tag, problem.where, problem.detail, related=problem.related)
 
 
+def _check_global_races(index: ReferenceIndex, state: RunState) -> None:
+    """Fold the check for a global that Tasks able to run together each update from its own value into this report.
+
+    Folded in for _check_overlaps' reason, and asked with the same test of whether two Profiles can be active at once:
+    profconflict finds two Profiles that leave a setting at DIFFERENT values, and two Tasks that each add one to a
+    counter leave it at the same value on paper and still lose a count when they overlap.
+
+    The severity and the tag both come from globalrace unchanged, as proflint's are.
+    """
+    for problem in globalrace.lint_problems(state=state):
+        # The Tasks and Profiles the sentence names are links of their own, as the called Task of a PARAM- finding is.
+        index.add(
+            problem.severity, problem.tag, problem.where, problem.pieces or problem.detail, related=problem.related
+        )
+
+
 def _check_self_triggers(index: ReferenceIndex, state: RunState) -> None:
     """Fold the check for Profiles that set themselves off into this report.
 
@@ -1425,6 +1448,29 @@ def _self_triggers_note(index: ReferenceIndex) -> list[str]:
     ]
 
 
+def _global_races_note(index: ReferenceIndex) -> list[str]:
+    """The closing note on what a GLOBAL-RACE finding does and does not say, when there is one to read it against."""
+    if not any(item.tag in globalrace.TAGS for item in index.findings):
+        return []
+    return [
+        "",
+        "NOTE ON GLOBAL VARIABLE RACES",
+        "-" * _REPORT_WIDTH,
+        "A GLOBAL-RACE finding names a global that two Tasks each change from its own value --",
+        "%Count = %Count + 1, Variable Add, an Array Push, or a copy written back later -- and that",
+        "nothing in the file stops running at the same time.  Two different Tasks do; one Task",
+        "started twice does only when its collision handling is 'Run Both Together'.  A single",
+        "action is over in a moment, so the window is small unless a Wait sits between the read",
+        "and the write; the finding says the overlap is not ruled out, not that an update was lost.",
+        "A WARNING means the Profiles watch exactly the same thing, so both Tasks start in the same",
+        "moment, or they can be active together and a Wait is in the way; Profiles that only overlap",
+        "start at different moments and are an INFO.  What cannot be seen: a Task started by a",
+        "Scene, a shortcut or another app, a lock the Tasks keep among themselves, and a variable",
+        "name built from another variable.",
+        "",
+    ]
+
+
 def _task_params_note(index: ReferenceIndex) -> list[str]:
     """The closing note on what PARAM- and RETURN- findings cannot know, when there is one to read it against."""
     if not any(item.tag in taskparams.TAGS for item in index.findings):
@@ -1485,6 +1531,17 @@ def _ignored_errors_note(index: ReferenceIndex) -> list[str]:
     ]
 
 
+def _behaviour_notes(index: ReferenceIndex) -> list[str]:
+    """The closing notes for the findings about how the configuration will behave, in the order the report gives them."""
+    return [
+        *_overlaps_note(index),
+        *_global_races_note(index),
+        *_self_triggers_note(index),
+        *_task_params_note(index),
+        *_scene_layout_note(index),
+    ]
+
+
 def _limitations(index: ReferenceIndex) -> list[str]:
     """The closing note on what this check cannot see.
 
@@ -1529,10 +1586,7 @@ def _limitations(index: ReferenceIndex) -> list[str]:
         ]
 
     notes += _scope_note(index)
-    notes += _overlaps_note(index)
-    notes += _self_triggers_note(index)
-    notes += _task_params_note(index)
-    notes += _scene_layout_note(index)
+    notes += _behaviour_notes(index)
     notes += _ignored_errors_note(index)
     notes += _device_check_notes(index)
 
@@ -1677,6 +1731,7 @@ def collect_findings(skip: Collection[str] = (), *, state: RunState) -> Referenc
         ("behaviour", _check_behaviour),
         ("scope", _check_scope),
         ("overlap", _check_overlaps),
+        ("globalrace", _check_global_races),
         ("selftrigger", _check_self_triggers),
         ("params", _check_task_params),
         ("scenelint", _check_scene_layout),
