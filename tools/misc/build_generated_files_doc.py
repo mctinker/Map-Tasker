@@ -301,6 +301,12 @@ DESCRIPTIONS: dict[str, dict[str, str]] = {
         "produced_by": "Every run",
         "note": "Your saved program settings.  You can edit it, but do not change a field's format -- an integer turned into a text string, say.  Incorrect values are ignored.",
     },
+    "state.json": {
+        "section": "Settings and remembered state",
+        "location": CONFIG,
+        "produced_by": "'tools/tasker_mcp.py pair'",
+        "note": "Which phone this computer is paired with for Tasker's Control over LAN (MCP), and its address, in a folder named for the phone under 'tasker-mcp'.  Beside it is 'key.pem', this computer's private key, readable by you alone: whoever has it can act as this computer to the phone.  Delete the folder to pair again.",
+    },
     "MapTasker_Apps.json": {
         "section": "Settings and remembered state",
         "location": HOME,

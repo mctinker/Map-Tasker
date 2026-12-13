@@ -33,6 +33,9 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
+    # The encrypted connection to Tasker's MCP server (device/mcpwire.py): ECDH, ECDSA, HKDF and AES-GCM.  It is already here
+    # through the optional AI libraries; this makes it a promise, since the core now imports it.
+    'cryptography>=50.0.1',
     'darkdetect>=0.8.0',
     'defusedxml>=0.7.1',
     # aiutils imports it directly.  NiceGUI happens to bring it in, but that is not a promise.
@@ -496,7 +499,8 @@ exclude_also = [
 # (or the entry point that calls it) refers to.  Run it with `uv run vulture`; scripts/dead_code_check.py
 # is what CI runs, and it fails on any finding.  The names below are the ones vulture reports wrongly or
 # that are kept on purpose, each with the reason beside it.
-paths = ["maptasker/src", "maptasker/main.py"]
+# tools/tasker_mcp.py is the command line of the MCP client (device/mcpclient.py): the callers of what it pairs and lists with.
+paths = ["maptasker/src", "maptasker/main.py", "tools/tasker_mcp.py"]
 min_confidence = 60
 # NiceGUI calls a page function when the browser asks for its route.
 ignore_decorators = ["@ui.page*"]
@@ -721,6 +725,9 @@ strict = [
     "maptasker/src/device/devicetask.py",
     "maptasker/src/device/deviceverify.py",
     "maptasker/src/device/devicewidgets.py",
+    "maptasker/src/device/mcpclient.py",
+    "maptasker/src/device/mcpstore.py",
+    "maptasker/src/device/mcpwire.py",
     "maptasker/src/edit/__init__.py",
     "maptasker/src/edit/profedit.py",
     "maptasker/src/edit/projedit.py",
@@ -916,6 +923,7 @@ strict = [
     "tests/__init__.py",
     "tests/doubles.py",
     "tests/editor_modules.py",
+    "tests/fakemcpphone.py",
     "tests/hub_modules.py",
     "tests/map_html_reference.py",
     "tests/run_test.py",
@@ -961,6 +969,9 @@ strict = [
     "tests/test_maptext.py",
     "tests/test_maputil2_status.py",
     "tests/test_mapvars.py",
+    "tests/test_mcpclient.py",
+    "tests/test_mcpstore.py",
+    "tests/test_mcpwire.py",
     "tests/test_newphone.py",
     "tests/test_nicegui_harness.py",
     "tests/test_no_deep_exits.py",
@@ -990,6 +1001,7 @@ strict = [
     "tests/test_silent_exceptions.py",
     "tests/test_strict_typing.py",
     "tests/test_taskcases.py",
+    "tests/test_tasker_mcp_tool.py",
     "tests/test_taskparams.py",
     "tests/test_tasks.py",
     "tests/test_taskstep_calls.py",
@@ -1006,6 +1018,7 @@ strict = [
     "tests/test_xmldata_compact.py",
     "tests/test_xmldata_parse.py",
     "tools/misc/version_backup.py",
+    "tools/tasker_mcp.py",
 ]
 # The oldest Python requires-python allows, so code that needs a newer one is an error.
 pythonVersion = "3.11"

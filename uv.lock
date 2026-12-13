@@ -1530,6 +1530,7 @@ name = "maptasker"
 version = "16.1.1"
 source = { editable = "." }
 dependencies = [
+    { name = "cryptography" },
     { name = "darkdetect" },
     { name = "defusedxml" },
     { name = "httpx" },
@@ -1596,6 +1597,7 @@ translate = [
 [package.metadata]
 requires-dist = [
     { name = "anthropic", marker = "extra == 'ai'", specifier = ">=2.18.0" },
+    { name = "cryptography", specifier = ">=50.0.1" },
     { name = "darkdetect", specifier = ">=0.8.0" },
     { name = "defusedxml", specifier = ">=0.7.1" },
     { name = "google-genai", marker = "extra == 'ai'", specifier = ">=3.8.0" },
