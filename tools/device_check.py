@@ -302,6 +302,38 @@ def _widget_list(device: Device) -> Outcome:
     )
 
 
+def _mcp_status(device: Device) -> Outcome:
+    """Is Tasker's Control over LAN (MCP) switched on at the phone, and is this computer paired with it?
+
+    An answer on one of the MCP ports is all it takes to pass: whether this computer is paired is reported but is not a
+    fault, since pairing is the person's to do.  What fails is nothing answering (the switch is off, or the phone is
+    asleep or elsewhere), something answering that is not the phone this computer paired with, and a connection that
+    breaks some other way.
+    """
+    from maptasker.src.device import mcpclient
+
+    started = time.monotonic()
+    status = mcpclient.check_status(device.address)
+    measured = {"seconds": round(time.monotonic() - started, 1), "state": str(status.state), "port": status.port}
+    match status.state:
+        case mcpclient.McpState.PAIRED:
+            return Outcome(PASS, f"on at port {status.port}, and this computer is paired with it", measured=measured)
+        case mcpclient.McpState.UNPAIRED:
+            return Outcome(
+                PASS,
+                f"on at port {status.port}; this computer is not paired yet (python tools/tasker_mcp.py pair)",
+                measured=measured,
+            )
+        case mcpclient.McpState.OFF:
+            return Outcome(
+                FAIL,
+                f"{status.detail}.  Is 'Control over LAN (MCP)' switched on in Tasker's AI settings?",
+                measured=measured,
+            )
+        case _:
+            return Outcome(FAIL, status.detail or str(status.state), measured=measured)
+
+
 def _import_probe(device: Device) -> Outcome:
     """Import a trivial Task three ways, which separates "this phone will not take an import" from "it will not take
     THESE Tasks", and finds what Tasker refuses a second time: the same name under a new id, or a new name under the
@@ -463,6 +495,12 @@ CHECKS = (
         "api/import, POST api/tasks and the answer file work together",
         _helper_round_trip,
         needs_backup=True,
+    ),
+    Check(
+        "mcp-status",
+        "Tasker's Control over LAN (MCP) is on, and this computer is paired",
+        "an MCP server on ports 8765-8769 answers a handshake from a computer it does not know with a JSON `error` (reasoned, then measured 2026-12-13: it does, on port 8765, and a paired computer's handshake completes)",
+        _mcp_status,
     ),
     Check(
         "widget-list",

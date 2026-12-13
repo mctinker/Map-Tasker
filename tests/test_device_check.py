@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 from maptasker.src.core import devicewait, maputil2
-from maptasker.src.device import deviceoffer, deviceserver, devicetask, deviceverify
+from maptasker.src.device import deviceoffer, deviceserver, devicetask, deviceverify, mcpclient
 
 from tests.faketasker import FakeTasker
 
@@ -359,3 +359,76 @@ def test_two_runs_of_the_probe_name_their_tasks_apart(phone: FakeTasker, monkeyp
 
     assert first.status == second.status == dc.PASS
     assert phone.tasks >= {f"{dc.CHECK_NAME} 20261103-130000", f"{dc.CHECK_NAME} 20261103-130100"}
+
+
+# ##################################################################################
+# Control over LAN (MCP).
+# ##################################################################################
+def _mcp_answers(monkeypatch: pytest.MonkeyPatch, status: mcpclient.McpStatus) -> list[str]:
+    asked: list[str] = []
+
+    def check(host: str) -> mcpclient.McpStatus:
+        asked.append(host)
+        return status
+
+    monkeypatch.setattr(mcpclient, "check_status", check)
+    return asked
+
+
+def _mcp_device() -> object:
+    return dc.Device("192.168.0.59", "1821", lambda _question, _options: -1)
+
+
+@pytest.mark.parametrize(
+    ("status", "words"),
+    [
+        pytest.param(
+            mcpclient.McpStatus(mcpclient.McpState.PAIRED, 8765), "this computer is paired with it", id="paired"
+        ),
+        pytest.param(mcpclient.McpStatus(mcpclient.McpState.UNPAIRED, 8765), "not paired yet", id="unpaired"),
+    ],
+)
+def test_a_phone_with_control_over_lan_on_passes_whether_or_not_this_computer_is_paired(
+    monkeypatch: pytest.MonkeyPatch, status: mcpclient.McpStatus, words: str
+) -> None:
+    asked = _mcp_answers(monkeypatch, status)
+
+    outcome = BY_ID["mcp-status"].run(_mcp_device())
+
+    assert outcome.status == dc.PASS
+    assert words in outcome.detail
+    assert asked == ["192.168.0.59"]
+    assert outcome.measured["port"] == 8765
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        pytest.param(
+            mcpclient.McpStatus(mcpclient.McpState.OFF, detail="nothing answered on ports 8765-8769 at x"), id="off"
+        ),
+        pytest.param(mcpclient.McpStatus(mcpclient.McpState.NOT_THE_PHONE, 8765, "it is not"), id="not the phone"),
+        pytest.param(mcpclient.McpStatus(mcpclient.McpState.FAILED, 8765, "it broke"), id="failed"),
+    ],
+)
+def test_a_phone_with_it_off_or_something_wrong_fails_and_says_what(
+    monkeypatch: pytest.MonkeyPatch, status: mcpclient.McpStatus
+) -> None:
+    _mcp_answers(monkeypatch, status)
+
+    outcome = BY_ID["mcp-status"].run(_mcp_device())
+
+    assert outcome.status == dc.FAIL
+    assert status.detail in outcome.detail
+
+
+def test_an_off_phone_is_asked_whether_the_switch_is_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    _mcp_answers(monkeypatch, mcpclient.McpStatus(mcpclient.McpState.OFF, detail="nothing answered"))
+
+    outcome = BY_ID["mcp-status"].run(_mcp_device())
+
+    assert "switched on in Tasker's AI settings" in outcome.detail
+
+
+def test_the_mcp_check_needs_no_backup() -> None:
+    assert BY_ID["mcp-status"].needs_backup is False

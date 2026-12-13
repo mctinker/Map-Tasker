@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file!
 - Added: Tasker 6.8.1-beta support. The Compatibility Check now knows the new Stop Ringtone action, so it flags a configuration that uses it when you target an older Tasker.
 - Added: The Health Check now flags a global variable that Tasks able to run at the same time each read, change and write back, such as `%Count = %Count + 1` in two Tasks, where one update can overwrite the other. It is tagged GLOBAL-RACE, is a warning only when both Tasks start in the same moment or a Wait sits between the read and the write, and links to each Task and Profile involved.
 - Added: The Scene designer now supports the Widget component from Tasker 6.8.1 beta, with a picker of the widgets your phone offers (fetched through a helper Task) and a labelled box in the Preview where the widget draws on the phone.
+- Added: The Android panel has a new Control over LAN (MCP) window that checks whether Tasker 6.8.1 beta's Control over LAN is switched on and pairs this computer with your phone, after you confirm the check code the phone shows. Pairing is also available from the command line, so no Node.js is needed.
 - Added:
 
 ### Changed

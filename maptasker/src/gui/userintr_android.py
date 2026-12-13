@@ -58,6 +58,7 @@ from maptasker.src.gui.guiwins_dialogs import (
     build_helpers_in_the_way_dialog,
     build_overwrite_confirm_dialog,
 )
+from maptasker.src.gui.guiwins_mcp import build_mcp_dialog
 from maptasker.src.gui.guiwins_profedit import build_save_profile_to_android_dialog
 from maptasker.src.gui.guiwins_project import build_save_project_to_android_dialog
 from maptasker.src.gui.guiwins_scene import build_save_scene_to_android_dialog
@@ -133,6 +134,7 @@ class AndroidEventHandlers(HandlerGroup):
             self._mount_list_files_row()
             self._mount_helper_task_rows()
             self._mount_install_server_row()
+            self._mount_mcp_row()
             self._mount_cancel_row()
             self._mount_set_details_button()
 
@@ -246,6 +248,28 @@ class AndroidEventHandlers(HandlerGroup):
                         "since it is what MapTasker reaches the device through until the other is there.",
                     ),
                 ).style("white-space: pre-wrap")
+
+    def _mount_mcp_row(self) -> None:
+        """The button that opens the window for Tasker's Control over LAN (MCP): is it on, and is this computer paired."""
+        with ui.row().classes("w-full items-center"):
+            mcp_button = (
+                ui.button(translate_string("Control over LAN (MCP)"), on_click=self.open_mcp_dialog_event)
+                .props("flat dense color=primary")
+                .classes("flex-grow text-xs")
+            )
+            with mcp_button:
+                ui.tooltip(
+                    translate_string(
+                        "Tasker 6.8.1 beta can be controlled over your network by an AI agent, once it is switched on "
+                        "in Tasker's AI settings and this computer is paired with the phone.\n\n"
+                        "Checks that it is on at the address above, and pairs this computer with it.",
+                    ),
+                ).style("white-space: pre-wrap")
+
+    def open_mcp_dialog_event(self) -> None:
+        """Open the Control over LAN (MCP) window for the address typed in the panel."""
+        ip_entry = getattr(self.gui, "ip_entry", None)
+        build_mcp_dialog(str(ip_entry.value or "").strip() if ip_entry is not None else "")
 
     def _mount_cancel_row(self) -> None:
         """The ".or." and Cancel Entry row."""
