@@ -70,6 +70,10 @@ class FakeOllama:
         return types.SimpleNamespace(message=types.SimpleNamespace(content=f"[AI] {FakeOllama.behaviour}"))
 
 
+def _no_server(*_args: Any, **_kwargs: Any) -> Any:
+    raise ConnectionError("connection refused")
+
+
 @pytest.fixture(autouse=True)
 def _environment(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     """No network, no real Ollama, no msgfmt, no waiting -- and the tool loaded afresh, with its socket timeout undone."""
@@ -83,6 +87,8 @@ def _environment(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     ollama.Client = FakeOllama  # type: ignore[attr-defined]
     monkeypatch.setitem(sys.modules, "ollama", ollama)
     monkeypatch.setattr(deep_translator, "GoogleTranslator", FakeGoogle)
+    # With the ollama package gone the tool asks the server over HTTP, and one may be running on this machine.
+    monkeypatch.setattr("requests.post", _no_server)
     monkeypatch.setattr(cc.shutil, "which", lambda _name: None)
     monkeypatch.setattr("time.sleep", lambda _seconds: None)
     cc._loaded_tools.clear()

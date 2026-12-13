@@ -26,7 +26,8 @@ Usage:
     sync_and_clean_po.py --dry-run-urls       report altered URLs without repairing them
 
 Translating (stage 1) asks the local Ollama model first and GoogleTranslator (deep-translator) for anything Ollama cannot
-do -- not installed, not running, no model, too slow, an empty reply, a lost placeholder.  After AI_FAILURES_BEFORE_GIVING_UP
+do -- not running, no model, too slow, an empty reply, a placeholder lost on both tries.  The ollama package is optional (it
+is in the "ai" extra, which a plain `uv run` leaves out): without it the server is asked over HTTP, see HttpOllama.  After AI_FAILURES_BEFORE_GIVING_UP
 failures in a row the rest of the run skips Ollama.  See ai_translate and translate_with_fallback.
 
 The google-genai package is checked for at the start of a run.  When it is not installed it is installed for the run, and
@@ -92,8 +93,21 @@ TRANSLATE_FUNCS = {"translate_string", "_translate", "_"}
 # request.
 MAX_TRANSLATE_CHARS = 4000
 
-# The local model Ollama is asked to translate with.
-AI_MODEL = "translategemma"
+# The local model Ollama is asked to translate with: translategemma, a model made for translating, in its largest size.  General
+# chat models of the same weight do worse at it (llama3.1:8b turned out Arabic gibberish and called Tasker "TaskMaster").
+# MAPTASKER_OLLAMA_MODEL names another.  Pull the default with `ollama pull translategemma:27b` (about 17 GB); it and the 12B
+# would not load on Ollama 0.40.21 ("Failed to load mmproj model") and did on 0.40.22, so keep Ollama current.
+AI_MODEL = os.environ.get("MAPTASKER_OLLAMA_MODEL", "").strip() or "translategemma:27b"
+# What is used instead on a machine that has not pulled AI_MODEL, or cannot load it (an Ollama too old for it, too little memory),
+# rather than going straight to GoogleTranslator.
+AI_FALLBACK_MODEL = "translategemma"
+# Where Ollama listens unless OLLAMA_HOST says otherwise (the same variable Ollama's own client reads).
+OLLAMA_DEFAULT_URL = "http://localhost:11434"
+# What Ollama says when the model is not pulled, and when its runner dies loading it.
+MODEL_UNUSABLE_SIGNS = ("not found", "llama-server process has terminated")
+# How many times one string is asked of the model when its reply loses a placeholder.  Such a reply is a slip, not a sign the
+# model is down, and it is often right the second time; after this the string goes to GoogleTranslator.
+AI_ATTEMPTS_PER_STRING = 2
 # How long one Ollama request may take before it counts as having failed.  Ollama's own client has no timeout, so a server that
 # has stalled, or a model that is still loading, would hold the run forever -- and a request that never fails never reaches the
 # GoogleTranslator fallback.  Generous, because a long help text on a local model really does take a while.
@@ -242,6 +256,46 @@ def get_key_by_value(dictionary: dict, target_value: str) -> str | None:
     return None
 
 
+def ollama_url() -> str:
+    """The address of the Ollama server: OLLAMA_HOST if it is set (a bare host:port is taken as http), else the local default."""
+    host = os.environ.get("OLLAMA_HOST", "").strip()
+    if not host:
+        return OLLAMA_DEFAULT_URL
+    if "://" not in host:
+        host = f"http://{host}"
+    return host.rstrip("/")
+
+
+class HttpOllama:
+    """The one Ollama call this tool makes -- `chat` -- over Ollama's HTTP API, for when the ollama package is not installed.
+
+    The package is only in the optional "ai" extra, and a plain `uv run` uninstalls it, which used to send every string to
+    GoogleTranslator without a word.  The server speaks plain JSON over HTTP, and requests is already needed here, so the
+    package is not needed to ask it.  `chat` answers as the package does -- {"message": {"content": ...}} -- and raises what
+    requests raises (a refused connection, a timeout) or an error with the server's own message (a model that is not pulled).
+    """
+
+    def __init__(self, timeout: float = AI_TIMEOUT_SECONDS) -> None:
+        self.timeout = timeout
+
+    def chat(self, model: str, messages: list[dict[str, str]]) -> dict[str, Any]:
+        """Ask `model` to answer `messages`, and wait for the whole reply."""
+        response = requests.post(
+            f"{ollama_url()}/api/chat",
+            json={"model": model, "messages": messages, "stream": False},
+            timeout=self.timeout,
+        )
+        try:
+            answer = response.json()
+        except ValueError:
+            answer = {}
+        if response.status_code != 200 or "error" in answer:
+            why = answer.get("error") if isinstance(answer, dict) else None
+            message = f"Ollama answered {response.status_code}: {why or response.text[:200]}"
+            raise RuntimeError(message)
+        return answer
+
+
 class AiHealth:
     """Whether the local AI translator is worth asking, and why the last ask did not work.
 
@@ -257,21 +311,24 @@ class AiHealth:
         self.failures = 0  # in a row, of the kind that mean Ollama is not usable
         self.given_up = False
         self.last_reason = ""
+        self.model = AI_MODEL  # the one being asked: AI_FALLBACK_MODEL once AI_MODEL has turned out not to be pulled
         self._client: Any = None
 
     def client(self) -> Any:
-        """The Ollama client, made on first use -- None if the ollama package cannot be imported.
+        """The Ollama client, made on first use: the ollama package's if it can be imported, else HttpOllama.
 
-        Imported here rather than at the top of the file, so a machine without it can still run the tool and fall back, instead
-        of failing before a single string is translated.
+        Imported here rather than at the top of the file, so a machine without it can still run the tool, instead of failing
+        before a single string is translated.  Without the package the model is asked over HTTP, so a plain `uv run` -- which
+        leaves the "ai" extra out -- still gets local translations.
         """
         if self._client is None:
             try:
                 import ollama
-            except ImportError as error:
-                self.unavailable(f"the ollama package cannot be imported ({error})")
-                return None
-            self._client = ollama.Client(timeout=AI_TIMEOUT_SECONDS)
+            except ImportError:
+                print("  [AI] The ollama package is not installed; asking the Ollama server over HTTP instead.")
+                self._client = HttpOllama()
+            else:
+                self._client = ollama.Client(timeout=AI_TIMEOUT_SECONDS)
         return self._client
 
     def unavailable(self, reason: str) -> None:
@@ -284,6 +341,15 @@ class AiHealth:
                 f"\n  [AI] Ollama has failed {self.failures} times in a row ({reason}) -- "
                 "using GoogleTranslator for the rest of this run.\n",
             )
+
+    def model_missing(self, error: Exception) -> bool:
+        """True when `error` says the model is not pulled or will not load, and AI_FALLBACK_MODEL has been put in its place."""
+        said = str(error).lower()
+        if self.model == AI_FALLBACK_MODEL or not any(sign in said for sign in MODEL_UNUSABLE_SIGNS):
+            return False
+        print(f"  [AI] {self.model} cannot be used ({error}); using {AI_FALLBACK_MODEL} instead.")
+        self.model = AI_FALLBACK_MODEL
+        return True
 
     def unusable(self, reason: str) -> None:
         """Ollama answered, but the answer cannot be used.  It is working, so this does not count towards giving up."""
@@ -335,29 +401,44 @@ def ai_translate(target_lang: str, text: str) -> str | None:
         or target_lang
     )
 
-    msg = f"""You are a professional English (en) to {target_lang_name} ({target_lang}) translator. Your goal is to accurately convey the meaning and nuances of the original English (en) text while adhering to {target_lang_name} grammar, vocabulary, and cultural sensitivities. Produce only the {target_lang_name} translation, without any additional explanations or commentary. Please translate the following English (en) text into {target_lang_name} ({target_lang}):
+    msg = f"""You are a professional English (en) to {target_lang_name} ({target_lang}) translator for software user interfaces. The text below is a button label, window title or message from MapTasker, a desktop program that documents and edits Tasker (Android automation) configurations. Translate it the way {target_lang_name} software would word it, using the sense that fits a user interface, while adhering to {target_lang_name} grammar, vocabulary, and cultural sensitivities.
 
+Rules:
+- Text in curly braces, such as {{host}}, {{port}} and {{count}}, and codes such as %s, %d and %(name)s, are placeholders. Copy each one exactly as written, in English letters; never translate or change what is inside the braces, and never add one that is not in the English.
+- Keep product names such as Tasker, MapTasker, MCP, LAN and AI as they are.
+- Produce only the {target_lang_name} translation, without any additional explanations, quotes or commentary.
+
+English (en) text to translate into {target_lang_name} ({target_lang}):
 {text}"""
 
-    try:
-        response = client.chat(model=AI_MODEL, messages=[{"role": "user", "content": msg}])
-    except Exception as e:
-        print(f"    [AI Error] Ollama chat failed: {type(e).__name__}: {e}")
-        AI_HEALTH.unavailable(f"{type(e).__name__}: {e}")
-        return None
-
-    # Ollama's chat response stores content in response['message']['content'] or response.message.content
     translated_text = ""
-    if hasattr(response, "message") and hasattr(response.message, "content"):
-        translated_text = (response.message.content or "").strip()
-    elif isinstance(response, dict):
-        translated_text = (response.get("message", {}).get("content", "") or "").strip()
+    for attempt in range(1, AI_ATTEMPTS_PER_STRING + 1):
+        try:
+            try:
+                response = client.chat(model=AI_HEALTH.model, messages=[{"role": "user", "content": msg}])
+            except Exception as e:
+                if not AI_HEALTH.model_missing(e):
+                    raise
+                response = client.chat(model=AI_HEALTH.model, messages=[{"role": "user", "content": msg}])
+        except Exception as e:
+            print(f"    [AI Error] Ollama chat failed: {type(e).__name__}: {e}")
+            AI_HEALTH.unavailable(f"{type(e).__name__}: {e}")
+            return None
 
-    print("      AI translation:", translated_text)
-    problem = usable_translation(text, translated_text)
-    if problem:
-        print(f"    [AI Unusable] {problem}")
+        # Ollama's chat response stores content in response['message']['content'] or response.message.content
+        translated_text = ""
+        if hasattr(response, "message") and hasattr(response.message, "content"):
+            translated_text = (response.message.content or "").strip()
+        elif isinstance(response, dict):
+            translated_text = (response.get("message", {}).get("content", "") or "").strip()
+
+        print("      AI translation:", translated_text)
+        problem = usable_translation(text, translated_text)
+        if not problem:
+            break
+        print(f"    [AI Unusable] {problem}" + (" -- asking again" if attempt < AI_ATTEMPTS_PER_STRING else ""))
         AI_HEALTH.unusable(problem)
+    else:
         return None
     AI_HEALTH.worked()
     return translated_text

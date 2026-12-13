@@ -73,11 +73,34 @@ class FakeGoogle:
         return f"[G] {text}" if self.answer is None else self.answer
 
 
+class FakeServer:
+    """The Ollama server as HttpOllama meets it: `requests.post` answers each request from a list of replies, or raises."""
+
+    def __init__(self, replies: list[Any]) -> None:
+        self.replies = replies
+        self.posted: list[dict[str, Any]] = []
+
+    def post(self, url: str, **kwargs: Any) -> Any:
+        self.posted.append({"url": url, **kwargs})
+        reply = self.replies.pop(0) if len(self.replies) > 1 else self.replies[0]
+        if isinstance(reply, BaseException):
+            raise reply
+        if isinstance(reply, tuple):  # (status, body): a server that answers badly
+            status, body = reply
+            return types.SimpleNamespace(status_code=status, json=lambda: body, text=str(body))
+        body = {"message": {"role": "assistant", "content": reply}}
+        return types.SimpleNamespace(status_code=200, json=lambda: body, text=str(body))
+
+
 @pytest.fixture(autouse=True)
 def _fresh(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     tool.AI_HEALTH.reset()
     FakeOllama.instances.clear()
     monkeypatch.setattr(tool.time, "sleep", lambda _seconds: None)
+    monkeypatch.delenv("OLLAMA_HOST", raising=False)
+    # No test may reach a real Ollama: with the package gone the tool asks the server itself, and one runs on the maintainer's
+    # machine.  A test that wants an answer installs its own with no_package.
+    monkeypatch.setattr(tool.requests, "post", FakeServer([ConnectionError("no server in a test")]).post)
     yield
     tool.AI_HEALTH.reset()
 
@@ -89,6 +112,14 @@ def ollama_says(monkeypatch: pytest.MonkeyPatch, *replies: Any) -> list[Any]:
     module.Client = lambda **kwargs: FakeOllama(queue, **kwargs)  # type: ignore[attr-defined]
     monkeypatch.setitem(sys.modules, "ollama", module)
     return queue
+
+
+def no_package(monkeypatch: pytest.MonkeyPatch, *replies: Any) -> FakeServer:
+    """Take the `ollama` package away, and have the server it would have asked give these replies in turn (the last repeats)."""
+    monkeypatch.setitem(sys.modules, "ollama", None)  # `import ollama` then raises ImportError
+    server = FakeServer(list(replies))
+    monkeypatch.setattr(tool.requests, "post", server.post)
+    return server
 
 
 def translate(text: str, google: FakeGoogle | None) -> str | None:
@@ -139,12 +170,78 @@ def test_when_ollama_raises_the_string_is_translated_by_the_fallback(
     assert google.asked == ["Save"]
 
 
-def test_when_ollama_cannot_be_imported_the_tool_still_runs_and_falls_back(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setitem(sys.modules, "ollama", None)  # `import ollama` then raises ImportError
+def test_without_the_ollama_package_the_server_is_asked_over_http_and_its_translation_is_used(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """`uv run` leaves the "ai" extra out, which is where the package is; every string used to go to Google instead."""
+    server = no_package(monkeypatch, "Speichern")
+    google = FakeGoogle()
+
+    assert translate("Save", google) == "Speichern"
+    assert google.asked == []
+    request = server.posted[0]
+    assert request["url"] == "http://localhost:11434/api/chat"
+    assert request["json"]["model"] == tool.AI_MODEL
+    assert request["json"]["stream"] is False
+    assert request["timeout"] == tool.AI_TIMEOUT_SECONDS
+    assert "Save" in request["json"]["messages"][0]["content"]
+
+
+def test_when_the_package_is_missing_and_the_server_is_not_running_the_tool_falls_back(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    no_package(monkeypatch, ConnectionError("connection refused"))
     google = FakeGoogle()
 
     assert translate("Save", google) == "[G] Save"
-    assert "cannot be imported" in tool.AI_HEALTH.last_reason
+    assert "connection refused" in tool.AI_HEALTH.last_reason
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        pytest.param((404, {"error": "model 'translategemma' not found"}), id="model-not-pulled"),
+        pytest.param((500, {}), id="server-error"),
+        pytest.param((200, {"error": "out of memory"}), id="error-in-a-good-status"),
+    ],
+)
+def test_a_server_that_answers_with_an_error_is_a_failure_that_says_what_it_said(
+    monkeypatch: pytest.MonkeyPatch, answer: tuple[int, dict[str, str]]
+) -> None:
+    no_package(monkeypatch, answer)
+    google = FakeGoogle()
+
+    assert translate("Save", google) == "[G] Save"
+    assert "Ollama answered" in tool.AI_HEALTH.last_reason
+    assert str(answer[0]) in tool.AI_HEALTH.last_reason
+
+
+@pytest.mark.parametrize(
+    ("host", "expected"),
+    [
+        pytest.param("", "http://localhost:11434", id="unset"),
+        pytest.param("192.168.0.5:11434", "http://192.168.0.5:11434", id="bare-host-and-port"),
+        pytest.param("https://ollama.lan/", "https://ollama.lan", id="a-full-url"),
+    ],
+)
+def test_the_server_is_where_ollama_host_says(monkeypatch: pytest.MonkeyPatch, host: str, expected: str) -> None:
+    monkeypatch.setenv("OLLAMA_HOST", host)
+    server = no_package(monkeypatch, "Speichern")
+
+    translate("Save", FakeGoogle())
+
+    assert server.posted[0]["url"] == f"{expected}/api/chat"
+
+
+def test_the_package_is_used_when_it_is_there_and_the_server_is_not_asked_directly(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    ollama_says(monkeypatch, "Speichern")
+    server = FakeServer(["unused"])
+    monkeypatch.setattr(tool.requests, "post", server.post)
+
+    assert translate("Save", FakeGoogle()) == "Speichern"
+    assert server.posted == []
 
 
 def test_the_tool_can_be_loaded_with_no_ollama_package_at_all(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -282,19 +379,20 @@ def test_replies_that_are_unusable_do_not_count_as_ollama_being_down(monkeypatch
         translate(f"String {number}", google)
 
     assert not tool.AI_HEALTH.given_up
-    assert len(FakeOllama.instances[0].asked) == 10
+    assert len(FakeOllama.instances[0].asked) == 10 * tool.AI_ATTEMPTS_PER_STRING, "each is asked for again once"
 
 
-def test_giving_up_when_ollama_is_not_installed_asks_the_import_only_a_few_times(
+def test_giving_up_when_no_server_answers_asks_it_only_a_few_times(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setitem(sys.modules, "ollama", None)
+    server = no_package(monkeypatch, ConnectionError("connection refused"))
     google = FakeGoogle()
 
     results = [translate(f"S{n}", google) for n in range(6)]
 
     assert all(result is not None for result in results)
     assert tool.AI_HEALTH.given_up
+    assert len(server.posted) == tool.AI_FAILURES_BEFORE_GIVING_UP
 
 
 # ##################################################################################
@@ -509,3 +607,110 @@ def test_a_run_goes_on_without_the_package_when_it_cannot_be_installed(
 
     assert tool.main() == 0
     assert "Carrying on without google-genai" in capsys.readouterr().out
+
+
+# ##################################################################################
+# What the model is told, and a second chance for a slip
+# ##################################################################################
+def test_the_model_is_told_where_the_text_comes_from_and_to_leave_placeholders_alone(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Without it "cells" came back as the biological kind, and {host} as {Host} or {ホスト}."""
+    ollama_says(monkeypatch, "Zellen")
+
+    translate("cells", FakeGoogle())
+
+    told = FakeOllama.instances[0].asked[0]["messages"][0]["content"]
+    assert "user interface" in told
+    assert "Tasker" in told
+    assert "{host}" in told
+    assert "exactly as written" in told
+    assert told.rstrip().endswith("cells")
+
+
+def test_a_reply_that_loses_a_placeholder_is_asked_for_again_and_the_second_is_used(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    ollama_says(monkeypatch, "Port {Port} ist offen", "Port {port} ist offen")
+    google = FakeGoogle()
+
+    assert translate("Port {port} is open", google) == "Port {port} ist offen"
+    assert google.asked == []
+    assert len(FakeOllama.instances[0].asked) == tool.AI_ATTEMPTS_PER_STRING
+
+
+def test_a_reply_that_loses_it_both_times_goes_to_the_other_translator_and_ollama_is_still_trusted(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    ollama_says(monkeypatch, "Port {Port} ist offen")
+    google = FakeGoogle()
+
+    assert translate("Port {port} is open", google) == "[G] Port {port} is open"
+    assert len(FakeOllama.instances[0].asked) == tool.AI_ATTEMPTS_PER_STRING
+    assert tool.AI_HEALTH.failures == 0
+
+
+# ##################################################################################
+# Which model
+# ##################################################################################
+def test_the_model_is_translategemma_and_not_a_general_chat_model() -> None:
+    """llama3.1:8b was tried against it: Arabic gibberish, "Tasker" rendered as "TaskMaster"."""
+    assert tool.AI_MODEL.startswith("translategemma")
+    assert tool.AI_FALLBACK_MODEL == "translategemma"
+
+
+def test_a_model_that_is_not_pulled_is_replaced_by_the_fallback_model_and_the_string_is_still_translated(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    ollama_says(monkeypatch, RuntimeError("model 'translategemma:27b' not found (status code: 404)"), "Speichern")
+    google = FakeGoogle()
+
+    assert translate("Save", google) == "Speichern"
+    assert google.asked == []
+    asked = [call["model"] for call in FakeOllama.instances[0].asked]
+    assert asked == [tool.AI_MODEL, tool.AI_FALLBACK_MODEL]
+    assert tool.AI_HEALTH.failures == 0
+
+
+def test_after_the_switch_the_fallback_model_is_asked_first_for_every_later_string(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    ollama_says(monkeypatch, RuntimeError("model not found"), "Eins", "Zwei")
+
+    translate("One", FakeGoogle())
+    translate("Two", FakeGoogle())
+
+    asked = [call["model"] for call in FakeOllama.instances[0].asked]
+    assert asked == [tool.AI_MODEL, tool.AI_FALLBACK_MODEL, tool.AI_FALLBACK_MODEL]
+
+
+def test_when_the_fallback_model_is_missing_too_the_other_translator_is_used(monkeypatch: pytest.MonkeyPatch) -> None:
+    ollama_says(monkeypatch, RuntimeError("model not found"))
+    google = FakeGoogle()
+
+    assert translate("Save", google) == "[G] Save"
+    assert "not found" in tool.AI_HEALTH.last_reason
+
+
+def test_a_failure_that_is_not_a_missing_model_does_not_change_the_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    ollama_says(monkeypatch, ConnectionError("connection refused"))
+
+    translate("Save", FakeGoogle())
+
+    assert tool.AI_HEALTH.model == tool.AI_MODEL
+
+
+def test_the_model_can_be_named_in_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("MAPTASKER_OLLAMA_MODEL", "  aya-expanse:32b ")
+
+    assert _load_tool().AI_MODEL == "aya-expanse:32b"
+
+
+def test_a_model_that_will_not_load_is_replaced_by_the_fallback_model_too(monkeypatch: pytest.MonkeyPatch) -> None:
+    """What Ollama 0.40.21 said of translategemma:27b: its runner died on the model's projector file."""
+    died = RuntimeError("llama-server process has terminated: exit status 1: error: Failed to load mmproj model")
+    ollama_says(monkeypatch, died, "Speichern")
+    google = FakeGoogle()
+
+    assert translate("Save", google) == "Speichern"
+    assert [call["model"] for call in FakeOllama.instances[0].asked] == [tool.AI_MODEL, tool.AI_FALLBACK_MODEL]
