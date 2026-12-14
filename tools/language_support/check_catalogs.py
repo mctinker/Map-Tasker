@@ -45,7 +45,8 @@ WHAT --fix DOES, in order
   1. removes the second definition of any msgid, and makes any msgctxt entry plain;
   2. adds each missing string.  Translated by the local Ollama model first and by Google (deep-translator) for
      anything Ollama cannot do -- not running, no model, too slow, an empty reply or one that lost a placeholder
-     twice; after three such failures in a row the rest of the run goes straight to Google.  The "ai" extra is
+     twice; after three such failures in a row the rest of the run goes straight to Google.  A string Google fails on
+     too is put to Ollama once more before it is given up on.  The "ai" extra is
      optional: without its ollama package the server is asked over HTTP (OLLAMA_HOST, else localhost:11434), so a
      plain `uv run` still translates locally.  A network is not optional, and it is slow: about a second a string a language.  The same goes for
      the README blocks below.  With --no-translate it is added

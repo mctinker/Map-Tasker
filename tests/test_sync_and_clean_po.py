@@ -714,3 +714,54 @@ def test_a_model_that_will_not_load_is_replaced_by_the_fallback_model_too(monkey
 
     assert translate("Save", google) == "Speichern"
     assert [call["model"] for call in FakeOllama.instances[0].asked] == [tool.AI_MODEL, tool.AI_FALLBACK_MODEL]
+
+
+# ##################################################################################
+# Ollama once more, when the fallback has failed too
+# ##################################################################################
+def test_when_google_fails_too_ollama_is_asked_once_more_and_its_answer_is_used(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ollama_says(monkeypatch, ConnectionError("timed out"), "Speichern")
+    google = FakeGoogle(RuntimeError("blocked"))
+
+    assert translate("Save", google) == "Speichern"
+    assert len(FakeOllama.instances[0].asked) == 2
+    assert "[Retry] GoogleTranslator failed too" in capsys.readouterr().out
+
+
+def test_when_ollama_and_google_both_fail_twice_the_string_fails(monkeypatch: pytest.MonkeyPatch) -> None:
+    ollama_says(monkeypatch, ConnectionError("down"))
+    google = FakeGoogle(RuntimeError("blocked"))
+
+    assert translate("Save", google) is None
+    assert len(FakeOllama.instances[0].asked) == 2, "asked first, and once more after google"
+
+
+def test_google_answering_means_ollama_is_not_asked_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    ollama_says(monkeypatch, ConnectionError("down"))
+
+    assert translate("Save", FakeGoogle()) == "[G] Save"
+    assert len(FakeOllama.instances[0].asked) == 1
+
+
+def test_ollama_is_not_asked_once_more_when_it_has_been_given_up_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    ollama_says(monkeypatch, ConnectionError("down"))
+    google = FakeGoogle(RuntimeError("blocked"))
+    for number in range(tool.AI_FAILURES_BEFORE_GIVING_UP):
+        translate(f"S{number}", google)
+    assert tool.AI_HEALTH.given_up
+    asked = len(FakeOllama.instances[0].asked)
+
+    assert translate("Save", google) is None
+    assert len(FakeOllama.instances[0].asked) == asked, "nothing is asked of a model given up on"
+
+
+def test_a_reply_that_lost_a_placeholder_and_a_failed_google_still_gets_its_one_more_ask(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    lost = "Port {Port} ist offen"
+    ollama_says(monkeypatch, lost, lost, "Port {port} ist offen")
+    google = FakeGoogle(RuntimeError("blocked"))
+
+    assert translate("Port {port} is open", google) == "Port {port} ist offen"

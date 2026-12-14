@@ -26,7 +26,7 @@ Usage:
     sync_and_clean_po.py --dry-run-urls       report altered URLs without repairing them
 
 Translating (stage 1) asks the local Ollama model first and GoogleTranslator (deep-translator) for anything Ollama cannot
-do -- not running, no model, too slow, an empty reply, a placeholder lost on both tries.  The ollama package is optional (it
+do -- not running, no model, too slow, an empty reply, a placeholder lost on both tries; a string Google fails on too is put to Ollama once more.  The ollama package is optional (it
 is in the "ai" extra, which a plain `uv run` leaves out): without it the server is asked over HTTP, see HttpOllama.  After AI_FAILURES_BEFORE_GIVING_UP
 failures in a row the rest of the run skips Ollama.  See ai_translate and translate_with_fallback.
 
@@ -484,10 +484,14 @@ def google_translate_with_retry(translator: GoogleTranslator, text: str) -> str 
 
 
 def translate_with_fallback(translator: GoogleTranslator | None, target_lang: str, text: str) -> str | None:
-    """Translate one string with the local AI (Ollama) first, then GoogleTranslator if that fails.
+    """Translate one string with the local AI (Ollama) first, then GoogleTranslator if that fails, then Ollama once more.
 
     `translator` is None when GoogleTranslator could not be created for this language, in
     which case the AI translator is the only option.
+
+    The second ask of Ollama is for a string both have failed: the first failure may have been a slip (a reply that lost a
+    placeholder, a request that timed out) rather than the model being unable, and GoogleTranslator's failure says nothing
+    about Ollama's.  It is not made once Ollama has been given up on for the run, as it would be refused at once.
     """
     translated = ai_translate(target_lang, text)
     if translated is not None:
@@ -498,7 +502,12 @@ def translate_with_fallback(translator: GoogleTranslator | None, target_lang: st
         print(f"    [Failed] AI translation failed ({why}) and GoogleTranslator is not available for this language")
         return None
     print(f"    [Fallback] AI translation failed ({why}) -- trying GoogleTranslator")
-    return google_translate_with_retry(translator, text)
+    translated = google_translate_with_retry(translator, text)
+    if translated is not None or AI_HEALTH.given_up:
+        return translated
+
+    print("    [Retry] GoogleTranslator failed too -- asking the AI translator once more")
+    return ai_translate(target_lang, text)
 
 
 def split_for_translation(text: str, limit: int = MAX_TRANSLATE_CHARS) -> list[str]:
