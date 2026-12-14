@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 import pytest
 from maptasker.src.device import mcpclient, mcpstore, mcpwire
 
-from tests.fakemcpphone import TOOLS, FakePhone, running_other_server, running_phone
+from tests.fakemcpphone import SPECS, TOOLS, FakePhone, running_other_server, running_phone
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -73,7 +73,7 @@ def test_a_paired_pc_connects_and_asks_the_phone_for_its_tools() -> None:
         answer = link.ask({"jsonrpc": "2.0", "id": 7, "method": "tools/list"})
 
     assert answer["id"] == 7
-    assert answer["result"] == {"tools": [{"name": name} for name in TOOLS]}
+    assert answer["result"] == {"tools": list(SPECS)}
     assert link.confirmation == {"script": "c7e69290bc7c9ceb"}
 
 
@@ -289,7 +289,7 @@ def test_a_saved_phone_is_connected_to_again_without_the_script(tmp_path: Path) 
         link = mcpclient.open_link(saved, base=tmp_path, timing=QUICK)
         answer = link.ask({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
 
-    assert answer["result"] == {"tools": [{"name": name} for name in TOOLS]}
+    assert answer["result"] == {"tools": list(SPECS)}
 
 
 def test_connecting_with_no_key_for_the_phone_says_to_pair_first(tmp_path: Path) -> None:

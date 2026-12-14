@@ -27,7 +27,54 @@ if TYPE_CHECKING:
 
     from cryptography.hazmat.primitives.asymmetric import ec
 
-TOOLS = ("list_tasks", "run_task")
+# What the phone offers: a few shaped like Tasker's own (a reader with no arguments, a reader with a required one, a runner with
+# a timeout, a creator that changes the phone) and one of every argument type a form has to draw.
+SPECS: tuple[dict[str, Any], ...] = (
+    {"name": "list_tasks", "description": "Lists every task.", "inputSchema": {"type": "object", "properties": {}}},
+    {
+        "name": "search_actions",
+        "description": "Finds actions by name.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "limit": {"type": "integer"},
+                "query": {"type": "string", "description": "What to look for."},
+            },
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "run_task",
+        "description": "Runs a task and waits for it.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string"},
+                "timeout_seconds": {"type": "integer"},
+                "variables": {"type": "array", "description": "Name and value pairs."},
+            },
+        },
+    },
+    {
+        "name": "create_task",
+        "description": "Creates a task.",
+        "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]},
+    },
+    {
+        "name": "set_things",
+        "description": "One of every kind of argument.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "mode": {"type": "string", "enum": ["fast", "slow"]},
+                "enabled": {"type": "boolean"},
+                "ratio": {"type": "number"},
+                "extra": {"type": ["object", "null"]},
+            },
+        },
+    },
+)
+TOOLS = tuple(spec["name"] for spec in SPECS)
 MODERN = "2026-07-28"
 LEGACY = "2025-11-25"
 
@@ -60,6 +107,10 @@ class FakePhone:
         self.hellos = 0
         self.ignore: set[str] = set()
         self.corrupt_answers = False
+        # What a tools/call is asked, in order, and what each tool answers when it is not the default (a result or an error).
+        self.calls: list[dict[str, Any]] = []
+        self.answers: dict[str, dict[str, object]] = {}
+        self.initializes = 0
         self.port = 0
 
     def script(self) -> bytes:
@@ -195,11 +246,31 @@ class FakePhone:
         results: dict[str, dict[str, object]] = {
             "server/discover": {"name": "fake-tasker", "supportedVersions": [MODERN]},
             "initialize": {"protocolVersion": LEGACY, "serverInfo": {"name": "fake-tasker"}},
-            "tools/list": {"tools": [{"name": name} for name in TOOLS]},
+            "tools/list": {"tools": list(SPECS)},
         }
+        if method == "initialize":
+            self.initializes += 1
+        if method == "tools/call":
+            return self._call(request)
         if method in results:
             return {"jsonrpc": "2.0", "id": request["id"], "result": results[method]}
         return {"jsonrpc": "2.0", "id": request["id"], "error": {"code": -32601, "message": "no such method"}}
+
+    def _call(self, request: dict[str, object]) -> dict[str, object]:
+        params = request.get("params")
+        asked: dict[str, Any] = params if isinstance(params, dict) else {}  # pyright: ignore[reportUnknownVariableType]
+        self.calls.append(asked)
+        name = str(asked.get("name"))
+        if name not in TOOLS:
+            return {
+                "jsonrpc": "2.0",
+                "id": request["id"],
+                "error": {"code": -32602, "message": f"unknown tool: {name}"},
+            }
+        result = self.answers.get(name) or {
+            "content": [{"type": "text", "text": json.dumps({"tool": name, "arguments": asked.get("arguments")})}]
+        }
+        return {"jsonrpc": "2.0", "id": request["id"], "result": result}
 
 
 def _handler_for(phone: FakePhone) -> type[BaseHTTPRequestHandler]:

@@ -286,10 +286,10 @@ class Link:
         """Sends one JSON-RPC message that expects no answer, such as a notification."""
         self.up({"type": "messages", "messages": [json.dumps(message, separators=(",", ":"))]})
 
-    def ask(self, message: dict[str, object]) -> dict[str, object]:
-        """Sends a request and reads the down lane until its answer comes, within the exchange time."""
+    def ask(self, message: dict[str, object], wait_s: float | None = None) -> dict[str, object]:
+        """Sends a request and reads the down lane until its answer comes, within `wait_s` (the exchange time if not given)."""
         self.send(message)
-        deadline = time.monotonic() + self.timing.exchange_s
+        deadline = time.monotonic() + (self.timing.exchange_s if wait_s is None else wait_s)
         while time.monotonic() < deadline:
             answer = self.down()
             texts = answer.get("messages")

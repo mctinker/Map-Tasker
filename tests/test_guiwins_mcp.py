@@ -299,3 +299,35 @@ async def test_forgetting_removes_this_computers_key_for_the_phone_and_offers_pa
     assert mcpstore.saved_phones() == []
     assert window.pair_box.visible is True
     assert window.status.state is State.UNPAIRED
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("state", "offered"),
+    [(State.PAIRED, True), (State.UNPAIRED, False), (State.OFF, False), (State.NOT_THE_PHONE, False)],
+)
+async def test_only_a_paired_computer_is_offered_the_tool_console(state: State, offered: bool) -> None:
+    asked = _answering(mcpclient.McpStatus(state, 8765))
+    page, made = _window()
+
+    async with open_page(page) as user:
+        window = await _opened(user, made)
+        await _until(lambda: bool(asked))
+        await idle()
+
+    assert window.console_button.visible is offered
+
+
+@pytest.mark.asyncio
+async def test_the_tool_console_opens_for_the_address_in_the_window(monkeypatch: pytest.MonkeyPatch) -> None:
+    opened: list[str] = []
+    monkeypatch.setattr(guiwins_mcp, "build_console_dialog", opened.append)
+    _answering(mcpclient.McpStatus(State.PAIRED, 8765))
+    page, made = _window()
+
+    async with open_page(page) as user:
+        window = await _opened(user, made)
+        await _until(lambda: window.console_button.visible)
+        await press(user, button(user, "Tool console"))
+
+    assert opened == ["192.168.0.59"]

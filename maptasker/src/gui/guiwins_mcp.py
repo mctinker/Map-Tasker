@@ -20,6 +20,7 @@ from nicegui import run, ui
 
 from maptasker.src.core.maputil2 import translate_string
 from maptasker.src.device import mcpclient, mcpstore
+from maptasker.src.gui.guiwins_mcp_console import build_console_dialog
 
 _PROGRESS_SECONDS = 0.3
 _ICONS = {
@@ -91,6 +92,7 @@ class McpDialog:
         self.pair_button: ui.button
         self.forget_button: ui.button
         self.check_button: ui.button
+        self.console_button: ui.button
         self.progress_label: ui.label
         self.timer: ui.timer
 
@@ -128,6 +130,9 @@ class McpDialog:
                 self.progress_label = ui.label().classes("text-sm font-bold").style("white-space: pre-wrap")
 
             with ui.row().classes("w-full justify-end mt-4 pt-3 border-t gap-2"):
+                self.console_button = ui.button(translate_string("Tool console"), on_click=self._open_console).classes(
+                    "bg-blue-600"
+                )
                 self.forget_button = ui.button(translate_string("Forget this pairing"), on_click=self._forget).props(
                     "flat color=negative"
                 )
@@ -156,14 +161,19 @@ class McpDialog:
         )
         self.pair_box.set_visibility(state is mcpclient.McpState.UNPAIRED)
         self.forget_button.set_visibility(state in (mcpclient.McpState.PAIRED, mcpclient.McpState.NOT_THE_PHONE))
+        self.console_button.set_visibility(state is mcpclient.McpState.PAIRED)
 
     def _set_busy(self, *, busy: bool) -> None:
         self.busy = busy
-        for control in (self.check_button, self.pair_button, self.forget_button):
+        for control in (self.check_button, self.pair_button, self.forget_button, self.console_button):
             control.set_enabled(not busy)
 
     def _show_progress(self) -> None:
         self.progress_label.set_text("\n".join(self.progress))
+
+    def _open_console(self) -> None:
+        """Open the console for the tools this phone offers; only a paired computer is offered the button."""
+        build_console_dialog(self._host())
 
     async def _check(self) -> None:
         """Ask the phone whether it is on and whether this computer is paired with it."""
