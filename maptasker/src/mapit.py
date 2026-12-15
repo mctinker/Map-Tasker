@@ -37,7 +37,7 @@ from typing import TYPE_CHECKING, Any, cast
 from nicegui import Client, app
 
 from maptasker.src import clireports
-from maptasker.src.core import console
+from maptasker.src.core import console, diagnostics
 from maptasker.src.core.actionc import load_arg_specs
 from maptasker.src.core.error import close_logfile, record_error
 from maptasker.src.core.maputil2 import log_startup_values
@@ -245,6 +245,9 @@ def start_up(state: RunState) -> None:
         - Gets key program elements and outputs intro text
         - Logs startup values if debug mode is enabled
     """
+    # Keep the last few warnings and errors for the Report Issue diagnostics, whether or not debug is on.
+    diagnostics.install()
+
     # If debug mode, fire-up the log.
     if "-d" in sys.argv or "-debug" in sys.argv:
         console.say("Debug turned on via startup argument")

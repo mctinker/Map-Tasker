@@ -671,7 +671,27 @@ def create_settings_buttons_section(self: MyGui) -> None:
             ui.tooltip(
                 translate_string(
                     "Report any issues and/or suggestions to the developer.\n\n"
-                    "This will open a browser window to the GitHub Issues page, and you will need a GitHub account to submit an issue.",
+                    "This will open a browser window to the GitHub Issues page, and you will need a GitHub account to submit an issue.\n\n"
+                    "Click Copy Diagnostics first to paste your versions and latest errors into the issue.",
+                ),
+            ).style("white-space: pre-wrap;")
+
+        self.copy_diagnostics_button = (
+            ui.button(
+                translate_string("Copy Diagnostics"),
+                on_click=handlers.copy_diagnostics_event,
+            )
+            .classes(
+                "bg-gray-600 text-white justify-center",
+            )
+            .style("margin-top:-6px")
+        )
+        with self.copy_diagnostics_button:
+            ui.tooltip(
+                translate_string(
+                    "Copy the MapTasker, Python, system and Tasker versions and the latest warnings and errors to the "
+                    "clipboard, to paste into an issue.\n\n"
+                    "Paths, names, addresses and keys are removed.  Nothing is sent anywhere.",
                 ),
             ).style("white-space: pre-wrap;")
 

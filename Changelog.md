@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file!
 - Added: The Scene designer now supports the Widget component from Tasker 6.8.1 beta, with a picker of the widgets your phone offers (fetched through a helper Task) and a labelled box in the Preview where the widget draws on the phone.
 - Added: The Android panel has a new Control over LAN (MCP) window that checks whether Tasker 6.8.1 beta's Control over LAN is switched on and pairs this computer with your phone, after you confirm the check code the phone shows. Pairing is also available from the command line, so no Node.js is needed.
 - Added: The Control over LAN (MCP) window has a Tool console that lists the tools Tasker 6.8.1 beta offers over the network, draws a form for the one you pick, and shows the answer. Tools that only read run when you ask, while any tool that could change your phone shows what it will send and waits for your OK first.
+- Added: A Copy Diagnostics button next to Report Issue puts your MapTasker, Python, system and Tasker versions and the latest warnings and errors on the clipboard, ready to paste into a GitHub issue. Paths, names, addresses and keys are removed first, and nothing is sent anywhere or placed in a web address.
 - Added:
 
 ### Changed

@@ -100,5 +100,7 @@ def close_logfile() -> None:
     # logger.handlers here would walk an empty list and close nothing at all.
     for target in (logger, logging.root):
         for handler in target.handlers[:]:  # Iterate over a copy to avoid issues during modification
+            if getattr(handler, "outlives_the_log_file", False):
+                continue  # The Report Issue diagnostics' record of warnings is not a file, and has to outlive the debug log.
             handler.close()  # Close the stream associated with the handler
             target.removeHandler(handler)  # Remove the handler from the logger

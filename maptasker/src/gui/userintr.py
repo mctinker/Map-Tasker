@@ -29,7 +29,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 from nicegui import ui
 
-from maptasker.src.core import console
+from maptasker.src.core import console, diagnostics
 from maptasker.src.core.config import AI_PROMPT, DEFAULT_DISPLAY_DETAIL_LEVEL, OUTPUT_FONT
 from maptasker.src.core.elemvals import get_ids
 from maptasker.src.core.error import record_error
@@ -241,6 +241,7 @@ class MyGui:
     save_settings_button: ui.button
     restore_settings_button: ui.button
     report_issue_button: ui.button
+    copy_diagnostics_button: ui.button
     # The TaskerNet Updates dialog while one is up (see taskernet_updates_event).
     tnupdate_dialog: ui.dialog | None
     carry_dialog: ui.dialog | None
@@ -1619,7 +1620,28 @@ class MapTaskerEventHandlers:
             )
             return
         the_view.display_message_box(
-            translate_string("Report an Issue or Request a Feature\n\n") + issue_text,
+            translate_string("Report an Issue or Request a Feature\n\n")
+            + issue_text
+            + "\n\n"
+            + translate_string("Tip: click 'Copy Diagnostics' first, then paste what it copies into your issue."),
+            "Green",
+        )
+
+    def copy_diagnostics_event(self) -> None:
+        """Put the diagnostics for a bug report on the clipboard: the versions, the system and the last warnings.
+
+        The clipboard rather than a pre-filled address, so nothing about the person or their configuration travels in a
+        URL (which a browser, a proxy and the GitHub page's own history all keep).  What is copied has had paths,
+        names, addresses and keys removed -- see diagnostics.scrub().
+        """
+        report = diagnostics.build_report(self.state)
+        ui.clipboard.write(report)
+        self.gui.display_message_box(
+            translate_string(
+                "Diagnostics copied to the clipboard.\n\n"
+                "Paste them into your issue.  Paths, names, addresses and keys have been removed, "
+                "but read them before you post them.",
+            ),
             "Green",
         )
 
