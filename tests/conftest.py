@@ -7,8 +7,10 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+import keyring.core
 import pytest
-from maptasker.src.core import devicecache, devicewait, outdir, userhome
+from keyring.backends import fail
+from maptasker.src.core import apikeys, devicecache, devicewait, outdir, userhome
 from maptasker.src.core.primitem import PrimeItems
 
 if TYPE_CHECKING:
@@ -114,3 +116,20 @@ def _a_test_starts_knowing_nothing_about_any_phone() -> Iterator[None]:
     yield
     devicewait.reset()
     devicecache.reset()
+
+
+@pytest.fixture(autouse=True)
+def _no_test_reaches_the_real_password_store(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """Stand a machine with no password store in for the real one, and forget any keys already read.
+
+    The GUI asks apikeys for the saved keys whenever it draws a file's labels, and without this a test that
+    draws one asks the real Keychain (or Credential Manager, or Secret Service) of whoever runs the tests: a
+    developer's own keys could end up in a test, a permission prompt could appear in the middle of a run, and a
+    mutation run's forked workers crash in the macOS call ("segfault", reported for a change that has nothing to
+    do with it).  keyring's own 'fail' backend raises the error a machine with no store raises, which apikeys
+    reads as "no keys".  The tests of apikeys put a store of their own in place after this.
+    """
+    monkeypatch.setattr(keyring.core, "_keyring_backend", fail.Keyring())
+    apikeys._stored_keys.cache_clear()
+    yield
+    apikeys._stored_keys.cache_clear()
