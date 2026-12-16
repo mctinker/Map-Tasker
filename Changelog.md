@@ -16,6 +16,9 @@ All notable changes to this project will be documented in this file!
 
 ### Changed
 
+- Changed: The 'Report Issue' and 'Copy Diagnostics' buttons have moved from the settings sidebar to the Assistance tab, next to the other help buttons.
+- Changed:
+
 ### Removed
 
 ### Fixed

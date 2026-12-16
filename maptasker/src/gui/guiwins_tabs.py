@@ -656,45 +656,6 @@ def create_settings_buttons_section(self: MyGui) -> None:
         with self.restore_settings_button:
             ui.tooltip(translate_string("Restore the settings from a previously saved session."))
 
-    with ui.row().classes("w-full gap-2 mt-0 justify-center"):
-        self.report_issue_button = (
-            ui.button(
-                translate_string("Report Issue"),
-                on_click=handlers.report_issue_event,
-            )
-            .classes(
-                "bg-gray-600 text-white justify-center",
-            )
-            .style("margin-top:-6px")
-        )
-        with self.report_issue_button:
-            ui.tooltip(
-                translate_string(
-                    "Report any issues and/or suggestions to the developer.\n\n"
-                    "This will open a browser window to the GitHub Issues page, and you will need a GitHub account to submit an issue.\n\n"
-                    "Click Copy Diagnostics first to paste your versions and latest errors into the issue.",
-                ),
-            ).style("white-space: pre-wrap;")
-
-        self.copy_diagnostics_button = (
-            ui.button(
-                translate_string("Copy Diagnostics"),
-                on_click=handlers.copy_diagnostics_event,
-            )
-            .classes(
-                "bg-gray-600 text-white justify-center",
-            )
-            .style("margin-top:-6px")
-        )
-        with self.copy_diagnostics_button:
-            ui.tooltip(
-                translate_string(
-                    "Copy the MapTasker, Python, system and Tasker versions and the latest warnings and errors to the "
-                    "clipboard, to paste into an issue.\n\n"
-                    "Paths, names, addresses and keys are removed.  Nothing is sent anywhere.",
-                ),
-            ).style("white-space: pre-wrap;")
-
 
 def create_font_section(self: MyGui) -> None:
     """Creates the font selection dropdown inside the content container."""
@@ -780,7 +741,7 @@ def create_file_and_message_buttons_section(self: MyGui) -> None:
 
 
 def create_help_options_section(self: MyGui) -> None:
-    """The Display Help and Get Android Help buttons, at the top of the Assistance tab."""
+    """The Display Help and Get Android Help buttons, and under them Report Issue and Copy Diagnostics, at the top of the Assistance tab."""
     handlers = self.event_handlers
 
     # 1. Specialized Help Buttons Row
@@ -796,3 +757,34 @@ def create_help_options_section(self: MyGui) -> None:
             translate_string("Get Android Help"),
             on_click=lambda: handlers.query_event("android"),
         ).classes("bg-blue-600 text-white")
+
+    with ui.row().classes("w-full gap-2 mt-0 self_center justify-center"):
+        self.report_issue_button = ui.button(
+            translate_string("Report Issue"),
+            on_click=handlers.report_issue_event,
+        ).classes(
+            "bg-gray-600 text-white justify-center",
+        )
+        with self.report_issue_button:
+            ui.tooltip(
+                translate_string(
+                    "Report any issues and/or suggestions to the developer.\n\n"
+                    "This will open a browser window to the GitHub Issues page, and you will need a GitHub account to submit an issue.\n\n"
+                    "Click Copy Diagnostics first to paste your versions and latest errors into the issue.",
+                ),
+            ).style("white-space: pre-wrap;")
+
+        self.copy_diagnostics_button = ui.button(
+            translate_string("Copy Diagnostics"),
+            on_click=handlers.copy_diagnostics_event,
+        ).classes(
+            "bg-gray-600 text-white justify-center",
+        )
+        with self.copy_diagnostics_button:
+            ui.tooltip(
+                translate_string(
+                    "Copy the MapTasker, Python, system and Tasker versions and the latest warnings and errors to the "
+                    "clipboard, to paste into an issue.\n\n"
+                    "Paths, names, addresses and keys are removed.  Nothing is sent anywhere.",
+                ),
+            ).style("white-space: pre-wrap;")
