@@ -191,7 +191,8 @@ def test_a_message_that_cannot_be_formatted_does_not_raise(ring: diagnostics._Re
     previous = logging.raiseExceptions
     logging.raiseExceptions = False
     try:
-        logger.warning("needs %s and %s", "one")  # noqa: PLE1206
+        too_few = "needs %s and %s"
+        logger.warning(too_few, "one")
     finally:
         logging.raiseExceptions = previous
 
@@ -221,6 +222,17 @@ def test_the_report_says_what_ran_on_what(ring: diagnostics._Recent, me: SimpleN
     assert "- Language: Deutsch" in report
     assert "- Debug log: on" in report
     assert "- Tasker backup: 6.8.1-beta (1 Projects, 2 Profiles, 1 Tasks, 1 Scenes)" in report
+
+
+def test_a_report_says_when_it_cannot_tell_the_nicegui_version(
+    ring: diagnostics._Recent, me: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def missing(_name: str) -> str:
+        raise diagnostics.PackageNotFoundError
+
+    monkeypatch.setattr(diagnostics, "version", missing)
+
+    assert "- NiceGUI: unknown" in diagnostics.build_report(_state())
 
 
 def test_a_report_with_nothing_loaded_says_so(ring: diagnostics._Recent, me: SimpleNamespace) -> None:

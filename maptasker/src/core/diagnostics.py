@@ -46,7 +46,7 @@ import re
 import socket
 import time
 from collections import deque
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -108,7 +108,11 @@ class _Recent(logging.Handler):
                 text = f"{text}\n{logging.Formatter().formatException(record.exc_info)}"
             when = time.strftime("%H:%M:%S", time.localtime(record.created))
             self.entries.append(f"{when} {record.levelname} {record.funcName}: {text}"[:_LONGEST_ENTRY])
-        except Exception:  # noqa: BLE001 -- a logging handler that raises takes the caller down with it
+        except (
+            TypeError,
+            ValueError,
+            KeyError,
+        ):  # a message and its arguments that do not fit; a handler must not raise
             self.handleError(record)
 
 
@@ -178,7 +182,7 @@ def _nicegui_version() -> str:
     """The version of NiceGUI that draws the window, or "unknown" where it cannot be said."""
     try:
         return version("nicegui")
-    except Exception:  # noqa: BLE001 -- a report that cannot say it still has to be written
+    except PackageNotFoundError:
         return "unknown"
 
 
