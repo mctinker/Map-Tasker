@@ -24,6 +24,7 @@ All notable changes to this project will be documented in this file!
 
 ### Fixed
 
+- Fixed: Missing Resources no longer reports a file as missing when an earlier action in the same Task creates it, such as a Write File followed by a Move of that file. Those references are listed as not checked, with the reason.
 - Fixed: The New-Phone Checklist now checks plugins and apps against the phone address you have set now, rather than the one an app list was fetched from last, and shows the current address and the ones set before it, with a line saying what ticking, Only what is left and Clear ticks do. If no app list has been fetched from the current phone, it says so instead of quietly using an old one.
 - Fixed: Pressing 'Get XML from Android Device' again after choosing a file from 'List XML Files' now shows the Android details again, instead of doing nothing. 'Click Here to Set XML Details' also fetches the file you typed rather than listing the device's files again once you have used List XML Files, and keeps a "please stand by" message up while a slow phone answers.
 - Fixed:

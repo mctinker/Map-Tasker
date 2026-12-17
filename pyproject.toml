@@ -1005,6 +1005,7 @@ strict = [
     "tests/test_projects.py",
     "tests/test_readiness_html.py",
     "tests/test_release_scripts.py",
+    "tests/test_resrefs_made.py",
     "tests/test_retire.py",
     "tests/test_scene_widget.py",
     "tests/test_scenemigrate.py",

@@ -207,6 +207,32 @@ def _merged(*tables: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]:
 
 _ARGUMENTS = _merged(_FILE_ARGUMENTS, _IMAGE_ARGUMENTS, _SCENE_ARGUMENTS, _APP_ARGUMENTS)
 
+# The other half: the arguments an action MAKES a file or folder at.  Action code -> argument id -> what it makes.  A Task
+# that writes a file and then moves, reads or zips it has not got a missing file, whatever the phone says before it runs,
+# so what an earlier action of the same Task makes is not asked about (see _Made).  Only what is certain to be made is
+# here: a Move or Copy's destination may be a folder the file goes into, so it is the path itself that counts as made.
+_CREATES: dict[str, dict[str, str]] = {
+    "410": {"0": FILE},  # Write File, File
+    "404": {"1": FILE},  # Copy File, To
+    "400": {"1": PATH},  # Move, To
+    "405": {"1": FOLDER},  # Copy Dir, To
+    "409": {"0": FOLDER},  # Create Directory, Directory
+    "420": {"3": FILE},  # Zip, Output File
+    "455": {"0": FILE},  # Record Audio, File
+    "176": {"0": FILE},  # Take Screenshot, File
+    "187": {"0": FILE},  # Save Image, File
+    "775": {"1": FILE},  # Write Binary, File
+    "101": {"1": FILE},  # Take Photo, Filename
+    "116": {"7": FILE},  # HTTP Post, Output File
+    "118": {"7": FILE},  # HTTP Get, Output File
+    "339": {"7": PATH},  # HTTP Request, File/Directory To Save With Output
+}
+# Copy Dir brings the whole folder with it, so what is under its destination is made too.
+_CREATES_TREE = frozenset({"405"})
+
+# Where a path starts from, on the phone: all of these are the same place as no prefix at all.
+_ROOT_PREFIXES = ("storage/emulated/0/", "storage/self/primary/", "mnt/sdcard/", "sdcard/")
+
 # Image and sound arguments are often a name rather than a path -- one of Tasker's own icons, a ringtone's
 # title.  Only a value that looks like a path or a file name is taken to be one.
 _FILE_NAME = re.compile(r"\.[A-Za-z0-9]{2,5}$")
@@ -341,20 +367,60 @@ def _note(result: References, where: Target, used_by: str, argument: str, kind: 
         result.skipped.append(Skipped(kind, value, where, text))
 
 
-def _action_references(result: References, action: Element, where: Target) -> None:
-    """Every reference one action makes."""
+def _normal(path: str) -> str:
+    """A path as one thing: no file:// or leading slash, no doubled or trailing slash, and no root of the phone's storage."""
+    text = path.strip().removeprefix("file://")
+    while "//" in text:
+        text = text.replace("//", "/")
+    text = text.strip("/")
+    for root in _ROOT_PREFIXES:
+        if text.startswith(root):
+            return text[len(root) :]
+    return text
+
+
+@dataclass
+class _Made:
+    """What the actions of one Task, so far, have made: paths, and folders with everything under them."""
+
+    paths: set[str] = field(default_factory=set[str])
+    trees: set[str] = field(default_factory=set[str])
+
+    def has(self, path: str) -> bool:
+        """Whether an action already run in this Task makes this path, or puts it inside what it copied."""
+        text = _normal(path)
+        return text in self.paths or any(text == tree or text.startswith(f"{tree}/") for tree in self.trees)
+
+    def note(self, action: Element) -> None:
+        """Remember what this action makes."""
+        code = action.findtext("code") or ""
+        for arg_id in _CREATES.get(code, {}):
+            element = _argument_element(action, arg_id)
+            value = _text(element) if element is not None else ""
+            if not value or "%" in value or _URI.match(value.removeprefix("file://")):
+                continue
+            (self.trees if code in _CREATES_TREE else self.paths).add(_normal(value))
+
+
+def _action_references(result: References, action: Element, where: Target, made: _Made) -> None:
+    """Every reference one action makes, except to what an earlier action of the same Task made."""
     code = action.findtext("code") or ""
     arguments = _ARGUMENTS.get(code)
-    if not arguments:
-        return
-    used_by = plugchk.item_name(code, "t")
-    for arg_id, kind in arguments.items():
-        element = _argument_element(action, arg_id)
-        if element is None:
-            continue
-        name = _argument_name(code, arg_id)
-        for found_kind, value in _values(element, kind):
-            _note(result, where, used_by, name, found_kind, value)
+    if arguments:
+        used_by = plugchk.item_name(code, "t")
+        for arg_id, kind in arguments.items():
+            element = _argument_element(action, arg_id)
+            if element is None:
+                continue
+            name = _argument_name(code, arg_id)
+            for found_kind, value in _values(element, kind):
+                verdict, text = _judge(found_kind, value)
+                if verdict == "ask" and found_kind not in (SCENE, APP) and made.has(text):
+                    reason = "an earlier action in this Task makes it, so it need not be there before the Task runs"
+                    result.skipped.append(Skipped(found_kind, value, where, reason))
+                    continue
+                _note(result, where, used_by, name, found_kind, value)
+    made.note(action)
 
 
 def _profile_references(result: References, state: RunState) -> None:
@@ -384,8 +450,9 @@ def collect(state: RunState) -> References:
     owners = _owners("tids", state=state)
     for task_id, task in root["all_tasks"].items():
         where = Target(TASK, task_id, task["name"], owners.get(task_id, ""))
+        made = _Made()
         for number, action in enumerate(actions_in_map_order(task["xml"]), start=1):
-            _action_references(result, action, where.at_action(number))
+            _action_references(result, action, where.at_action(number), made)
     _profile_references(result, state=state)
     return result
 
