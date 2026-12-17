@@ -94,11 +94,11 @@ class NewPhoneWindow:
         make_jump: Callable[[Target], Callable[[], Coroutine[Any, Any, None]]],
         state: RunState,
     ) -> None:
-        """Read the saved ticks, and build the list against the phone whose app list was fetched last."""
+        """Read the saved ticks, and build the list against the phone whose address is set now."""
         self.make_jump = make_jump
         self.state = state
         self.book = newphone.load_ticks()
-        self.device = newphone.default_device()
+        self.device = newphone.default_device(state)
         self.show_values = True
         self.only_left = False
         self.checklist = newphone.build(state, self.device)
@@ -116,12 +116,15 @@ class NewPhoneWindow:
         ):
             ui.label(translate_string("New-Phone Checklist")).classes("text-lg font-bold text-blue-600")
             ui.label(self._subtitle()).classes("text-sm text-gray-600 dark:text-gray-300")
+            ui.label(self._addresses()).classes("text-sm font-bold text-gray-700 dark:text-gray-200")
             if self.book.unreadable:
                 ui.label(translate_string("The saved ticks could not be read, so they start again.")).classes(
                     "text-sm text-red-600",
                 )
             with ui.row().classes("w-full items-center gap-4"):
-                phones = {_NO_PHONE: translate_string("None"), **{device: device for device in newphone.devices()}}
+                # The phone set now is offered even with no app list fetched from it, so it can be the one picked.
+                offered = list(dict.fromkeys([self.device, *newphone.devices()]))
+                phones = {_NO_PHONE: translate_string("None"), **{device: device for device in offered if device}}
                 ui.select(
                     phones,
                     value=self.device,
@@ -153,6 +156,11 @@ class NewPhoneWindow:
         """The line under the title: what is being set up from, and what the plugins and apps were checked against."""
         if not self.state.backup_loaded:
             return translate_string("No XML file has been loaded.  Get an XML file first.")
+        if self.device and self.device not in newphone.devices():
+            return translate_string(
+                "No app list has been fetched from {device}, so plugins and apps are not checked against it.  "
+                "Fetch one with 'App not listed?' in a Task or Profile editor.",
+            ).format(device=self.device)
         if not newphone.devices():
             return translate_string(
                 "No app list has been fetched from the new phone, so plugins and apps are not checked.  "
@@ -161,6 +169,19 @@ class NewPhoneWindow:
         return translate_string(
             "Tick each thing off as it is done.  The ticks are saved, so you can stop and come back.",
         )
+
+    def _addresses(self) -> str:
+        """The phone address set now, and the addresses set before it that a list was fetched from."""
+        current = newphone.current_device(self.state)
+        previous = [device for device in newphone.devices() if device != current]
+        now = (
+            translate_string("Phone set now: {device}").format(device=current)
+            if current
+            else translate_string("No phone address is set now.")
+        )
+        if not previous:
+            return now
+        return f"{now}    {translate_string('Previously set: {devices}').format(devices=', '.join(previous))}"
 
     def draw(self) -> None:
         """Draw every group, with a tick-box on each line."""

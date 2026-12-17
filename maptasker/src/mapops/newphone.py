@@ -52,7 +52,7 @@ import shutil
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, cast
 
-from maptasker.src.core import appinv, clock, userhome
+from maptasker.src.core import appinv, clock, devicewait, userhome
 from maptasker.src.core.maputils import append_to_filename
 from maptasker.src.core.outdir import output_path
 from maptasker.src.core.sysconst import NEWPHONE_FILE, NEWPHONE_REPORT_FILE, logger
@@ -166,8 +166,23 @@ def devices() -> list[str]:
     return [device for device, _when, _count in sorted(fetched, key=lambda entry: entry[1], reverse=True)]
 
 
-def default_device() -> str:
-    """The phone to check against when none was picked: the one fetched last, or "" when none was."""
+def current_device(state: RunState) -> str:
+    """The phone whose address is set now -- the one last entered in any Android dialog -- as "ip:port"; "" when none is."""
+    arguments = state.program_arguments
+    address = str(arguments.android_last_ipaddr or "").strip()
+    if not address:
+        return ""
+    return devicewait.device_key(address, str(arguments.android_last_port or ""))
+
+
+def default_device(state: RunState | None = None) -> str:
+    """The phone to check against when none was picked: the one whose address is set now, else the one fetched last.
+
+    The address set now comes first even when no app list was fetched from it: an old phone's list, fetched months ago,
+    is the wrong answer to "is this installed on the phone I am setting up".  "" when neither is known.
+    """
+    if state is not None and (current := current_device(state)):
+        return current
     known = devices()
     return known[0] if known else ""
 

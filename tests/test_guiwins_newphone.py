@@ -243,3 +243,59 @@ async def test_the_copy_button_beside_a_command_copies_that_command(monkeypatch:
 
         command = newphone.build(PrimeItems).groups[2].items[0].commands[0]
         assert sorted(copied) == sorted([command, "Berlin", "s3cret"])
+
+
+@pytest.mark.asyncio
+async def test_it_starts_on_the_phone_set_now_and_says_when_no_list_was_fetched_from_it() -> None:
+    appinv.store_fetched_apps("10.0.0.5:1821", [appinv.AppEntry(pkg="com.example.music", label="", cls="")])
+    PrimeItems.program_arguments.android_last_ipaddr = "192.168.0.57"
+    PrimeItems.program_arguments.android_last_port = "1821"
+
+    async with _open() as user:
+        assert _window().device == "192.168.0.57:1821"
+        assert _window().checklist.device == ""
+        assert any(
+            text.startswith("No app list has been fetched from 192.168.0.57:1821, so plugins and apps are not checked")
+            for text in _shown(user)
+        )
+        [select] = user.find(kind=ui.select).elements
+        assert "192.168.0.57:1821" in select.options
+        assert "10.0.0.5:1821" in select.options
+
+
+@pytest.mark.asyncio
+async def test_it_says_which_address_is_set_now_and_which_were_set_before() -> None:
+    appinv.store_fetched_apps("10.0.0.5:1821", [appinv.AppEntry(pkg="a.b", label="", cls="")])
+    appinv.store_fetched_apps("10.0.0.6:1821", [appinv.AppEntry(pkg="a.b", label="", cls="")])
+    PrimeItems.program_arguments.android_last_ipaddr = "192.168.0.57"
+    PrimeItems.program_arguments.android_last_port = "1821"
+
+    async with _open() as user:
+        [line] = [text for text in _shown(user) if text.startswith("Phone set now")]
+
+    assert line.startswith("Phone set now: 192.168.0.57:1821    Previously set: ")
+    assert "10.0.0.5:1821" in line
+    assert "10.0.0.6:1821" in line
+
+
+@pytest.mark.asyncio
+async def test_with_no_address_set_it_says_so_and_names_the_phones_fetched_from() -> None:
+    appinv.store_fetched_apps("10.0.0.5:1821", [appinv.AppEntry(pkg="a.b", label="", cls="")])
+    PrimeItems.program_arguments.android_last_ipaddr = ""
+
+    async with _open() as user:
+        shown = _shown(user)
+
+    assert "No phone address is set now.    Previously set: 10.0.0.5:1821" in shown
+
+
+@pytest.mark.asyncio
+async def test_with_only_the_current_address_there_is_nothing_previous_to_name() -> None:
+    appinv.store_fetched_apps(PHONE, [appinv.AppEntry(pkg="a.b", label="", cls="")])
+    PrimeItems.program_arguments.android_last_ipaddr = "192.168.0.59"
+    PrimeItems.program_arguments.android_last_port = "1821"
+
+    async with _open() as user:
+        shown = _shown(user)
+
+    assert "Phone set now: 192.168.0.59:1821" in shown

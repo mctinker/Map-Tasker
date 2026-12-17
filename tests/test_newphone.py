@@ -161,6 +161,34 @@ def test_the_phone_picked_decides_not_every_phone_fetched() -> None:
     assert _group(newphone.build(PrimeItems, OTHER), newphone.APPS)["app:com.example.music"].status == newphone.MISSING
 
 
+def _set_address(address: str, port: str) -> None:
+    PrimeItems.program_arguments.android_last_ipaddr = address
+    PrimeItems.program_arguments.android_last_port = port
+
+
+def test_the_phone_set_now_is_the_one_to_start_with_even_when_an_older_one_was_fetched_later() -> None:
+    _store(OTHER, "a.b")
+    _set_address("192.168.0.59", "1821")
+
+    assert newphone.current_device(PrimeItems) == PHONE
+    assert newphone.default_device(PrimeItems) == PHONE
+
+
+def test_with_no_address_set_the_phone_fetched_last_is_still_the_one_to_start_with() -> None:
+    _store(OTHER, "a.b")
+    _set_address("", "")
+
+    assert newphone.current_device(PrimeItems) == ""
+    assert newphone.default_device(PrimeItems) == OTHER
+
+
+def test_an_address_with_spaces_round_trips_to_the_key_its_list_was_stored_under() -> None:
+    _store(PHONE, "a.b")
+    _set_address(" 192.168.0.59 ", " 1821 ")
+
+    assert newphone.default_device(PrimeItems) == PHONE
+
+
 def test_the_phone_fetched_last_is_the_one_to_start_with() -> None:
     assert newphone.default_device() == ""
     _store(PHONE, "a.b")
