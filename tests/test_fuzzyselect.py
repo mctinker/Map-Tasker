@@ -182,7 +182,7 @@ def test_the_component_is_nicegui_s_select_with_only_the_filter_changed() -> Non
     ours = SELECT_JS.read_text(encoding="utf-8")
 
     for replaced in (
-        "update(() => (this.filteredOptions = val ? this.findFilteredOptions() : this.initialOptions));",
+        "update(() => (this.filteredOptions = val ? this.findFilteredOptions() : this.options));",
         ".filter((v) => String(v.label).toLocaleLowerCase().indexOf(needle) > -1)",
     ):
         assert replaced in stock_js, "NiceGUI's select.js no longer has what fuzzy_select.js replaces"

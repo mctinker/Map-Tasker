@@ -1,4 +1,4 @@
-// components/fuzzy_select.js: NiceGUI's own select.js (nicegui/elements/select.js, NiceGUI 4.0.0) with ONE change:
+// components/fuzzy_select.js: NiceGUI's own select.js (nicegui/elements/select.js, NiceGUI 4.2.0) with ONE change:
 // findFilteredOptions ranks by fuzzy match (fuzzy_match.js) instead of keeping options that contain the typed text,
 // and filterFn then scrolls the list to its best match.
 // Everything else is NiceGUI's, unchanged, so the element behaves exactly as ui.select does.  If NiceGUI is upgraded,
@@ -23,7 +23,6 @@ export default {
   emits: ["input-value", "update:model-value"],
   data() {
     return {
-      initialOptions: this.options,
       filteredOptions: this.options,
       modelValueChanged: false,
     };
@@ -42,7 +41,7 @@ export default {
     },
     filterFn(val, update, abort) {
       update(
-        () => (this.filteredOptions = val ? this.findFilteredOptions() : this.initialOptions),
+        () => (this.filteredOptions = val ? this.findFilteredOptions() : this.options),
         // Show the list from its best match: left alone, the menu stays scrolled to the option that was selected.
         (ref) => {
           if (val && ref.options.length > 0) {
@@ -54,11 +53,11 @@ export default {
     },
     findFilteredOptions() {
       const typed = this.$el.querySelector("input[type=search]")?.value ?? "";
-      if (!typed.trim()) return this.initialOptions;
+      if (!typed.trim()) return this.options;
       // mtFuzzy comes from fuzzy_match.js, linked in the page head; without it, fall back to what NiceGUI does.
-      if (window.mtFuzzy) return window.mtFuzzy.filter(typed, this.initialOptions);
+      if (window.mtFuzzy) return window.mtFuzzy.filter(typed, this.options);
       const needle = typed.toLocaleLowerCase();
-      return this.initialOptions.filter((v) => String(v.label).toLocaleLowerCase().indexOf(needle) > -1);
+      return this.options.filter((v) => String(v.label).toLocaleLowerCase().indexOf(needle) > -1);
     },
     addClass() {
       // prevent the page from scrolling when the select popup is closed (#5031)
@@ -80,12 +79,8 @@ export default {
     this.removeClass();
   },
   watch: {
-    options: {
-      handler(newOptions) {
-        this.initialOptions = newOptions;
-        this.filteredOptions = newOptions;
-      },
-      immediate: true,
+    options(newOptions) {
+      this.filteredOptions = newOptions;
     },
   },
 };
