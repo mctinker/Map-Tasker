@@ -117,6 +117,12 @@ class NewPhoneWindow:
             ui.label(translate_string("New-Phone Checklist")).classes("text-lg font-bold text-blue-600")
             ui.label(self._subtitle()).classes("text-sm text-gray-600 dark:text-gray-300")
             ui.label(self._addresses()).classes("text-sm font-bold text-gray-700 dark:text-gray-200")
+            ui.label(
+                translate_string(
+                    "Check the box for each item you complete.  'Only what is left' hides the ones that are done, "
+                    "and 'Clear ticks' unticks them all, to start over for another phone.",
+                ),
+            ).classes("text-sm text-gray-600 dark:text-gray-300")
             if self.book.unreadable:
                 ui.label(translate_string("The saved ticks could not be read, so they start again.")).classes(
                     "text-sm text-red-600",

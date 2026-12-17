@@ -299,3 +299,16 @@ async def test_with_only_the_current_address_there_is_nothing_previous_to_name()
         shown = _shown(user)
 
     assert "Phone set now: 192.168.0.59:1821" in shown
+
+
+@pytest.mark.asyncio
+async def test_a_line_under_the_address_says_what_ticking_and_clearing_do() -> None:
+    PrimeItems.program_arguments.android_last_ipaddr = "192.168.0.59"
+    PrimeItems.program_arguments.android_last_port = "1821"
+
+    async with _open() as user:
+        shown = _shown(user)
+
+    [line] = [text for text in shown if text.startswith("Check the box for each item you complete.")]
+    assert "'Only what is left' hides the ones that are done" in line
+    assert "'Clear ticks' unticks them all" in line
