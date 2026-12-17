@@ -3271,3 +3271,119 @@ def test_a_project_holding_only_some_helpers_still_names_the_ones_in_the_way(
     assert not result.already_in_project
     assert result.project_exists is True
     assert result.helpers_present == (devicefiles.FILE_LIST_TASK_NAME, devicetask.OBJECT_LIST_TASK_NAME)
+
+
+# ##################################################################################
+# Which Project each leftover helper Task is in
+# ##################################################################################
+_PROJECTS_XML = """<TaskerData sr="" dvi="1" tv="6.3.13">
+  <Project sr="proj0" ve="2"><name>Old Stuff</name><tids>5,6</tids></Project>
+  <Project sr="proj1" ve="2"><name>Spare</name><tids>6</tids></Project>
+  <Task sr="task5"><id>5</id><nme>MapTasker Open Profile v1</nme></Task>
+  <Task sr="task6"><id>6</id><nme>MapTasker Open Profile v2</nme></Task>
+  <Task sr="task7"><id>7</id><nme>MapTasker Loose v1</nme></Task>
+</TaskerData>"""
+
+
+def test_a_task_is_in_the_projects_that_list_its_id() -> None:
+    root = devicehelpers.parse_tasker_xml(_PROJECTS_XML)
+
+    found = devicehelpers.projects_owning(
+        root, ["MapTasker Open Profile v1", "MapTasker Open Profile v2", "MapTasker Loose v1", "MapTasker Gone v1"]
+    )
+
+    assert found == {
+        "MapTasker Open Profile v1": ["Old Stuff"],
+        "MapTasker Open Profile v2": ["Old Stuff", "Spare"],
+        "MapTasker Loose v1": [],
+    }, "a Task in no Project is an empty list, and one the document lacks is left out"
+
+
+def test_nothing_is_known_with_no_document_or_no_names() -> None:
+    assert devicehelpers.projects_owning(None, ["a"]) == {}
+    assert devicehelpers.projects_owning(devicehelpers.parse_tasker_xml(_PROJECTS_XML), []) == {}
+
+
+def test_the_device_s_own_backup_says_where_each_leftover_is(monkeypatch: pytest.MonkeyPatch) -> None:
+    from maptasker.src.core import maputil2
+
+    asked: list[str] = []
+
+    def read(_ip: str, _port: str, path: str) -> tuple[bool | None, bytes]:
+        asked.append(path)
+        return True, _PROJECTS_XML.encode()
+
+    monkeypatch.setattr(maputil2, "read_android_file", read)
+
+    found = devicehelpers.projects_of_helper_tasks("192.168.0.210", "1821", ["MapTasker Open Profile v1"], PrimeItems)
+
+    assert found == {"MapTasker Open Profile v1": ["Old Stuff"]}
+    assert asked == ["/Tasker/configs/user/backup.xml"]
+
+
+def test_a_task_newer_than_the_device_backup_is_looked_for_in_the_loaded_configuration(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from maptasker.src.core import maputil2
+
+    monkeypatch.setattr(maputil2, "read_android_file", lambda *_args: (False, b""))
+    monkeypatch.setattr(PrimeItems, "xml_root", devicehelpers.parse_tasker_xml(_PROJECTS_XML), raising=False)
+
+    found = devicehelpers.projects_of_helper_tasks(
+        "192.168.0.210", "1821", ["MapTasker Open Profile v1", "Nope"], PrimeItems
+    )
+
+    assert found == {"MapTasker Open Profile v1": ["Old Stuff"]}
+
+
+def test_with_no_backup_anywhere_nothing_is_claimed(monkeypatch: pytest.MonkeyPatch) -> None:
+    from maptasker.src.core import maputil2
+
+    monkeypatch.setattr(maputil2, "read_android_file", lambda *_args: (None, b""))
+    monkeypatch.setattr(PrimeItems, "xml_root", None, raising=False)
+
+    assert (
+        devicehelpers.projects_of_helper_tasks("192.168.0.210", "1821", ["MapTasker Open Profile v1"], PrimeItems) == {}
+    )
+
+
+def test_every_helper_task_the_program_installs_is_counted_as_in_use() -> None:
+    """A helper left out of the list is reported as left over, and the user is told to delete one that works.
+
+    Found when 'MapTasker Monitor v1', which the Live Run Monitor installs, was listed as safe to delete.  Every
+    module-level name of a Task starting 'MapTasker ' in the device package has to be one the list knows.
+    """
+    import importlib
+    import pkgutil
+
+    from maptasker.src import device
+
+    named: dict[str, str] = {}
+    for module_info in pkgutil.iter_modules(device.__path__):
+        module = importlib.import_module(f"{device.__name__}.{module_info.name}")
+        for attribute, value in vars(module).items():
+            # Not a private name: deviceinv's _HELPER_TASK_BULK is the Task a switch backs out to, left out on purpose.
+            if (
+                attribute.isupper()
+                and not attribute.startswith("_")
+                and isinstance(value, str)
+                and value.startswith(devicehelpers.HELPER_TASK_PREFIX)
+                and value != devicehelpers.HELPER_TASK_PREFIX
+            ):
+                named[value] = f"{module_info.name}.{attribute}"
+
+    unknown = {
+        name: where
+        for name, where in named.items()
+        if name not in devicehelpers.current_helper_task_names(state=PrimeItems)
+    }
+    assert not unknown
+
+
+def test_the_monitor_and_path_check_helpers_are_in_use_not_left_over() -> None:
+    current, stale = devicehelpers.classify_helper_tasks(
+        ["MapTasker Monitor v1", "MapTasker Check Paths v1", "MapTasker Open Profile v0"], state=PrimeItems
+    )
+
+    assert current == ["MapTasker Check Paths v1", "MapTasker Monitor v1"]
+    assert stale == ["MapTasker Open Profile v0"]

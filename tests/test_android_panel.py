@@ -245,10 +245,13 @@ async def test_the_helper_tasks_the_phone_holds_are_listed_stale_and_current(pho
     async with open_page(_panel(window)) as user:
         _fill(user, phone, "")
         await click(user, "List Helper Tasks")
-        await settled(lambda: "MapTasker List Files v0" in _texts(user))  # listed by a worker thread
+        await settled(
+            lambda: any(text.startswith("MapTasker List Files v0") for text in _texts(user))
+        )  # a worker thread
         shown = _texts(user)
 
-    assert "MapTasker List Files v0" in shown
+    # This phone has made no backup of its own, so which Project holds the leftover is not known, and it says so.
+    assert "MapTasker List Files v0  (Project not known: not in the last backup Tasker made)" in shown
     assert devicefiles.FILE_LIST_TASK_NAME in shown
     assert "My Own Task" not in shown, "the user's own Tasks are none of its business"
 

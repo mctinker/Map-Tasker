@@ -175,7 +175,23 @@ def build_health_check_dialog(
     dialog.open()
 
 
-def build_helper_tasks_dialog(stale: list[str], current: list[str], device: str) -> None:
+def _where_it_is(name: str, projects: dict[str, list[str]]) -> str:
+    """Which Project a Task is in, for the list beside its name: "", or "(Project 'X')" and the like."""
+    if name not in projects:
+        return f"({translate_string('Project not known: not in the last backup Tasker made')})"
+    held_by = projects[name]
+    if not held_by:
+        return f"({translate_string('in no Project')})"
+    label = translate_string("Projects") if len(held_by) > 1 else translate_string("Project")
+    return f"({label} {', '.join(repr(project) for project in held_by)})"
+
+
+def build_helper_tasks_dialog(
+    stale: list[str],
+    current: list[str],
+    device: str,
+    projects: dict[str, list[str]] | None = None,
+) -> None:
     """Shows which of this program's own helper Tasks are dead on the Android device.
 
     A LIST, NOT A BUTTON, and that is the whole design: nothing here can delete them.  The
@@ -194,6 +210,10 @@ def build_helper_tasks_dialog(stale: list[str], current: list[str], device: str)
     The current ones are shown too, and not as a footnote: this dialog is read next to
     Tasker's own Task list, and 'delete everything starting with MapTasker' is exactly the
     conclusion it must not invite.
+
+    `projects` says which Project each Task is in on the device (see devicehelpers.projects_of_helper_tasks), so the
+    one to delete can be found in Tasker without opening each Project.  None when it was not asked, and then the
+    names stand alone.
     """
     with ui.dialog().props("persistent") as dialog, ui.card().classes("min-w-[420px] max-w-[680px] w-full p-6"):
         ui.label(translate_string("MapTasker Helper Tasks")).classes("text-lg font-bold text-blue-600")
@@ -205,7 +225,9 @@ def build_helper_tasks_dialog(stale: list[str], current: list[str], device: str)
             ).classes("mt-3 font-bold text-orange-600")
             with ui.column().classes("gap-0 mt-1"):
                 for name in stale:
-                    ui.label(name).classes("font-mono text-sm break-all")
+                    ui.label(f"{name}  {_where_it_is(name, projects)}" if projects is not None else name).classes(
+                        "font-mono text-sm break-all",
+                    )
             ui.label(
                 translate_string(
                     "Delete them from Tasker's Tasks tab -- long-press one, then Delete.  Nothing here can "

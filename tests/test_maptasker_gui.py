@@ -3052,8 +3052,11 @@ async def test_each_kind_still_asks_when_the_device_cannot_be_read(
 # ==========================================
 
 
-def _patch_helper_task_listing(monkeypatch: pytest.MonkeyPatch, result) -> dict:
-    """Point the handler at fakes and record the dialog it opens."""
+def _patch_helper_task_listing(
+    monkeypatch: pytest.MonkeyPatch, result, projects: dict[str, list[str]] | None = None
+) -> dict:
+    """Point the handler at fakes and record the dialog it opens.  `projects` is what the device says of each Task."""
+    from maptasker.src.device import devicehelpers
     from maptasker.src.gui import userintr
 
     calls: dict = {"io_bound": [], "notify": [], "dialog": [], "pending": []}
@@ -3062,6 +3065,8 @@ def _patch_helper_task_listing(monkeypatch: pytest.MonkeyPatch, result) -> dict:
         calls["io_bound"].append((func, args, kwargs))
         if isinstance(result, BaseException):
             raise result
+        if func is devicehelpers.projects_of_helper_tasks:
+            return projects or {}
         return result
 
     class _FakePending:
@@ -3085,7 +3090,7 @@ def _patch_helper_task_listing(monkeypatch: pytest.MonkeyPatch, result) -> dict:
     monkeypatch.setattr(
         userintr_android,
         "build_helper_tasks_dialog",
-        lambda stale, current, device: calls["dialog"].append((stale, current, device)),
+        lambda stale, current, device, projects=None: calls["dialog"].append((stale, current, device, projects)),
     )
     monkeypatch.setattr(
         userintr.ui,
@@ -3117,9 +3122,40 @@ async def test_the_helper_task_listing_reports_what_the_device_has(monkeypatch: 
 
     assert calls["io_bound"][0][0] is devicehelpers.stale_helper_tasks_on_device
     assert calls["io_bound"][0][1] == ("192.168.0.210", "1821")
-    assert calls["dialog"] == [(["MapTasker Open Profile v1"], ["MapTasker Open Profile v4"], "192.168.0.210:1821")]
+    assert calls["dialog"] == [(["MapTasker Open Profile v1"], ["MapTasker Open Profile v4"], "192.168.0.210:1821", {})]
     # The connection is remembered, the way every other successful Android call remembers it.
     assert event_handler.gui.android_ipaddr == "192.168.0.210"
+
+
+@pytest.mark.asyncio
+async def test_the_helper_task_listing_asks_which_project_each_leftover_is_in(
+    monkeypatch: pytest.MonkeyPatch, event_handler
+):
+    from maptasker.src.device import devicehelpers
+
+    where = {"MapTasker Open Profile v1": ["Old Stuff"]}
+    calls = _patch_helper_task_listing(
+        monkeypatch, (0, "", ["MapTasker Open Profile v1"], ["MapTasker Open Profile v4"]), where
+    )
+    _android_panel(event_handler)
+
+    await event_handler.android.list_helper_tasks_event()
+
+    asked = [call for call in calls["io_bound"] if call[0] is devicehelpers.projects_of_helper_tasks]
+    assert [call[1] for call in asked] == [("192.168.0.210", "1821", ["MapTasker Open Profile v1"])]
+    assert calls["dialog"][0][3] == where
+
+
+@pytest.mark.asyncio
+async def test_with_nothing_left_over_no_project_is_asked_about(monkeypatch: pytest.MonkeyPatch, event_handler):
+    from maptasker.src.device import devicehelpers
+
+    calls = _patch_helper_task_listing(monkeypatch, (0, "", [], ["MapTasker Open Profile v4"]))
+    _android_panel(event_handler)
+
+    await event_handler.android.list_helper_tasks_event()
+
+    assert not [call for call in calls["io_bound"] if call[0] is devicehelpers.projects_of_helper_tasks]
 
 
 @pytest.mark.asyncio

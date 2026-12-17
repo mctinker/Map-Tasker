@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file!
 
 ### Changed
 
+- Changed: List Helper Tasks now names the Project each left-over helper Task is in, read from Tasker's own backup on the phone, so the Task is easy to find before deleting it. If Tasker's last backup does not have the Task, it says the Project is not known instead of guessing.
 - Changed: In Notes & Tags, a line just above the buttons now says why Show In Map is greyed out, such as no note ticked, several ticked, or the note's Task, Profile or Project not being in the loaded configuration.
 - Changed: The 'Report Issue' and 'Copy Diagnostics' buttons have moved from the settings sidebar to the Assistance tab, next to the other help buttons.
 - Changed:
@@ -24,6 +25,7 @@ All notable changes to this project will be documented in this file!
 
 ### Fixed
 
+- Fixed: List Helper Tasks no longer reports 'MapTasker Monitor v1' and 'MapTasker Check Paths v1' as left over from an earlier version, since the Live Run Monitor and the resource check use them. They are now listed as in use, and included in the 'MapTasker' Project of helper Tasks.
 - Fixed: Missing Resources no longer reports a file as missing when an earlier action in the same Task creates it, such as a Write File followed by a Move of that file. Those references are listed as not checked, with the reason.
 - Fixed: The New-Phone Checklist now checks plugins and apps against the phone address you have set now, rather than the one an app list was fetched from last, and shows the current address and the ones set before it, with a line saying what ticking, Only what is left and Clear ticks do. If no app list has been fetched from the current phone, it says so instead of quietly using an old one.
 - Fixed: Pressing 'Get XML from Android Device' again after choosing a file from 'List XML Files' now shows the Android details again, instead of doing nothing. 'Click Here to Set XML Details' also fetches the file you typed rather than listing the device's files again once you have used List XML Files, and keeps a "please stand by" message up while a slow phone answers.

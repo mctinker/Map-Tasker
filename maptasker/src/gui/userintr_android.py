@@ -367,6 +367,11 @@ class AndroidEventHandlers(HandlerGroup):
             listed = await run.io_bound(
                 devicehelpers.stale_helper_tasks_on_device, ip_address, ip_port, state=self.state
             )
+            projects: dict[str, list[str]] | None = None
+            if listed[0] == 0 and listed[2]:
+                projects = await run.io_bound(
+                    devicehelpers.projects_of_helper_tasks, ip_address, ip_port, listed[2], state=self.state
+                )
         finally:
             if not getattr(pending, "is_deleted", False):
                 with suppress_logged("Dismissing the pending notice"):
@@ -380,7 +385,7 @@ class AndroidEventHandlers(HandlerGroup):
         self.gui.android_ipaddr = ip_address
         self.gui.android_port = ip_port
 
-        build_helper_tasks_dialog(stale, current, f"{ip_address}:{ip_port}")
+        build_helper_tasks_dialog(stale, current, f"{ip_address}:{ip_port}", projects)
 
     async def install_server_event(self) -> None:
         """Have Tasker open the 'Http Server Example' share on the device, and report when the project turns up.

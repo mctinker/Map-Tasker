@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from maptasker.src.core import maputil2
 from maptasker.src.core.sysconst import logger
-from maptasker.src.device import devicewidgets
+from maptasker.src.device import devicemonitor, deviceresource, devicewidgets
 from maptasker.src.device.devicecheck import ID_CHECK_TASK_NAME, build_id_check_task, objects_in, parse_tasker_xml
 from maptasker.src.device.devicefiles import FILE_LIST_TASK_NAME, build_file_list_task
 from maptasker.src.device.deviceinv import HELPER_TASK_NAME, build_helper_task
@@ -78,6 +78,8 @@ def current_helper_builders(state: RunState) -> dict[str, Callable[[], EditableT
                 HELPER_TASK_NAME: build_helper_task,
                 devicewidgets.HELPER_TASK_NAME: devicewidgets.build_helper_task,
                 RUN_TASK_HELPER_NAME: build_run_task_helper,
+                devicemonitor.MONITOR_TASK_NAME: devicemonitor.build_monitor_task,
+                deviceresource.CHECK_TASK_NAME: deviceresource.build_check_task,
             }.items()
         },
     )
@@ -124,6 +126,50 @@ def stale_helper_tasks_on_device(
         return return_code, message, [], []
     current, stale = classify_helper_tasks(names, state=state)
     return 0, "", stale, current
+
+
+def projects_owning(root: Element | None, names: Iterable[str]) -> dict[str, list[str]]:
+    """{Task name: the Projects it is in} for each of these names that the TaskerData document has.
+
+    A Task is in the Projects whose <tids> list its id.  An empty list means the document has the Task and no Project
+    holds it, which Tasker shows under Base.  A name the document does not have is left out of the answer, which is not
+    the same as "in no Project": nothing is known of it.
+    """
+    wanted = set(names)
+    if root is None or not wanted:
+        return {}
+    ids: dict[str, list[str]] = {}
+    for kind, object_id, name in objects_in(root):
+        if kind == "Task" and name in wanted:
+            ids.setdefault(name, []).append(object_id)
+    members: dict[str, set[str]] = {}
+    for project in root.findall("Project"):
+        project_name = (project.findtext("name") or "").strip()
+        members[project_name] = {item.strip() for item in (project.findtext("tids") or "").split(",") if item.strip()}
+    return {
+        name: sorted({project for project, held in members.items() if held & set(task_ids)})
+        for name, task_ids in ids.items()
+    }
+
+
+def projects_of_helper_tasks(
+    ip_address: str, ip_port: str, names: Iterable[str], state: RunState
+) -> dict[str, list[str]]:
+    """{Task name: the Projects it is in on the device}, as far as it can be told; a name it cannot place is left out.
+
+    The device's Task list names the Tasks and nothing else, so this reads Tasker's own automatic backup, which says
+    which Project holds each, through the plain 'file' route: no Task is run to ask.  That backup is only as new as
+    Tasker's last one, so a Task made since is left out, and the loaded configuration is asked about what is left.
+    """
+    wanted = list(names)
+    found: dict[str, list[str]] = {}
+    exists, device_xml = maputil2.read_android_file(ip_address, ip_port, _TASKER_AUTO_BACKUP_PATH)
+    if exists:
+        found = projects_owning(parse_tasker_xml(device_xml), wanted)
+    unplaced = [name for name in wanted if name not in found]
+    if unplaced and state.backup_loaded:
+        found.update(projects_owning(state.xml_root, unplaced))
+    return found
 
 
 # --- Every helper in one Project, so one delete in Tasker removes them all ------------------

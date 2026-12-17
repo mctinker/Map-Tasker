@@ -200,6 +200,27 @@ async def test_stale_helpers_are_named_and_the_current_ones_marked_as_in_use() -
 
 
 @pytest.mark.asyncio
+async def test_each_leftover_says_which_project_it_is_in() -> None:
+    where = {"Old v1": ["Old Stuff"], "Old v2": ["Old Stuff", "Spare"], "Old v3": [], "Old v4": ["Home"]}
+    async with open_page(
+        lambda: guiwins_dialogs.build_helper_tasks_dialog(["Old v1", "Old v2", "Old v3", "Old v5"], [], "Pixel", where)
+    ) as user:
+        labels = label_texts(user)
+
+        assert "Old v1  (Project 'Old Stuff')" in labels
+        assert "Old v2  (Projects 'Old Stuff', 'Spare')" in labels
+        assert "Old v3  (in no Project)" in labels
+        assert "Old v5  (Project not known: not in the last backup Tasker made)" in labels
+        assert not any("Old v4" in text for text in labels), "only the leftovers are listed"
+
+
+@pytest.mark.asyncio
+async def test_without_the_projects_the_names_stand_alone() -> None:
+    async with open_page(lambda: guiwins_dialogs.build_helper_tasks_dialog(["Old v1"], [], "Pixel")) as user:
+        assert "Old v1" in label_texts(user)
+
+
+@pytest.mark.asyncio
 async def test_with_nothing_stale_it_says_nothing_is_left_over() -> None:
     async with open_page(lambda: guiwins_dialogs.build_helper_tasks_dialog([], [], "Pixel")) as user:
         assert "Nothing left over -- every MapTasker Task on the device is in use." in label_texts(user)
