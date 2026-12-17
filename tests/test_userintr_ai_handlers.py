@@ -67,6 +67,8 @@ def seen(monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
     monkeypatch.setattr(userintr_ai, "ui", MagicMock())
     userintr_ai.ui.notify = lambda message, **kw: record.notified.append((message, kw.get("type")))
     monkeypatch.setattr(userintr_ai, "get_api_key", lambda state: "key")
+    # Whether the AI libraries are installed where the tests run is not what these tests are about.
+    monkeypatch.setattr(userintr_ai, "import_optional", lambda pypi_name, import_path: object())
     monkeypatch.setattr(
         userintr_ai, "set_ai_key", lambda gui, model: record.key_set.append(model) or record.set_ai_key_result
     )
@@ -377,6 +379,69 @@ async def test_analyze_without_a_key_for_the_model_says_so(seen: SimpleNamespace
 
     assert "The API Key is not set for model gpt-5" in _said(window)[0][0]
     assert seen.built == []
+
+
+def _library_absent(monkeypatch: pytest.MonkeyPatch, name: str) -> None:
+    """The real import path, with `name` not installed."""
+    from maptasker.src.core import maputil3
+
+    def refuse(import_path: str) -> object:
+        raise ModuleNotFoundError(f"No module named '{import_path}'", name=name)
+
+    monkeypatch.setattr(maputil3.importlib, "import_module", refuse)
+    monkeypatch.setattr(userintr_ai, "import_optional", maputil3.import_optional)
+    maputil3._reported_missing.clear()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("ai_name", "model", "package"),
+    [
+        ("OpenAI", "gpt-5", "openai"),
+        ("Anthropic", "claude-opus-5-5", "anthropic"),
+        ("Gemini", "gemini-3.5-flash", "google"),
+        ("LLAMA", "llama3.2", "ollama"),
+    ],
+)
+async def test_analysis_without_its_library_says_so_in_an_alert_and_goes_no_further(
+    seen: SimpleNamespace,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    ai_name: str,
+    model: str,
+    package: str,
+) -> None:
+    _library_absent(monkeypatch, package)
+    window = _analyze_window(ai_name=ai_name, ai_model=model)
+
+    await _handlers(window).ai.ai_analyze_event()
+
+    [(message, kind)] = [(m, k) for m, k in seen.notified if "not installed" in m]
+    assert message.startswith("MapTasker: the '") and 'pip install "maptasker[ai]"' in message
+    assert kind == "negative"
+    assert message in capsys.readouterr().err, "the terminal still gets it"
+    assert seen.built == [] and seen.analysed == [] and seen.key_set == []
+
+
+@pytest.mark.asyncio
+async def test_the_alert_comes_every_time_though_the_terminal_message_comes_once(
+    seen: SimpleNamespace, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _library_absent(monkeypatch, "openai")
+
+    for _ in range(2):
+        await _handlers(_analyze_window()).ai.ai_analyze_event()
+
+    assert len([m for m, _ in seen.notified if "not installed" in m]) == 2
+    assert capsys.readouterr().err.count("package is not installed") == 1
+
+
+@pytest.mark.asyncio
+async def test_a_library_that_is_there_raises_no_alert(seen: SimpleNamespace) -> None:
+    await _handlers(_analyze_window()).ai.ai_analyze_event()
+
+    assert not [m for m, _ in seen.notified if "not installed" in m]
+    assert seen.analysed
 
 
 @pytest.mark.asyncio

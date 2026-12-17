@@ -28,6 +28,36 @@ AiClient: TypeAlias = Any
 _reported_missing: set[str] = set()
 
 
+# The library each AI service is asked through: service name -> (the name it is installed under, the module to import).
+AI_LIBRARIES: dict[str, tuple[str, str]] = {
+    "OpenAI": ("openai", "openai"),
+    "Anthropic": ("anthropic", "anthropic"),
+    "Gemini": ("google-genai", "google.genai"),
+    "LLAMA": ("ollama", "ollama"),
+}
+
+
+def try_import(pypi_name: str, import_path: str) -> tuple[ModuleType | None, str, bool]:
+    """Import a library from the "ai" extra: (the module, "", False), or (None, what to tell the user, is it absent).
+
+    Says nothing itself, so a caller that has somewhere better to say it -- the window, which can show an alert --
+    can use the words without the terminal also being written to.  The third value is whether the library is simply
+    not installed, as opposed to installed and failing inside its own imports.
+    """
+    try:
+        return importlib.import_module(import_path), "", False
+    except ImportError as e:
+        # A library that is installed but fails inside its own imports is not "missing"; say
+        # what actually went wrong rather than sending the user off to install it again.
+        if getattr(e, "name", None) not in {import_path, import_path.split(".", maxsplit=1)[0]}:
+            return None, f"MapTasker: the '{pypi_name}' package could not be loaded: {e}", False
+        message = (
+            f"MapTasker: the '{pypi_name}' package is not installed.  "
+            f"Install the AI libraries with: {AI_EXTRA_INSTALL_COMMAND}"
+        )
+        return None, message, True
+
+
 def import_optional(pypi_name: str, import_path: str) -> ModuleType | None:
     """
     Import a library from the "ai" extra, or say how to get it.
@@ -42,18 +72,12 @@ def import_optional(pypi_name: str, import_path: str) -> ModuleType | None:
     Returns:
         ModuleType | None: the imported module, or None if the library is not installed.
     """
-    try:
-        return importlib.import_module(import_path)
-    except ImportError as e:
-        # A library that is installed but fails inside its own imports is not "missing"; say
-        # what actually went wrong rather than sending the user off to install it again.
-        if getattr(e, "name", None) not in {import_path, import_path.split(".", maxsplit=1)[0]}:
-            console.error(f"MapTasker: the '{pypi_name}' package could not be loaded: {e}")
-            return None
-        if pypi_name not in _reported_missing:
-            _reported_missing.add(pypi_name)
-            console.error(
-                f"MapTasker: the '{pypi_name}' package is not installed.  "
-                f"Install the AI libraries with: {AI_EXTRA_INSTALL_COMMAND}",
-            )
-        return None
+    module, message, absent = try_import(pypi_name, import_path)
+    if module is not None:
+        return module
+    if not absent:
+        console.error(message)
+    elif pypi_name not in _reported_missing:
+        _reported_missing.add(pypi_name)
+        console.error(message)
+    return None

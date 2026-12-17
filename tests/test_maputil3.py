@@ -72,3 +72,19 @@ def test_a_library_that_fails_inside_its_own_imports_is_not_called_missing(
     message = capsys.readouterr().err
     assert "could not be loaded" in message
     assert maputil3.AI_EXTRA_INSTALL_COMMAND not in message
+
+
+def test_try_import_gives_the_words_without_saying_them(capsys: pytest.CaptureFixture[str]) -> None:
+    module, message, absent = maputil3.try_import("no-such-pkg", "no_such_pkg_xyz")
+
+    assert module is None and absent
+    assert "the 'no-such-pkg' package is not installed" in message
+    assert 'pip install "maptasker[ai]"' in message
+    assert capsys.readouterr().err == "", "it says nothing itself"
+
+
+def test_try_import_of_a_library_that_is_there_gives_the_module() -> None:
+    module, message, absent = maputil3.try_import("json", "json")
+
+    assert module is not None
+    assert (message, absent) == ("", False)

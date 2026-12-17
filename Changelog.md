@@ -26,6 +26,7 @@ All notable changes to this project will be documented in this file!
 
 ### Fixed
 
+- Fixed: Running AI Analysis without the AI libraries installed now shows an alert saying which package is missing and how to install it, instead of writing that only to the terminal. The analysis stops there rather than running on to fail.
 - Fixed: The Current File line in the main window is now green and bold when a file is first shown at start-up, the same as when you pick a different file. Before, it stayed grey until you chose one.
 - Fixed: List Helper Tasks no longer reports 'MapTasker Monitor v1' and 'MapTasker Check Paths v1' as left over from an earlier version, since the Live Run Monitor and the resource check use them. They are now listed as in use, and included in the 'MapTasker' Project of helper Tasks.
 - Fixed: Missing Resources no longer reports a file as missing when an earlier action in the same Task creates it, such as a Write File followed by a Move of that file. Those references are listed as not checked, with the reason.

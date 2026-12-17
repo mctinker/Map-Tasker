@@ -20,6 +20,7 @@ from maptasker.src.core.config import AI_PROMPT
 from maptasker.src.core.error import record_error
 from maptasker.src.core.getputer import save_restore_args
 from maptasker.src.core.maputil2 import translate_string
+from maptasker.src.core.maputil3 import AI_LIBRARIES, import_optional, try_import
 from maptasker.src.core.mtexcept import MapTaskerError
 from maptasker.src.core.primitem import (
     MAP_OUTPUT_ATTRIBUTES,
@@ -319,6 +320,11 @@ class AIEventHandlers(HandlerGroup):
             gui.display_message_box(translate_string("No model selected."), "Orange")
             return
 
+        # The library the service is asked through.  Said in the window as well as the terminal, each time the
+        # analysis is run: the terminal message is made once, and nobody is watching the terminal anyway.
+        if not self._ai_library_present(gui.ai_name or _ai_name_for_model(gui.ai_model)):
+            return
+
         # Set the AI API key based on the model selected.
         if gui.ai_name != "LLAMA" and not set_ai_key(
             gui,
@@ -338,6 +344,18 @@ class AIEventHandlers(HandlerGroup):
             await self._run_analysis()
         else:
             self._say_no_single_item()
+
+    def _ai_library_present(self, ai_name: str) -> bool:
+        """Whether the library this AI service is asked through is installed; if not, an alert says what to install."""
+        library = AI_LIBRARIES.get(ai_name)
+        if library is None:
+            return True
+        # import_optional writes the terminal message (once); try_import gives the same words for the alert.
+        if import_optional(*library) is not None:
+            return True
+        _module, message, _absent = try_import(*library)
+        ui.notify(message, type="negative", multi_line=True, close_button=True, timeout=0)
+        return False
 
     async def _run_analysis(self) -> None:
         """Build the selected object's Map, have the model analyse it, and show what came back."""

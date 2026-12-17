@@ -345,6 +345,8 @@ def analysis(monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
 
     monkeypatch.setattr(userintr_ai, "ui", MagicMock())
     monkeypatch.setattr(userintr_ai, "set_ai_key", lambda *_: True)
+    # Whether the AI libraries are installed where the tests run is not what these tests are about.
+    monkeypatch.setattr(userintr_ai, "import_optional", lambda pypi_name, import_path: object())
     monkeypatch.setattr(userintr_ai, "gui_settings", lambda _gui: {})
     monkeypatch.setattr(userintr_ai, "save_restore_args", lambda *a, **k: setup.saved.append(a) or ({}, {}))
     monkeypatch.setattr(userintr_ai, "build_analysis_lines", AsyncMock(return_value=True))
