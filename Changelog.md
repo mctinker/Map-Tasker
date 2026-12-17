@@ -23,6 +23,9 @@ All notable changes to this project will be documented in this file!
 
 ### Fixed
 
+- Fixed: Pressing 'Get XML from Android Device' again after choosing a file from 'List XML Files' now shows the Android details again, instead of doing nothing. 'Click Here to Set XML Details' also fetches the file you typed rather than listing the device's files again once you have used List XML Files, and keeps a "please stand by" message up while a slow phone answers.
+- Fixed:
+
 ### Known Issues
 
 * It is unlikely but possible to have a previous MapTasker browser session preventing the startup of MapTasker.  You will get the error: 'ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8080): address already in use'. If

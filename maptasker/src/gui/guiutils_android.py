@@ -71,6 +71,15 @@ def clear_android_buttons(self: "MyGui") -> None:
             # Clear the reference so your object state stays clean
             setattr(self, attr, None)
 
+    # What those widgets sat in is put away too.  Left showing and empty, the panel would count as open to the "Get XML
+    # from Android Device" button, whose next press puts an open panel away -- so the press after a backup was loaded
+    # opened nothing, and only the one after it brought the details back.  Hidden and not cleared: this runs from
+    # inside those widgets' own click handlers, and what they hang from has to be there for the handler to finish
+    # (a notification raised after this needs a parent to belong to).  Whatever opens the panel next clears it first.
+    container = getattr(self, "android_container", None)
+    if container is not None:
+        container.classes(add="hidden")
+
 
 # The heads-up every 'Save To Android' write and 'Import Into Tasker' import puts on
 # screen before it starts talking to the device.

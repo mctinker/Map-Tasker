@@ -319,8 +319,12 @@ class AndroidEventHandlers(HandlerGroup):
 
         # Trigger the fetch execution routing
         if hasattr(the_view.event_handlers.android, "fetch_backup_event"):
-            # --- CRITICAL FIX: Added 'await' here ---
-            await the_view.event_handlers.android.fetch_backup_event()
+            # The flag is for this one fetch.  Left set, the next press of "Click Here to Set XML Details" ignored the
+            # file location typed and listed the device's files again instead.
+            try:
+                await the_view.event_handlers.android.fetch_backup_event()
+            finally:
+                the_view.list_files = False
 
     async def list_helper_tasks_event(self) -> None:
         """Report which of this program's own helper Tasks on the device are dead.
@@ -1477,12 +1481,27 @@ class AndroidEventHandlers(HandlerGroup):
         # Attempt to pull structural backup contents or directory arrays
         # Awaited: listing the device's files installs and runs a helper Task and waits
         # for its answer, which validate_or_filelist_xml hands to run.io_bound.
-        return_code, android_ipaddr, android_port, android_file = await validate_or_filelist_xml(
-            gui,
-            android_ipaddr,
-            android_port,
-            android_file,
+        # The phone can take a while: it may be waiting on someone to tap Tasker's authorization prompt, or be busy with a
+        # large configuration.  The 'Connecting' note above is gone in a second, so without a line of its own that stays
+        # until the answer is in, the button looks as if it did nothing.
+        pending = ui.notification(
+            translate_string("Getting the XML from the Android device.  Please stand by...")
+            + phone_wait_line(android_ipaddr, android_port),
+            type="ongoing",
+            timeout=None,
+            multi_line=True,
         )
+        try:
+            return_code, android_ipaddr, android_port, android_file = await validate_or_filelist_xml(
+                gui,
+                android_ipaddr,
+                android_port,
+                android_file,
+            )
+        finally:
+            if not getattr(pending, "is_deleted", False):
+                with suppress_logged("Dismissing the pending notice"):
+                    pending.dismiss()
 
         # Handle structural anomalies gracefully
         if return_code not in (0, 2):
