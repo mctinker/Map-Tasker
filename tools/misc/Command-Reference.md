@@ -343,11 +343,11 @@ Restore the settings from a previously saved session.
 ### Report Issue
 
 **Type:** Command  
-**Where:** Right Drawer
+**Where:** Main
 
 Open the GitHub Issues page in your browser to report a problem or suggestion to the developer.
 
-**Hover text:** Report any issues and/or suggestions to the developer. This will open a browser window to the GitHub Issues page, and you will need a GitHub account to submit an issue.
+**Hover text:** Report any issues and/or suggestions to the developer. This will open a browser window to the GitHub Issues page, and you will need a GitHub account to submit an issue. Click Copy Diagnostics first to paste your versions and latest errors into the issue.
 
 <a id="cmd-display-views"></a>
 ### Display Views
