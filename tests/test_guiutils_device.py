@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import os
+from datetime import datetime
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 
@@ -18,6 +20,7 @@ from tests.test_fuzz_roundtrip import a_loaded_backup
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+    from pathlib import Path
 
     from maptasker.src.gui.userintr import MyGui
 
@@ -200,6 +203,13 @@ def test_a_backup_that_reads_is_zero(monkeypatch: pytest.MonkeyPatch) -> None:
 # ##################################################################################
 # The current file's label
 # ##################################################################################
+def _a_label() -> SimpleNamespace:
+    """A label that records the classes it was given."""
+    label = SimpleNamespace(text="", style="")
+    label.classes = lambda *_args, replace="", **_kwargs: setattr(label, "style", replace) or label  # type: ignore[attr-defined]
+    return label
+
+
 def _label_window(**attributes: Any) -> SimpleNamespace:
     return SimpleNamespace(state=SimpleNamespace(), **attributes)
 
@@ -212,25 +222,29 @@ def menus(monkeypatch: pytest.MonkeyPatch) -> list[dict]:
 
 
 def test_the_label_already_in_the_toolbar_is_given_the_files_name(menus: list) -> None:
-    label = SimpleNamespace(text="")
+    label = _a_label()
     gui = _label_window(current_file=label)
 
     guiutils.display_current_file(gui, "/home/me/MapTasker/backup.xml")  # type: ignore[arg-type]
 
-    assert label.text == "Current File: backup.xml"
+    assert label.text == "Current File: backup.xml  |  Location: /home/me/MapTasker"
     assert gui.current_file_label is label
     assert menus == [{"get_data": False, "reset_single_names": False}]
 
 
 def test_no_file_is_said_in_words(menus: list) -> None:
-    label = SimpleNamespace(text="")
+    label = _a_label()
 
     guiutils.display_current_file(_label_window(current_file_label=label), "")  # type: ignore[arg-type]
 
     assert label.text == "No file loaded"
 
 
-def test_with_no_label_yet_one_is_made_in_the_toolbar(monkeypatch: pytest.MonkeyPatch, menus: list) -> None:
+def test_with_no_label_yet_one_is_made_in_the_toolbar(
+    monkeypatch: pytest.MonkeyPatch, menus: list, tmp_path: Path
+) -> None:
+    monkeypatch.chdir(tmp_path)
+
     class Toolbar:
         entered = 0
 
@@ -254,7 +268,10 @@ def test_with_no_label_yet_one_is_made_in_the_toolbar(monkeypatch: pytest.Monkey
     assert gui.current_file == "label:Current File: backup.xml"
 
 
-def test_before_the_screen_exists_a_label_is_made_anyway(monkeypatch: pytest.MonkeyPatch, menus: list) -> None:
+def test_before_the_screen_exists_a_label_is_made_anyway(
+    monkeypatch: pytest.MonkeyPatch, menus: list, tmp_path: Path
+) -> None:
+    monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(guiutils.ui, "label", lambda text: SimpleNamespace(classes=lambda *_a, **_k: f"loose:{text}"))
     gui = _label_window()
 
@@ -276,3 +293,82 @@ def test_a_projects_profiles_list_their_tasks_and_the_tasks_in_no_profile_follow
     assert [row["name"] for row in rows] == ["Profile: Morning Reminder", "No Profile"]
     assert rows[0]["children"][0].startswith("Task: Remind Me"), "the Profile's Entry Task"
     assert rows[1]["children"] == ["Remind Me", "Open Reminder List", "Show Chosen Tab"], "the Tasks in no Profile"
+
+
+def test_a_file_that_is_there_shows_its_folder_and_the_date_it_was_last_changed(menus: list, tmp_path: Path) -> None:
+    backup = tmp_path / "backup.xml"
+    backup.write_text("<TaskerData/>")
+    stamp = datetime(2026, 12, 11, 14, 32).astimezone().timestamp()
+    os.utime(backup, (stamp, stamp))
+    label = _a_label()
+
+    guiutils.display_current_file(_label_window(current_file=label), str(backup))  # type: ignore[arg-type]
+
+    assert label.text == f"Current File: backup.xml  |  Location: {tmp_path}  |  Modified: 2026-12-11 14:32"
+
+
+def test_a_bare_name_is_taken_to_be_in_the_folder_the_program_runs_from(
+    monkeypatch: pytest.MonkeyPatch, menus: list, tmp_path: Path
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "backup.xml").write_text("<TaskerData/>")
+    label = _a_label()
+
+    guiutils.display_current_file(_label_window(current_file=label), "backup.xml")  # type: ignore[arg-type]
+
+    assert label.text.startswith(f"Current File: backup.xml  |  Location: {tmp_path.resolve()}  |  Modified: ")
+
+
+def test_a_bare_name_that_is_not_found_claims_no_folder_and_no_date(
+    monkeypatch: pytest.MonkeyPatch, menus: list, tmp_path: Path
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    label = _a_label()
+
+    guiutils.display_current_file(_label_window(current_file=label), "gone.xml")  # type: ignore[arg-type]
+
+    assert label.text == "Current File: gone.xml"
+
+
+def test_the_date_is_the_file_s_now_not_the_one_it_had_when_loaded(menus: list, tmp_path: Path) -> None:
+    backup = tmp_path / "backup.xml"
+    backup.write_text("<TaskerData/>")
+    first = datetime(2026, 1, 2, 3, 4).astimezone().timestamp()
+    later = datetime(2026, 12, 11, 14, 32).astimezone().timestamp()
+    os.utime(backup, (first, first))
+    assert "Modified: 2026-01-02 03:04" in guiutils.file_details_text(str(backup))
+
+    os.utime(backup, (later, later))
+
+    assert "Modified: 2026-12-11 14:32" in guiutils.file_details_text(str(backup))
+
+
+def test_no_file_has_no_details() -> None:
+    assert guiutils.file_details_text("") == ""
+
+
+def test_a_file_is_shown_green_and_bold_whether_just_picked_or_put_back_from_the_settings(menus: list) -> None:
+    label = _a_label()
+    label.style = "text-gray-500 italic"  # as the label is first built
+
+    guiutils.display_current_file(_label_window(current_file=label), "/home/me/backup.xml")  # type: ignore[arg-type]
+
+    assert label.style == guiutils.CURRENT_FILE_STYLE == "text-green-600 font-bold"
+
+
+def test_nothing_loaded_is_grey_and_italic_again(menus: list) -> None:
+    label = _a_label()
+    label.style = guiutils.CURRENT_FILE_STYLE
+
+    guiutils.display_current_file(_label_window(current_file=label), "")  # type: ignore[arg-type]
+
+    assert label.style == guiutils.NO_FILE_STYLE == "text-gray-500 italic"
+
+
+def test_a_failed_load_that_names_none_is_not_shown_as_a_file(menus: list) -> None:
+    label = _a_label()
+    label.style = guiutils.CURRENT_FILE_STYLE
+
+    guiutils.display_current_file(_label_window(current_file=label), guiutils.translate_string("None"))  # type: ignore[arg-type]
+
+    assert label.style == guiutils.NO_FILE_STYLE

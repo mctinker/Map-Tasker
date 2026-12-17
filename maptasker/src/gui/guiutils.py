@@ -389,6 +389,32 @@ def display_selected_object_labels(self: "MyGui") -> None:
 # ==========================================
 # 4. PURE LOGIC FUNCTIONS (Unchanged)
 # ==========================================
+# How the main window's Current File label looks with a file in it, and with none.
+CURRENT_FILE_STYLE = "text-green-600 font-bold"
+NO_FILE_STYLE = "text-gray-500 italic"
+
+
+def file_details_text(file_name: str) -> str:
+    """Where a file is and when it was last changed, as the toolbar shows them beside its name: "" if neither is known.
+
+    The folder is the one the file is in, from the path it was given or, for a bare name, the folder the program is
+    running from -- which is where a bare name is opened from.  The date is the file's own, so a backup that has been
+    replaced on disk since it was loaded shows the date it has now.  Neither is made up for a file that is not there:
+    one that was given with a folder still says which, and a bare name that is not found says nothing.
+    """
+    if not file_name:
+        return ""
+    folder = os.path.dirname(file_name)
+    exists = os.path.isfile(file_name)
+    if not folder and not exists:
+        return ""
+    pieces = [f"{translate_string('Location')}: {os.path.dirname(os.path.abspath(file_name))}"]
+    if exists:
+        modified = clock.from_timestamp(os.path.getmtime(file_name))
+        pieces.append(f"{translate_string('Modified')}: {modified:%Y-%m-%d %H:%M}")
+    return "  |  ".join(pieces)
+
+
 def display_current_file(self: "MyGui", file_name: str) -> None:
     """
     A function to display the current file as a label in the GUI toolbar row.
@@ -400,13 +426,21 @@ def display_current_file(self: "MyGui", file_name: str) -> None:
     text = "Current File"
     text = self.state._(text) if hasattr(self.state, "_") else text
     full_display_text = f"{text}: {clean_file_name}"
+    if details := file_details_text(file_name):
+        full_display_text = f"{full_display_text}  |  {details}"
 
     # Nothing loaded: say so, the way the label reads when it is first built (see
     # initialize_screen), instead of a "Current File:" with nothing after it.  Reached
     # whenever settings carrying no file are put into force -- a first run, or the rebuild
     # that follows "Reset Options".
+    has_file = bool(clean_file_name) and file_name != translate_string("None")
     if not clean_file_name:
         full_display_text = translate_string("No file loaded")
+
+    # A file is shown the way use_local_file shows one the user has just picked -- green and bold -- so it reads the
+    # same whether it was picked just now or put back from the saved settings.  Nothing loaded stays grey and italic,
+    # the way the label is first built.
+    style = CURRENT_FILE_STYLE if has_file else NO_FILE_STYLE
 
     # 3. NICEGUI TARGET FIX:
     # Check both potential property names to maintain alignment with initialize_screen
@@ -415,6 +449,7 @@ def display_current_file(self: "MyGui", file_name: str) -> None:
     if label_widget:
         # If the label already exists in the toolbar, simply alter its reactive text property!
         label_widget.text = full_display_text
+        label_widget.classes(replace=style)
         # Ensure both variable names reference the exact same widget on the instance
         self.current_file = label_widget
         self.current_file_label = label_widget
@@ -423,11 +458,11 @@ def display_current_file(self: "MyGui", file_name: str) -> None:
         toolbar = getattr(self, "gui_view_toolbar", None)
         if toolbar:
             with toolbar:
-                self.current_file_label = ui.label(full_display_text).classes("text-gray-500 italic ml-4")
+                self.current_file_label = ui.label(full_display_text).classes(f"{style} ml-4")
                 self.current_file = self.current_file_label
         else:
             # Absolute fallback if called before screen layout renders
-            self.current_file_label = ui.label(full_display_text).classes("ml-4 text-left")
+            self.current_file_label = ui.label(full_display_text).classes(f"{style} ml-4 text-left")
             self.current_file = self.current_file_label
 
     # 4. Update other UI elements

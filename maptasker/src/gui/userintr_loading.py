@@ -28,6 +28,7 @@ from maptasker.src.core.sysconst import ALL_OBJECTS_MESSAGE
 from maptasker.src.gui.getfile import LocalFilePicker
 from maptasker.src.gui.guistate import remember_setting
 from maptasker.src.gui.guiutils import (
+    CURRENT_FILE_STYLE,
     clear_single_item_names,
     clear_single_item_view_names,
     display_analyze_button,
@@ -343,7 +344,7 @@ class LoadingEventHandlers(HandlerGroup):
 
         # Update the UI to reflect the saved variable
         gui.current_file.text = f"Saved Variable: {AppState.selected_file_path}"
-        gui.current_file.classes(replace="text-green-600 font-bold")
+        gui.current_file.classes(replace=CURRENT_FILE_STYLE)
         ui.notify(translate_string("File path saved successfully!"), type="positive")
 
         # Let everyone knmow which file we are working with

@@ -12,7 +12,7 @@ from nicegui import ui
 from maptasker.src.core.maputil2 import translate_string
 from maptasker.src.core.sysconst import NOTIFY_TIMEOUT_DEFAULT, logger
 from maptasker.src.gui import webassets
-from maptasker.src.gui.guiutils import add_logo, user_home_text
+from maptasker.src.gui.guiutils import NO_FILE_STYLE, add_logo, user_home_text
 from maptasker.src.gui.guiwins import (
     PREBUILD_POLL_SECONDS,
     STARTUP_DARK_MODE,
@@ -1190,7 +1190,7 @@ def _create_main_body(self: MyGui) -> None:
     """The middle of the window: the four tabs, the view underneath them, and the colour picker."""
     with ui.column().classes("p-6 w-full max-w-full mx-auto") as self.gui_main_column:
         with ui.row().classes("gap-4 mb-6 w-full items-center") as self.gui_view_toolbar:
-            self.current_file = ui.label(translate_string("No file loaded")).classes("text-gray-500 italic")
+            self.current_file = ui.label(translate_string("No file loaded")).classes(NO_FILE_STYLE)
             # Where MapTasker keeps its own files (userhome), on the same line as the file and the font, in the same
             # type, and at the right end of it for the user who wants to find, back up or move them.  The font label
             # is added to this row later (see _update_font_labels), which moves this one back to the end.
