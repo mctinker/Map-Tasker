@@ -141,6 +141,10 @@ def _load(xml_text: str) -> None:
     PrimeItems.tasker_root_elements = tables
 
 
+# The same loader under a name other test files may import without reaching for a private one.
+load = _load
+
+
 @pytest.fixture(autouse=True)
 def _configuration(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """The fixture loaded, and a result store of the test's own -- never the MapTasker_Resources.json of whoever runs this."""

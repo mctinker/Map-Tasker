@@ -12,7 +12,7 @@ import pytest
 from maptasker.src.analysis import resrefs
 from maptasker.src.core.primitem import PrimeItems
 
-from tests.test_resrefs import _load
+from tests.test_resrefs import load
 
 
 def _action(number: int, code: str, *arguments: tuple[int, str]) -> str:
@@ -22,7 +22,7 @@ def _action(number: int, code: str, *arguments: tuple[int, str]) -> str:
 
 def _task(*actions: str) -> None:
     joined = "".join(actions)
-    _load(
+    load(
         '<TaskerData sr="" dvi="1" tv="6.3.13"><Project sr="proj0" ve="2"><name>Home</name><tids>20</tids></Project>'
         f'<Task sr="task20"><id>20</id><nme>Log</nme>{joined}</Task></TaskerData>'
     )
@@ -70,7 +70,7 @@ def test_a_file_nothing_in_the_task_makes_is_still_asked_about() -> None:
 
 
 def test_a_file_made_by_another_task_is_still_asked_about() -> None:
-    _load(
+    load(
         '<TaskerData sr="" dvi="1" tv="6.3.13"><Project sr="proj0" ve="2"><name>Home</name><tids>20,21</tids></Project>'
         f'<Task sr="task20"><id>20</id><nme>Writer</nme>{_action(1, "410", (0, "Tasker/locations.txt"))}</Task>'
         f'<Task sr="task21"><id>21</id><nme>Reader</nme>{_action(1, "417", (0, "Tasker/locations.txt"))}</Task></TaskerData>'
