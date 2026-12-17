@@ -232,7 +232,8 @@ def _raise_os_error(*_args: object) -> None:
 def test_the_file_is_indented_json_in_a_folder_only_its_owner_can_enter(key_file: Path) -> None:
     apikeys._write_key_file(key_file, _no_keys(openai_key="sk-é"))
 
-    assert key_file.read_bytes() == json.dumps(_no_keys(openai_key="sk-é"), indent=2).encode()
+    # Written in text mode, so Windows ends its lines with CRLF; what is checked is the indentation and the content.
+    assert key_file.read_bytes().replace(b"\r\n", b"\n") == json.dumps(_no_keys(openai_key="sk-é"), indent=2).encode()
     assert key_file.parent.exists()
     assert key_file.parent.parent.exists()
     if sys.platform != "win32":

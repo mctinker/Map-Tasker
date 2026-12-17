@@ -227,7 +227,8 @@ def test_the_label_already_in_the_toolbar_is_given_the_files_name(menus: list) -
 
     guiutils.display_current_file(gui, "/home/me/MapTasker/backup.xml")  # type: ignore[arg-type]
 
-    assert label.text == "Current File: backup.xml  |  Location: /home/me/MapTasker"
+    folder = os.path.dirname(os.path.abspath("/home/me/MapTasker/backup.xml"))  # a drive letter and \\ on Windows
+    assert label.text == f"Current File: backup.xml  |  Location: {folder}"
     assert gui.current_file_label is label
     assert menus == [{"get_data": False, "reset_single_names": False}]
 
