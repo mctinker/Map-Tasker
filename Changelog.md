@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file!
 
 ### Changed
 
+- Changed: In Notes & Tags, a line just above the buttons now says why Show In Map is greyed out, such as no note ticked, several ticked, or the note's Task, Profile or Project not being in the loaded configuration.
 - Changed: The 'Report Issue' and 'Copy Diagnostics' buttons have moved from the settings sidebar to the Assistance tab, next to the other help buttons.
 - Changed:
 

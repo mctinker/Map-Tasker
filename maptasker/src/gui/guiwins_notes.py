@@ -89,6 +89,7 @@ class NotesWindow:
         self.table: ui.table
         self.summary: ui.label
         self.tag_row: ui.row
+        self.why_no_map: ui.label
         self.buttons: dict[str, ui.button] = {}
 
     # ---------------------------------------------------------------- drawing
@@ -119,6 +120,9 @@ class NotesWindow:
             )
             filter_box.bind_value(self.table, "filter")
             self.table.on("rowDblclick", lambda event: self.edit_row(event.args[1]["key"]))
+
+            # Why Show In Map is greyed out, when it is: said where the eye is, just above the buttons.
+            self.why_no_map = ui.label("").classes("text-sm text-orange-700 dark:text-orange-300")
 
             with ui.row().classes("w-full items-center gap-2"):
                 self._action("add", translate_string("Add"), "add", self.add)
@@ -238,7 +242,28 @@ class NotesWindow:
         one = len(notes) == 1
         self.buttons["edit"].set_enabled(one)
         self.buttons["delete"].set_enabled(bool(notes))
-        self.buttons["show"].set_enabled(one and self._target(notes[0]) is not None)
+        reason = self._why_not_shown(notes)
+        self.buttons["show"].set_enabled(not reason)
+        self.why_no_map.set_text(reason)
+        self.why_no_map.set_visibility(bool(reason))
+
+    def _why_not_shown(self, notes: list[objnotes.Note]) -> str:
+        """Why Show In Map cannot be used for these ticked notes, in words for the person; "" when it can."""
+        if not notes:
+            return translate_string("Show In Map is unavailable: tick one note to show it in the Map.")
+        if len(notes) > 1:
+            return translate_string(
+                "Show In Map is unavailable: it works on one note at a time, and several are ticked."
+            )
+        if self._target(notes[0]) is not None:
+            return ""
+        if not self.state.tasker_root_elements.get("all_tasks"):
+            return translate_string("Show In Map is unavailable: no configuration is loaded to show the note in.")
+        kinds = _kind_words()
+        return (
+            f"{translate_string('Show In Map is unavailable: the')} {kinds[notes[0].kind]} "
+            f"'{notes[0].name}' {translate_string('is not in the loaded configuration.')}"
+        )
 
     # ---------------------------------------------------------------- the handlers
     def _persist(self) -> bool:

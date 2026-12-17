@@ -314,6 +314,66 @@ async def test_a_note_on_an_object_not_in_the_file_cannot_be_shown_in_the_map() 
     assert enabled["edit"] is True  # It can still be moved to the object it was renamed to.
 
 
+def _why() -> tuple[str, bool]:
+    """What the window says above its buttons about Show In Map, and whether it is on screen."""
+    label = _window().why_no_map
+    return label.text, label.visible
+
+
+@pytest.mark.asyncio
+async def test_with_nothing_ticked_it_says_to_tick_a_note() -> None:
+    async with _open() as user:
+        await user.should_see("Notes & Tags")
+        _tick()
+        said = _why()
+
+    assert said == ("Show In Map is unavailable: tick one note to show it in the Map.", True)
+
+
+@pytest.mark.asyncio
+async def test_with_several_ticked_it_says_it_works_on_one_at_a_time() -> None:
+    async with _open() as user:
+        await user.should_see("Notes & Tags")
+        _tick("Morning", "Dawn")
+        said = _why()
+
+    assert said == (
+        "Show In Map is unavailable: it works on one note at a time, and several are ticked.",
+        True,
+    )
+
+
+@pytest.mark.asyncio
+async def test_a_note_whose_object_is_not_in_the_file_says_which_object() -> None:
+    async with _open() as user:
+        await user.should_see("Notes & Tags")
+        _tick("Gone Since")
+        said = _why()
+
+    assert said == ("Show In Map is unavailable: the Task 'Gone Since' is not in the loaded configuration.", True)
+
+
+@pytest.mark.asyncio
+async def test_with_no_file_open_it_says_there_is_nothing_to_show_the_note_in(monkeypatch: pytest.MonkeyPatch) -> None:
+    async with _open() as user:
+        await user.should_see("Notes & Tags")
+        monkeypatch.setattr(PrimeItems, "tasker_root_elements", {})
+        _tick("Morning")
+        said = _why()
+
+    assert said == ("Show In Map is unavailable: no configuration is loaded to show the note in.", True)
+
+
+@pytest.mark.asyncio
+async def test_a_note_that_can_be_shown_says_nothing() -> None:
+    async with _open() as user:
+        await user.should_see("Notes & Tags")
+        _tick("Morning")
+        said = _why()
+
+    assert said == ("", False)
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("name", "expected"),
