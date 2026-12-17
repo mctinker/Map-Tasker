@@ -25,7 +25,7 @@ loop.
 import contextlib
 import sys
 import webbrowser
-from typing import TYPE_CHECKING, Any, cast
+from typing import Any, cast
 
 from nicegui import ui
 
@@ -112,10 +112,6 @@ from maptasker.src.gui.userintr_tasktests import TaskTestEventHandlers
 from maptasker.src.gui.userintr_tools import ToolEventHandlers
 from maptasker.src.gui.userintr_views import ViewEventHandlers
 from maptasker.src.mapgen.taskerd import get_the_xml_data
-
-if TYPE_CHECKING:
-    from maptasker.src.gui.userintr import MyGui
-
 
 all_objects = ALL_OBJECTS_MESSAGE
 
