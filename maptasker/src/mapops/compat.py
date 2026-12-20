@@ -77,9 +77,6 @@ REMOVED = "REMOVED"
 CHANGED = "CHANGED"
 GENERAL = "GENERAL"
 
-# How many of the places something is used a line names before it says "and N more".
-PLACES_SHOWN = 6
-
 # What each Android API level is called.
 ANDROID_NAMES = {
     19: "4.4",
@@ -407,11 +404,8 @@ def table(state: RunState) -> list[TableRow]:
 
 
 def _places_row(places: tuple[Target, ...]) -> list[Row]:
-    """The places a finding is about, each a click into the Map, up to PLACES_SHOWN of them."""
-    rows = [Row(f"      {place.label}", place) for place in places[:PLACES_SHOWN]]
-    if len(places) > PLACES_SHOWN:
-        rows.append(Row(f"      ... and {len(places) - PLACES_SHOWN} more"))
-    return rows
+    """The places a finding is about, every one of them, each a click into the Map."""
+    return [Row(f"      {place.label}", place) for place in places]
 
 
 def _finding_rows(heading: str, findings: list[Finding]) -> list[Row]:
@@ -443,7 +437,7 @@ def report_rows(result: Compatibility) -> list[Row]:
     )
     if result.minimum:
         rows.append(
-            Row(f"It uses things that need at least Tasker {result.minimum}: {', '.join(result.minimum_names[:4])}.")
+            Row(f"It uses things that need at least Tasker {result.minimum}: {', '.join(result.minimum_names)}.")
         )
     rows.append(Row(""))
     if result.is_clean:

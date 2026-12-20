@@ -397,13 +397,23 @@ def test_the_report_names_the_file_the_version_and_each_finding_with_its_places(
     assert any(row.target is not None and row.target.key == "10" for row in rows)
 
 
-def test_a_long_list_of_places_is_cut_and_counted(loaded: None) -> None:
-    places = tuple(compat.task_target(str(number), state=PrimeItems) for number in range(10, 18))
+def test_every_place_is_listed_however_many_there_are(loaded: None) -> None:
+    places = tuple(compat.task_target(str(number), state=PrimeItems) for number in range(10, 40))
 
     rows = compat._places_row(places)
 
-    assert len(rows) == compat.PLACES_SHOWN + 1
-    assert rows[-1].text == f"      ... and {8 - compat.PLACES_SHOWN} more"
+    assert [row.text for row in rows] == [f"      {place.label}" for place in places]
+    assert [row.target for row in rows] == list(places)
+    assert not any("more" in row.text for row in rows), "nothing is abbreviated to 'and N more'"
+
+
+def test_every_thing_the_file_needs_a_newer_tasker_for_is_named() -> None:
+    names = tuple(f"Action Thing {number}" for number in range(9))
+    result = compat.Compatibility(written_by="", target="6.0.9", target_android=0, minimum="6.6.4", minimum_names=names)
+
+    [line] = [row.text for row in compat.report_rows(result) if row.text.startswith("It uses things that need")]
+
+    assert line == f"It uses things that need at least Tasker 6.6.4: {', '.join(names)}."
 
 
 def test_the_reference_table_is_newest_first_and_counts_what_the_file_uses(loaded: None) -> None:
