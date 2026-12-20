@@ -2,37 +2,15 @@
 
 All notable changes to this project will be documented in this file!
 
-## [16.1.1] 17-Dec-2026
+## [16.1.2] ??-Dec-2026
 
 ### Added
 
-- Added: Tasker 6.8.1/6.8.2-beta support. The Compatibility Check now knows the new Stop Ringtone action, so it flags a configuration that uses it when you target an older Tasker.
-- Added: The Health Check now flags a global variable that Tasks able to run at the same time each read, change and write back, such as `%Count = %Count + 1` in two Tasks, where one update can overwrite the other. It is tagged GLOBAL-RACE, is a warning only when both Tasks start in the same moment or a Wait sits between the read and the write, and links to each Task and Profile involved.
-- Added: The Scene designer now supports the Widget component from Tasker 6.8.1 beta, with a picker of the widgets your phone offers (fetched through a helper Task) and a labelled box in the Preview where the widget draws on the phone.
-- Added: The Android panel has a new Control over LAN (MCP) window that checks whether Tasker 6.8.1 beta's Control over LAN is switched on and pairs this computer with your phone, after you confirm the check code the phone shows. Pairing is also available from the command line, so no Node.js is needed.
-- Added: The Control over LAN (MCP) window has a Tool console that lists the tools Tasker 6.8.1 beta offers over the network, draws a form for the one you pick, and shows the answer. Tools that only read run when you ask, while any tool that could change your phone shows what it will send and waits for your OK first.
-- Added: A Copy Diagnostics button next to Report Issue puts your MapTasker, Python, system and Tasker versions and the latest warnings and errors on the clipboard, ready to paste into a GitHub issue. Paths, names, addresses and keys are removed first, and nothing is sent anywhere or placed in a web address.
-- Added:
-
 ### Changed
-
-- Changed: The Current File line in the main window now also shows the folder the file is in and the date and time it was last changed. The date is read from the file itself, so a backup replaced on disk shows its new date.
-- Changed: List Helper Tasks now names the Project each left-over helper Task is in, read from Tasker's own backup on the phone, so the Task is easy to find before deleting it. If Tasker's last backup does not have the Task, it says the Project is not known instead of guessing.
-- Changed: In Notes & Tags, a line just above the buttons now says why Show In Map is greyed out, such as no note ticked, several ticked, or the note's Task, Profile or Project not being in the loaded configuration.
-- Changed: The 'Report Issue' and 'Copy Diagnostics' buttons have moved from the settings sidebar to the Assistance tab, next to the other help buttons.
-- Changed:
 
 ### Removed
 
 ### Fixed
-
-- Fixed: Running AI Analysis without the AI libraries installed now shows an alert saying which package is missing and how to install it, instead of writing that only to the terminal. The analysis stops there rather than running on to fail.
-- Fixed: The Current File line in the main window is now green and bold when a file is first shown at start-up, the same as when you pick a different file. Before, it stayed grey until you chose one.
-- Fixed: List Helper Tasks no longer reports 'MapTasker Monitor v1' and 'MapTasker Check Paths v1' as left over from an earlier version, since the Live Run Monitor and the resource check use them. They are now listed as in use, and included in the 'MapTasker' Project of helper Tasks.
-- Fixed: Missing Resources no longer reports a file as missing when an earlier action in the same Task creates it, such as a Write File followed by a Move of that file. Those references are listed as not checked, with the reason.
-- Fixed: The New-Phone Checklist now checks plugins and apps against the phone address you have set now, rather than the one an app list was fetched from last, and shows the current address and the ones set before it, with a line saying what ticking, Only what is left and Clear ticks do. If no app list has been fetched from the current phone, it says so instead of quietly using an old one.
-- Fixed: Pressing 'Get XML from Android Device' again after choosing a file from 'List XML Files' now shows the Android details again, instead of doing nothing. 'Click Here to Set XML Details' also fetches the file you typed rather than listing the device's files again once you have used List XML Files, and keeps a "please stand by" message up while a slow phone answers.
-- Fixed:
 
 ### Known Issues
 
@@ -45,6 +23,25 @@ you have closed all pre-existing MapTasker browser tabs and you still get this e
 * Applications fetched from the Android device come back without their activity class.  MapTasker asks Tasker for the activity of every installed app as a bulk list, and uses it only if it lines up one-for-one with the packages -- measured against a real device, it does not, so it is discarded rather than pairing every app with some other app's activity.  Names are not affected: those are looked up one app at a time, so they are always the right ones.  The activity is filled in from your own configuration for any app it already names, and an action that needs one for an app it does not (Launch App, say) has to have it typed in.
 
 ## Older History Logs
+
+## [16.1.1] 17-Dec-2026
+
+- Added: Tasker 6.8.1/6.8.2-beta support. The Compatibility Check now knows the new Stop Ringtone action, so it flags a configuration that uses it when you target an older Tasker.
+- Added: The Health Check now flags a global variable that Tasks able to run at the same time each read, change and write back, such as `%Count = %Count + 1` in two Tasks, where one update can overwrite the other. It is tagged GLOBAL-RACE, is a warning only when both Tasks start in the same moment or a Wait sits between the read and the write, and links to each Task and Profile involved.
+- Added: The Scene designer now supports the Widget component from Tasker 6.8.1 beta, with a picker of the widgets your phone offers (fetched through a helper Task) and a labelled box in the Preview where the widget draws on the phone.
+- Added: The Android panel has a new Control over LAN (MCP) window that checks whether Tasker 6.8.1 beta's Control over LAN is switched on and pairs this computer with your phone, after you confirm the check code the phone shows. Pairing is also available from the command line, so no Node.js is needed.
+- Added: The Control over LAN (MCP) window has a Tool console that lists the tools Tasker 6.8.1 beta offers over the network, draws a form for the one you pick, and shows the answer. Tools that only read run when you ask, while any tool that could change your phone shows what it will send and waits for your OK first.
+- Added: A Copy Diagnostics button next to Report Issue puts your MapTasker, Python, system and Tasker versions and the latest warnings and errors on the clipboard, ready to paste into a GitHub issue. Paths, names, addresses and keys are removed first, and nothing is sent anywhere or placed in a web address.
+- Changed: The Current File line in the main window now also shows the folder the file is in and the date and time it was last changed. The date is read from the file itself, so a backup replaced on disk shows its new date.
+- Changed: List Helper Tasks now names the Project each left-over helper Task is in, read from Tasker's own backup on the phone, so the Task is easy to find before deleting it. If Tasker's last backup does not have the Task, it says the Project is not known instead of guessing.
+- Changed: In Notes & Tags, a line just above the buttons now says why Show In Map is greyed out, such as no note ticked, several ticked, or the note's Task, Profile or Project not being in the loaded configuration.
+- Changed: The 'Report Issue' and 'Copy Diagnostics' buttons have moved from the settings sidebar to the Assistance tab, next to the other help buttons.
+- Fixed: Running AI Analysis without the AI libraries installed now shows an alert saying which package is missing and how to install it, instead of writing that only to the terminal. The analysis stops there rather than running on to fail.
+- Fixed: The Current File line in the main window is now green and bold when a file is first shown at start-up, the same as when you pick a different file. Before, it stayed grey until you chose one.
+- Fixed: List Helper Tasks no longer reports 'MapTasker Monitor v1' and 'MapTasker Check Paths v1' as left over from an earlier version, since the Live Run Monitor and the resource check use them. They are now listed as in use, and included in the 'MapTasker' Project of helper Tasks.
+- Fixed: Missing Resources no longer reports a file as missing when an earlier action in the same Task creates it, such as a Write File followed by a Move of that file. Those references are listed as not checked, with the reason.
+- Fixed: The New-Phone Checklist now checks plugins and apps against the phone address you have set now, rather than the one an app list was fetched from last, and shows the current address and the ones set before it, with a line saying what ticking, Only what is left and Clear ticks do. If no app list has been fetched from the current phone, it says so instead of quietly using an old one.
+- Fixed: Pressing 'Get XML from Android Device' again after choosing a file from 'List XML Files' now shows the Android details again, instead of doing nothing. 'Click Here to Set XML Details' also fetches the file you typed rather than listing the device's files again once you have used List XML Files, and keeps a "please stand by" message up while a slow phone answers.
 
 ## [16.1.0] 09-Dec-2026
 
