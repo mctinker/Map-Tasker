@@ -428,7 +428,7 @@
     "166160670t": {"args": [], "canfail": "", "category": "", "name": "AutoVoice Natural Language", "redirect": "1040876951t"},
     "171109731t": {"args": [], "canfail": "", "category": "", "name": "AutoWeb Authentication", "redirect": "1040876951t"},
     "186700340e": {"args": [], "canfail": "", "category": "", "name": "SecureTask", "redirect": "1040876951t"},
-    "191971507t": {"args": [["3", true, "", "5", ["", "e", ", Structure Output (JSON, etc)"]]], "canfail": "", "category": "", "name": "AutoWear ADB Wifi", "redirect": ""},
+    "191971507t": {"args": [["1", false, "", "1", ", Arg 1="], ["2", false, "", "1", ", Arg 2="], ["3", true, "", "5", ["", "e", ", Structure Output (JSON, etc)"]], ["4", false, "", "0", ", Arg 4="]], "canfail": "", "category": "", "name": "AutoWear ADB Wifi", "redirect": ""},
     "199558826t": {"args": [], "canfail": "", "category": "", "name": "TouchTask Gestures", "redirect": "1040876951t"},
     "211707263t": {"args": [], "canfail": "", "category": "", "name": "Global Actions", "redirect": "1040876951t"},
     "211905330t": {"args": [], "canfail": "", "category": "", "name": "AutoContacts", "redirect": "1040876951t"},

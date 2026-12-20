@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file!
 
 ### Added
 
+- Added: Tasker 6.8.3-beta support. The Compatibility Check now knows the new Interact With Widget action, so it flags a configuration that uses it when you target an older Tasker. It also reports that Java Code now leaves out Tasker's own notifications.
+
 ### Changed
 
 ### Removed

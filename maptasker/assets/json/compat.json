@@ -458,6 +458,12 @@
       "date": "2026-12-10",
       "min_android": 27,
       "beta": true
+    },
+    {
+      "version": "6.8.3",
+      "date": "2026-12-18",
+      "min_android": 27,
+      "beta": true
     }
   ],
   "target_api": [
@@ -1833,6 +1839,15 @@
       "android": 0,
       "note": "Stops a ringtone, alarm or notification sound started by Play Ringtone",
       "post": "https://www.reddit.com/r/tasker/comments/1yhmm9r/dev_tasker_681beta_mcp_widgets_in_scenes_v2_hide/"
+    },
+    {
+      "key": "491t",
+      "kind": "action",
+      "name": "Interact With Widget",
+      "since": "6.8.3",
+      "android": 0,
+      "note": "Taps a button or other element in a widget, even one that is not on the home screen",
+      "post": "https://www.reddit.com/r/tasker/comments/1yo2qgf/dev_tasker_683beta_interact_with_widgets_in/"
     }
   ],
   "changes": [
@@ -2662,6 +2677,18 @@
       "named": [
         "Array Push",
         "Array Pop"
+      ]
+    },
+    {
+      "release": "6.8.3",
+      "kind": "changed",
+      "text": "Java Code's getNotificationUpdates now leaves out Tasker's own notifications, including when they are removed, unless includeTaskerNotifications is asked for.",
+      "post": "https://www.reddit.com/r/tasker/comments/1yo2qgf/dev_tasker_683beta_interact_with_widgets_in/",
+      "keys": [
+        "474t"
+      ],
+      "named": [
+        "Java Code"
       ]
     }
   ]
