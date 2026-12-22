@@ -12,6 +12,8 @@ All notable changes to this project will be documented in this file!
 ### Changed
 
 - Changed: The Compatibility Check now lists every place a finding applies to, and every item that needs a newer Tasker, instead of cutting the list short with "... and N more".
+- Changed: README has been cleaned up.
+
 ### Removed
 
 ### Fixed

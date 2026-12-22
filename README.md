@@ -192,6 +192,14 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
 
 - **`-file`** takes a backup, or a folder (the newest `.xml` in it is used).  `-outdir` chooses where files are written, and `-save` also saves the report as a file, as the window does.
 - **The report, and only the report, goes to standard output**; everything else goes to standard error, so `maptasker -healthcheck -file backup.xml > report.txt` is a clean report.
+
+- **The history.**  A backup that is loaded is recorded in the configuration history, which is what `-changes_since` reads.  
+  - `-watch FOLDER` records each new, complete backup that appears in `FOLDER`, dated by the file, so the history fills up on days you never open MapTasker; 
+  - `-watch FOLDER -once` looks a single time, for a scheduled job.  
+  - The history is kept in a `MapTasker_Timeline` folder in the directory MapTasker is run from, so a scheduled job should use `-history_dir` to point at the same one the window uses.
+
+- **Nothing else changes.**  These runs never open a browser and never rewrite the settings the window keeps.
+
 - **Exit codes** let a script act on the result:
 
   | Code | Meaning |
@@ -206,9 +214,6 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
   | 6 | No file was given, or the file or folder does not exist |
   | 7 | Invalid option, such as a bad color, an unknown `-fail_on` value, or comparing a file with itself |
   | 8 | The request to the Android device running the Tasker server failed |
-
-- **The history.**  A backup that is loaded is recorded in the configuration history, which is what `-changes_since` reads.  `-watch FOLDER` records each new, complete backup that appears in `FOLDER`, dated by the file, so the history fills up on days you never open MapTasker; `-watch FOLDER -once` looks a single time, for a scheduled job.  The history is kept in a `MapTasker_Timeline` folder in the directory MapTasker is run from, so a scheduled job should use `-history_dir` to point at the same one the window uses.
-- **Nothing else changes.**  These runs never open a browser and never rewrite the settings the window keeps.
 
 ## Program Output
 
@@ -338,6 +343,10 @@ Refer to the [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveat
 - [ ] Documentation site export: a linked set of Markdown or HTML pages, one per Project, Profile, Task and Scene, with call diagrams
 
 - [ ] Three-way merge to merge two divergent backups
+
+- [ ] Data Flow Audit: follows sensitive values
+
+- [ ] Pull Secrets Into Variables: provide a more secure method for handling sensitive data
 
 
 ## Privacy Statement
