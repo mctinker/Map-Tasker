@@ -176,7 +176,7 @@ uv pip install maptasker
 3. Cliquez sur **Map**, **Diagramme** ou **Arbre** dans la section **Affichage**. Les options à gauche (niveau de détail, conditions, noms, police) déterminent ce qui est affiché.
 4. Tapez « **Rechercher une commande…** » dans la zone de texte en haut du panneau de droite pour trouver d’autres outils, tels que Vérification de l’état, Vérification de la compatibilité ou Ressources manquantes.
 
-### Rapports depuis la ligne de commande
+### Rapports depuis la ligne de commande<a id="reports-from-the-command-line"></a>
 
 Health Check, Compare, Changes Since, Export et la surveillance de dossier (watch) s'exécutent sans fenêtre, ce qui permet de vérifier automatiquement une sauvegarde Tasker nocturne (depuis `cron`, le Planificateur de tâches, `launchd` ou une tâche CI) :
 

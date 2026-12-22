@@ -176,7 +176,7 @@ uv pip install maptasker
 3. **표시 보기** 아래의 **맵**, **다이어그램** 또는 **트리**를 클릭합니다. 왼쪽의 옵션(세부 수준, 조건, 이름, 글꼴)이 표시되는 내용을 결정합니다.
 4. 오른쪽 패널 상단의 **명령어 찾기...** 입력란에 원하는 도구(예: 상태 검사, 호환성 검사 또는 누락된 리소스)를 입력하여 검색하세요.
 
-### 명령줄에서의 리포트
+### 명령줄에서의 리포트<a id="reports-from-the-command-line"></a>
 
 Health Check, Compare, Changes Since, Export, 폴더 감시(watch)는 창 없이 실행되므로, 매일 밤 Tasker 백업을 자동으로 확인할 수 있습니다 (`cron`, 작업 스케줄러, `launchd` 또는 CI 작업을 통해):
 

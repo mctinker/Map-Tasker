@@ -176,7 +176,7 @@ uv pip install maptasker
 3. Klicken Sie unter „Anzeigeeinstellungen“ auf „**Karte**“, „**Diagramm**“ oder „**Baumansicht**“. Die Optionen auf der linken Seite (Detailgrad, Bedingungen, Namen, Schriftart) bestimmen, was angezeigt wird.
 4. Geben Sie oben im rechten Bereich **Befehl suchen…** ein, um die anderen Tools wie z. B. Health Check, Compatibility Check oder Missing Resources zu finden.
 
-### Berichte über die Kommandozeile
+### Berichte über die Kommandozeile<a id="reports-from-the-command-line"></a>
 
 Health Check, Compare, Changes Since, Export und eine Ordnerüberwachung (watch) laufen ohne Fenster, sodass ein nächtliches Tasker-Backup automatisch überprüft werden kann (über `cron`, die Aufgabenplanung, `launchd` oder einen CI-Job):
 

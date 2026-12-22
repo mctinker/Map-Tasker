@@ -176,7 +176,7 @@ uv pip install maptasker
 3. Haga clic en **Mapa**, **Diagrama** o **Árbol** debajo de **Vistas de visualización**. Las opciones de la izquierda (nivel de detalle, condiciones, nombres, fuente) determinan lo que se muestra.
 4. Escriba **Buscar un comando...** en la parte superior del panel derecho para encontrar cualquiera de las otras herramientas, como Verificación de estado, Verificación de compatibilidad o Recursos faltantes.
 
-### Informes desde la línea de comandos
+### Informes desde la línea de comandos<a id="reports-from-the-command-line"></a>
 
 Health Check (chequeo de salud), Compare (comparar), Changes Since (cambios desde), Export (exportar) y la vigilancia de carpetas se ejecutan sin ventana, de modo que una copia de seguridad nocturna de Tasker puede comprobarse automáticamente (desde `cron`, el Programador de tareas, `launchd` o un trabajo de CI):
 

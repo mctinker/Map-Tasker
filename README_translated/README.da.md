@@ -176,7 +176,7 @@ uv pip install maptasker
 3. Klik på **Kort**, **Diagram** eller **Træ** under **Visningsindstillinger**. Indstillingerne i venstre side (detaljeringsgrad, betingelser, navne, skrifttype) bestemmer, hvad der vises.
 4. Skriv **Find en kommando...** øverst i højre panel for at finde de andre værktøjer, f.eks. Sundhedstjek, Kompatibilitetstjek eller Manglende ressourcer.
 
-### Rapporter fra kommandolinjen
+### Rapporter fra kommandolinjen<a id="reports-from-the-command-line"></a>
 
 Health Check, Compare, Changes Since, Export og en mappeovervågning (watch) kører uden vindue, så en natlig Tasker-backup kan kontrolleres automatisk (fra `cron`, Jobplanlæggeren, `launchd` eller et CI-job):
 

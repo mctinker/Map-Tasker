@@ -176,7 +176,7 @@ uv pip install maptasker
 3. 在“显示视图”下，点击“地图”、“图表”或“树状图”。左侧的选项（详细程度、条件、名称、字体）会影响显示的样式。
 4. 在右侧面板顶部的输入框中输入“**查找命令...**”，即可查找其他工具，例如“健康检查”、“兼容性检查”或“缺失资源”。
 
-### 命令行报告
+### 命令行报告<a id="reports-from-the-command-line"></a>
 
 Health Check（健康检查）、Compare（比较）、Changes Since（变更追踪）、Export（导出）以及文件夹监视（watch）均可在无窗口模式下运行，因此可以自动检查每晚的 Tasker 备份（通过 `cron`、任务计划程序、`launchd` 或 CI 作业触发）：
 

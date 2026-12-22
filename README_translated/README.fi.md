@@ -176,7 +176,7 @@ uv pip install maptasker
 3. Valitse **Kartta**, **Kaavio** tai **Puunäkymä** kohdasta **Näyttötavat**. Vasemmalla olevat asetukset (tarkkuustaso, ehdot, nimet, fontti) määrittävät, mitä näytetään.
 4. Kirjoita yläosassa oikeanpuoleiseen paneeliin hakukenttään **Etsi komento...** löytääksesi muita työkaluja, kuten Health Check, Compatibility Check tai Missing Resources.
 
-### Raportit komentorivilta
+### Raportit komentorivilta<a id="reports-from-the-command-line"></a>
 
 Health Check, Compare, Changes Since, Export ja kansion tarkkailu (watch) toimivat ilman ikkunaa, jolloin yöllinen Tasker-varmuuskopio voidaan tarkistaa automaattisesti (`cron`:sta, Tehtävien ajoittajasta, `launchd`:sta tai CI-työstä):
 

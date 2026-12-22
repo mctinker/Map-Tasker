@@ -175,7 +175,7 @@ uv pip install maptasker
 3. Click **Map**, **Diagram** or **Tree** under **Display Views**.  The options on the left (detail level, conditions, names, font) shape what is shown.
 4. Type in **Find a command...** at the top of the right-hand panel to find any of the other tools, such as Health Check, Compatibility Check or Missing Resources.
 
-### Reports from the command line
+### Reports from the command line<a id="reports-from-the-command-line"></a>
 
 Health Check, Compare, Changes Since, Trend, Export, the text table and a folder watch run with no window, so a nightly Tasker backup can be checked automatically (from `cron`, Task Scheduler, `launchd` or a CI job):
 
