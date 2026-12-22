@@ -42,7 +42,7 @@
 
 > 本翻译由机器翻译生成，如有出入，请以 [英文原版 README](../README.md) 为准。
 
-## 在您的（Mac / Windows 11 / Linux）桌面浏览器中，基于 Tasker 的备份或导出的 XML 文件，显示/编辑/分析 Tasker 的 Project（项目）、Profile（配置文件）、Task（任务）和 Scene（场景）
+在您的桌面浏览器（macOS、Windows 11 或 Linux）中，查看、编辑和分析您的 Tasker 项目、配置、任务和场景。数据来源为 Tasker 的备份文件或导出的 XML 文件。
 
 配置地图（Configuration Map）...
 ![MapTasker 配置地图：以彩色缩进大纲形式展示的一个 Project、其 Profile 和 Task，每个 Task 下列出其编号的 Action 及设置](../documentation_images/intro.png)
@@ -62,39 +62,59 @@ Tasker 的备份文件或其他 Tasker 导出的 XML 文件，既可以手动上
 
 ## 功能特性
 
-- 您可以选择输出的详细程度，从概括性的概述到非常详细的配置信息。
-- 仅显示一个项目、个人资料或任务。
-- 包含/排除“用户配置文件”和“任务条件”：例如，状态、事件等。
-- 要么直接播放所有内容，要么通过对所有字段进行对齐，使输出结果更美观。
-- 调整外观：选择“浅色”或“深色”模式。
-- 使用您喜欢的等宽字体输出，并突出显示“项目”、“个人资料”和“任务”的名称，例如，使用斜体、粗体、高亮或下划线。
-- 根据您的心情，调整输出的不同方面所使用的颜色。
-- 包含 TaskerNet 的描述以及/或 Tasker 的偏好设置。
-- 对于复杂的配置，可以选择性地包含一个包含您项目、个人资料、任务和场景的热键字典。
-- 展示您的整个 Tasker 配置的图表，以及任务流程图。
-- 命令行或图形用户界面。
-- 对于配置映射，可以使用导出的 XML 文件，或直接从您的 Android 设备获取 XML 数据。
-- 将项目、个人资料、任务和场景发送回您的 Android 设备的 Tasker 应用程序。
-- 保存和恢复运行时设置。
-- 找出包含过多“动作”的任务，并确定哪些任务应该分解为多个任务。
-- AI 分析选项，用于使用基于服务器的 ChatGPT/Claude/Gemini 或本地的 Llama (通过 Ollama) 支持的模型，对特定项目、个人资料、任务或场景进行分析。
-- 在图形用户界面（GUI）中直接显示结果：（配置）地图视图、树状视图和图表视图。
-- 自动检测更新并可选地安装新版本。
-- 改进的搜索功能和结构化的“查找/替换”功能。
-- 添加和编辑项目、个人资料、任务和场景（请参阅[备注 6](#6)）
-- 自特定日期起，列表的变更。
-- 分析 Tasker XML 的健康状况，以及配置中各个变量的状态。
-- 将 XML 文件与已加载的 XML 文件进行比较。
-- 请查看 TaskerNet，以获取关于项目、个人资料和任务的最新信息，并在可用时进行应用。
-- 从另一个 XML 文件中导入 Tasker 对象，以及所有相关的依赖项。
-- 进行趋势分析，以查看您的代码是否在改进（或没有改进）。
-- 详细记录任务使用的所有非 Android 设备资源。
-- 根据特定条件（状态或事件），确定“什么会在什么情况下触发”。
-- 逐步了解任务的逻辑，并将一次运行结果与另一次结果进行比较。
-- 在 Android 设备上运行实时监控，以查看哪些配置文件和任务正在执行。
-- 找出影响电池寿命的因素。
-- 将个人阅读的所有文本（例如：Flash、通知、Say、对话框、场景标签等）整理成表格，以便进行翻译或编辑，然后将编辑后的文本重新插入。
-- 管理全局变量：查看每个变量的设置和读取位置，统一重命名一个变量，修改其值，并将它发送到手机。
+### 查看您的配置
+
+- 您可以选择输出信息的详细程度，从概要概览到非常详细的配置信息。
+- 仅显示单个项目、配置、任务或场景……或者显示整个 XML 配置文件。
+- 包含/排除“配置文件”和“任务”中的条件：状态、事件等。
+- 您可以选择直接输出所有内容，或者通过对齐所有字段来使输出结果更整洁美观。
+- 显示您的整个 Tasker 配置图，以及任务流程图。
+- 更改外观：选择“浅色”或“深色”模式，选择您喜欢的字体，以及输出界面的各种部分的颜色。
+- 通过将项目、配置和任务名称设置为斜体、粗体、高亮或带下划线，来突出显示它们。
+- 包含 TaskerNet 描述和/或 Tasker 首选项。
+- 对于复杂的配置，您可以选择性地包含一个快捷链接字典，指向您的项目、配置、任务和场景。
+- 增强的搜索功能和结构化的“查找/替换”功能。
+- 为您的项目、配置、任务和场景添加备注和标签。
+- 根据特定条件（状态或事件）来确定“触发时机”。
+
+### 编辑并修改
+
+- 添加和编辑项目、配置、任务和场景。
+- 从另一个 XML 文件导入 Tasker 对象，并导入其所有依赖项。
+- 将旧版场景转换为“场景 V2”草稿。
+- 管理全局变量：查看每个变量的设置和读取位置，在所有地方重命名变量，更改其值，并将其发送到您的手机。
+- 将用户界面中显示的所有文本（例如：Flash、Notify、Say、对话框、场景标签）提取出来，以表格形式呈现，以便翻译或编辑，并将编辑后的文本重新应用。
+- 应用命名和结构规则，并将大型项目拆分为较小的项目。
+- 项目依赖关系：查看哪些项目使用了其他项目中的任务、场景和全局变量，以及哪些项目只能一起拆分。
+
+### 分析并检查
+
+- 分析 Tasker XML 文件的完整性，以及配置中使用的所有变量。
+- 识别包含过多“操作”的任务，并建议将其拆分为多个任务；同时，查找彼此非常相似的任务。
+- 兼容性检查：查看您的配置中使用的动作、事件和状态是否来自较新版本的 Tasker，以及它们在哪些地方被使用。
+- 缺少资源：查找您的任务所引用的文件、文件夹、图像、声音、场景和应用程序，这些资源当前不在您的手机上。
+- 记录 Task 使用的所有外部资源，以及从外部接收的数据。
+- 插件淘汰助手：查找您正在使用的插件，以及 Tasker 现在可以自行完成的功能，并显示 Tasker 的内置功能如何替代每个插件，以及插件的使用位置。
+- 新手机设置清单：列出在新手机上需要安装、授权、输入和启用的一切内容，并与您已设置的手机进行比对，同时保存您的进度。
+- AI 分析选项，用于分析特定的项目、配置文件、任务或场景，可选择使用基于服务器的 ChatGPT/Claude/Gemini 或基于本地的 Llama（通过 Ollama）支持的模型。
+- 将 XML 文件与已加载的 XML 文件进行比较，列出特定日期以来的更改，并进行趋势分析，以查看您的代码是否有所改进（或未改进）。
+- 逐行分析 Task 的逻辑，并比较不同运行之间的差异。
+- 找出导致电池耗电的原因。
+
+### 与您的 Android 设备配合使用
+
+- 使用导出的 XML 文件，或直接从您的 Android 设备获取 XML 文件，进行配置映射。
+- 将项目、配置文件、任务和场景发送回您 Android 设备上的 Tasker。
+- 在 Android 设备上运行实时监控，查看哪些配置文件和任务被触发。
+- 检查 TaskerNet，查找“项目”、“配置文件”和“任务”的更新，如有可用更新，则应用。
+- 如果您的手机上安装了 Tasker 6.8.1 beta 或更高版本，请将此电脑与手机配对，以便通过局域网（LAN）使用 Tasker 的远程控制功能（MCP），并从一个控制台运行其工具，该控制台会在执行任何可能更改手机设置的操作之前提示您。
+
+### 按您喜欢的方式运行
+
+- 命令行或图形用户界面。健康检查、比较、自上次更改、趋势和导出功能也可以在无窗口模式下运行，用于每日夜间检查（请参阅[通过命令行生成报告](#reports-from-the-command-line)）。
+- 保存并恢复运行时设置。
+- 自动检测更新，并可选择安装新版本。
+- 复制诊断信息，在“报告问题”中，可以将版本、系统和最近出现的问题复制到剪贴板中，同时删除路径、名称和密钥等信息，以便提交包含必要信息的错误报告，从而帮助我们找到问题原因。
 
 ## 程序依赖
 
@@ -112,45 +132,49 @@ Tasker 的备份文件或其他 Tasker 导出的 XML 文件，既可以手动上
 
 本程序及其所有依赖项将占用约 230MB 的空间。建议将其安装在虚拟环境中（选项 2）。
 
-1- 安装 MapTasker，请在终端/命令提示符中输入以下命令之一：
+| | pip| uv |
+|---|---|---|
+| 安装| `python -m pip install maptasker -U` | `uv add maptasker` |
+| 使用 AI 分析功能安装| `python -m pip install "maptasker[ai]" -U` | `uv add "maptasker[ai]"` |
+| 运行| `maptasker` | `uv run maptasker` |
 
-     ```python -m pip install maptasker -U```
-                 ...或者...
-     ```uv add maptasker```
+AI 分析功能需要额外的库（OpenAI、Anthropic、Google 和 Ollama）。MapTasker 不会自动安装这些库；如果您需要它们，请按照第二行所示，安装带有 `ai` 扩展的 MapTasker。
+
+### 安装到虚拟环境中
+
+`xxx` 是您希望设置虚拟环境的目录。
 
 2- 要将其安装到虚拟环境中，请在终端/命令提示符中输入以下命令：
 
-  通过 pip 安装...
-  - `cd xxx`，其中 "xxx" 是您想要建立虚拟环境的目录。
-  - `python -m venv venv`
-  - 激活虚拟环境...
-    MAC/Linux： `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows： `venv\Scripts\activate`
-  - `pip install maptasker`
+```
+cd xxx
+python -m venv venv
+source venv/bin/activate          # macOS/Linux
+venv\Scripts\activate             # Windows
+pip install maptasker
+```
 
   ...或者...
 
-  通过 uv 安装...
-  - `cd xxx`，其中 "xxx" 是您想要建立虚拟环境的目录。
-  - `uv venv`
-  - 激活虚拟环境...
-    MAC/Linux： `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows： `venv\Scripts\activate`
-  - `uv pip install maptasker`
-
-- AI 分析功能需要额外的库（OpenAI、Anthropic、Google 和 Ollama）。MapTasker 不会自动为您安装这些库；如果您需要它们，请改用带有 `ai` 附加选项的方式安装 MapTasker：
-
-     ```python -m pip install "maptasker[ai]" -U```
-                 ...或者...
-     ```uv add "maptasker[ai]"```
+```
+cd xxx
+uv venv
+source .venv/bin/activate         # macOS/Linux
+.venv\Scripts\activate            # Windows
+uv pip install maptasker
+```
 
 ## 使用方法
 
-- 输入以下命令：
+### 快速入门
 
-     ```maptasker```
-     ...或者，如果您使用 uv 来管理虚拟环境...
-     ```uv run maptasker```
+1. 运行 `maptasker`（或 `uv run maptasker`）。一个浏览器标签将在 MapTasker 窗口中打开，地址为 `http://127.0.0.1:8080`，或者如果 8080 端口已被占用，则使用下一个可用的端口。
+2. 加载配置文件，请在右侧面板的“**执行**”部分操作：
+   - **选择本地 XML 文件**：从本计算机中选择一个 Tasker 备份文件或导出的 XML 文件。
+   - **加载示例配置**：这是一个示例备份，您可以用来浏览和熟悉程序，如果您没有自己的配置，可以使用它。
+   - **从 Android 设备获取 XML 文件**：从您的手机中获取（请参阅[注释 2](#2)）。
+3. 在“显示视图”下，点击“地图”、“图表”或“树状图”。左侧的选项（详细程度、条件、名称、字体）会影响显示的样式。
+4. 在右侧面板顶部的输入框中输入“**查找命令...**”，即可查找其他工具，例如“健康检查”、“兼容性检查”或“缺失资源”。
 
 ### 命令行报告
 
@@ -167,9 +191,17 @@ maptasker -text apply -table edited.csv -file backup.xml  # put the edited table
 maptasker -watch ~/TaskerBackups                        # record each new backup in the history
 ```
 
-- **`-file`** 可接受一个备份文件，或一个文件夹（将使用其中最新的 `.xml` 文件）。 `-outdir` 用于选择文件写入的位置， `-save` 则会（像窗口模式一样）将报告另存为文件。
-- **只有报告本身会写入标准输出（standard output）**；其他所有内容都写入标准错误（standard error），因此 `maptasker -healthcheck -file backup.xml > report.txt` 会得到一份干净的报告。
-- **退出代码（Exit codes）** 可供脚本根据结果作出相应处理：
+- **`-file`** 会进行备份，或者使用一个文件夹（其中最新的 `.xml` 文件会被使用）。**`-outdir`** 用于选择文件保存的位置，而 **`-save`** 也会将报告保存为文件，就像窗口一样。
+- 报告（以及所有报告内容）将输出到标准输出；所有其他内容都将输出到标准错误，因此 `maptasker -healthcheck -file backup.xml > report.txt` 产生的是一份简洁的报告。
+
+- **历史记录。** 加载的备份会被记录在配置历史中，`-changes_since` 将读取该历史记录。
+  - `-watch FOLDER` 会记录 `FOLDER` 中出现的每个新的、完整的备份，并按照文件日期进行记录，因此即使您没有打开 MapTasker，历史记录也会不断增加。
+  - `-watch FOLDER -once` 仅执行一次，用于计划任务。
+  - 历史记录保存在 MapTasker 运行目录下的一个名为 `MapTasker_Timeline` 的文件夹中，因此计划任务应使用 `-history_dir` 指向与窗口相同的文件夹。
+
+- **其他设置不会受到影响。** 这些运行操作不会打开浏览器，也不会重写窗口中保存的设置。
+
+- **退出代码**允许脚本根据结果执行操作：
 
   | 代码 | 含义 |
   |---|---|
@@ -184,16 +216,13 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
   | 7 | 选项无效，例如颜色设置错误、未知的 `-fail_on` 值，或将某个文件与其自身进行比较 |
   | 8 | 对运行 Tasker 服务器的 Android 设备的请求失败 |
 
-- **历史记录。** 每次加载的备份都会被记录到配置历史记录中，这正是 `-changes_since` 所读取的数据。`-watch FOLDER` 会按文件日期记录出现在该 `FOLDER` 中的每一个新的、完整的备份，因此即使您某天没有打开 MapTasker，历史记录也会持续更新；`-watch FOLDER -once` 则只检查一次，适用于定时作业。历史记录保存在运行 MapTasker 所在目录下的 `MapTasker_Timeline` 文件夹中，因此定时作业应使用 `-history_dir` 指向与窗口模式所使用的相同文件夹。
-- **其他内容不受影响。** 这些运行方式永远不会打开浏览器，也永远不会重写窗口模式所保留的设置。
-
 ## 程序输出
 
 MapTasker 会在桌面和 Android 设备上生成多种输出文件。
 
 有关 MapTasker 生成的输出的完整列表，请参阅[维基百科（wiki）](https://github.com/mctinker/Map-Tasker/wiki/Generated-Output)。
 
-## 更多内容： [[运行时选项]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[运行时选项示例]](https://github.com/mctinker/Map-Tasker/wiki/Sample-Runtime-Options)&nbsp;&nbsp;&nbsp;[[示例输出]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
+## 更多：[[运行时选项]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[示例输出]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
 
 ## 项目结构
 
@@ -253,9 +282,10 @@ MIT 许可证是起源于麻省理工学院（MIT）的一种宽松的自由软�
 
 1 - 浏览器所在的电脑与 Android 设备需处于同一局域网内。
 
-2- 以下两个示例 Tasker 项目，都应在您的目标 Android 设备上安装，并且所有 Profile 必须已启用：
-  ['HTTP 服务器示例' Tasker 项目](https://shorturl.at/bwCD4)
-  ['Tasker HTTP API' Tasker 项目](https://shorturl.at/hlTj0)
+2- 以下两个示例 Tasker 项目位于您的目标 Android 设备上，并且必须已安装，且所有配置文件已启用：
+
+  ['Http Server Example' Tasker 项目](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example)  
+  ['Tasker HTTP API' Tasker 项目](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API)
 
 更多详细信息请参阅本 README 文件的 [第 2 节](#2)。
 
@@ -282,11 +312,11 @@ MIT 许可证是起源于麻省理工学院（MIT）的一种宽松的自由软�
 
 要直接获取 Tasker XML 文件：
 
-- 请确保您的电脑和 Android 设备都连接到同一个本地网络，并且 Tasker 应用程序正在运行。
-- ['HTTP 服务器示例' Tasker 项目](https://shorturl.at/bwCD4) 和 ['Tasker HTTP API' Tasker 项目](https://shorturl.at/hlTj0) 都必须在 Android 设备上安装并处于活动状态，并且服务器必须正在运行。 请务必运行 "更新 GD HTTP 信息" 任务，并在提示时输入您的 Google Drive ID (仅首次)。
-  - 请注意：MapTasker 允许您安装“Http Server Example”。 您可以在“从 Android 设备获取 XML”面板中找到此选项。 但是，为了使其正常工作，您*必须*事先安装“Tasker HTTP API”。
-- 一旦获取，XML文件就会保存在您的桌面，除非您修改了它，否则不需要反复获取。
-- MapTasker 还有其他功能，在使用之前，它们会首先在您的 Android 设备上请求您授权使用这些功能。
+- 请确保桌面设备和 Android 设备连接到同一局域网，并且 Tasker 正在运行。
+- 必须在 Android 设备上安装并启用[“Http Server Example” Tasker 项目](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example) 和[“Tasker HTTP API” Tasker 项目](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API)，并且服务器必须正在运行。请记得运行“更新 GD HTTP 信息”任务，并在首次运行时，根据提示输入您的 Google Drive ID。
+  - 注意：MapTasker 具有安装“HTTP 服务器示例”的选项。您可以在“从 Android 设备获取 XML”面板中找到此选项。但要使此功能正常运行，您*必须*预先安装“Tasker HTTP API”。
+- 获取后，XML 文件将保存到您的桌面，除非文件发生更改，否则无需重复获取。
+- MapTasker 的其他各项功能在使用前，会首先在您的 Android 设备上提示您，请求授权以运行该功能。
 
 ### 3
 **AI 支持**
@@ -295,30 +325,16 @@ AI 分析功能仅在图形界面中可用。您只能针对单个 Project、Pro
 
 基于 Llama 的模型通过 [Ollama](https://ollama.com/) 提供支持，您需要手动下载、安装并至少运行一次，以在您的桌面上建立该服务器。如果尚未加载相应的 Llama 模型，MapTasker 会为您动态加载。
 
-支持 AI 功能的模块默认不会随 MapTasker 一起安装。相反，它们会在您首次使用特定的 AI 请求时被动态安装。这样一来，如果您不打算使用 AI 功能，就不会产生相应的额外开销。
+MapTasker 未包含支持的 AI 库（OpenAI、Anthropic、Google 和 Ollama），并且 MapTasker 也不会自动安装这些库。如果您需要 AI 分析功能，请安装带有 `ai` 附加组件（或 `pip install "maptasker[ai]"`、`uv add "maptasker[ai]"`）的 MapTasker。如果运行需要特定库但未安装该库的分析，MapTasker 会显示一个警告，告知缺少的软件包名称以及安装命令。 这样，如果您不打算使用 AI 功能，则可以避免不必要的开销。
 
 ## 应用程序编辑与分析注意事项
 **MapTasker 编辑与分析注意事项**
 
-详情请参阅[注意事项（Caveats）](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.txt)文档。
+详情请参阅[注意事项](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.md)文档。
 
 ## 待办事项列表（排列不分先后）
 
 - [x] 自动查找与任务内容高度相似的任务（例如，通过复制粘贴而创建，但存在细微差异），并提供合并功能。
-
-- [x] 就绪状态检查（Readiness Check）
-
-- [x] 带依赖项导入（Import with Dependencies）
-
-- [x] 任务测试 - 在对任务进行更改之前和之后，存储和比较任务步骤的会话。
-
-- [ ] 映射剩余的 Tasker 偏好设置
-
-- [x] 资源检查器： 确认您操作所引用的文件、文件夹、图片、声音、场景和应用程序是否仍然存在。
-
-- [x] 进货库存，与出货库存类似，但用于处理进来的商品。
-
-- [x] 命名和结构规则
 
 - [x] Live Run Monitor（实时运行监视器）：实时流式展示手机上触发的 Profile 和 Task，并在图表视图中高亮显示它们
 
@@ -334,17 +350,23 @@ AI 分析功能仅在图形界面中可用。您只能针对单个 Project、Pro
 
 除下文（网络流量）所列内容外，不会有任何信息通过网络被捕获并发送给本人或任何第三方。
 
+您的 AI API 密钥存储在操作系统中（macOS 上的 Keychain，Windows 上的凭据管理器，Linux 上的 Secret Service）。只有在没有密钥链的机器上，才会将密钥存储在一个文件中，该文件位于您自己的配置文件夹中，并且只有您可以读取。
+
 如果您报告了一个错误，您很可能会被要求提供错误发生时的输出日志文件以及您的 XML 文件，这两者仅用于调试本程序，使用后会立即删除。
 
 网络流量情况如下：
 
-- 从您的 Android 设备直接获取 XML 时产生的本地局域网流量。
-- 启动时每天一次，向 pypi.com 检查是否有新版本发布。
-- 如果在图形界面中选择了"升级"，则会通过 pip 从 pypi.com 更新程序。
-- 如果在图形界面中选择了"新功能介绍"（What's New），则会从 '<https://github.com/mctinker/Map-Tasker>' 读取 'Changelog.md' 文件。
-- 使用任意 OpenAi 模型进行 AI 分析时，会访问 chatgpt.com。MapTasker 的输出将通过标准 API 调用发送至该服务器以进行分析。使用 Claude（Anthropic）和 Gemini（Google）时同理。
-- 运行 AI 分析功能时，会从 '<https://ollama.com/library>' 加载新的及更新后的本地 AI 模型。
-- 当点击 Task 的 Action 标签以及 TaskerNet 描述中通过 '<img src=https://...>' HTML 标签定义的图片和视频来源超链接时，将会访问这些链接。示例：imggur.com、Youtube、Dropbox、Google Drive 等。
+- 从您的 Android 设备直接获取 XML 文件时，本地局域网流量。
+- 每天启动时，检查 pypi.org 以确定是否有新版本可用。
+- 如果用户界面中选择了“更新”，则从 pypi.org（通过 `pip`）更新程序。
+- 如果在图形用户界面中选择了“更新内容”，则读取文件“Changelog.md”，该文件位于“<https://github.com/mctinker/Map-Tasker>”中。
+- 在您检查 TaskerNet 是否有更新时，向 'taskernet.com' 询问有关共享项目、配置或任务的信息。请求包含共享地址以及 MapTasker 的名称和版本，不包含您配置中的任何内容。
+- 在保存 AI 分析结果时，向 “ipinfo.io” 查询您的时区，以便为文件添加日期信息。 “ipinfo.io” 可以访问您的公共 IP 地址，就像任何您访问的网站一样。
+- “报告问题”会在您的浏览器中打开 GitHub 问题的页面。“复制诊断信息”只会将报告复制到您的剪贴板中，并删除路径、名称和密钥等信息；不会发送任何内容，您需要自行阅读并粘贴。
+- 通过局域网（MCP）进行控制，仅与您的手机在本地网络中进行通信。
+- 在使用任何 OpenAI 模型进行 AI 分析时，请使用 api.openai.com。MapTasker 的输出会通过标准的 API 调用方式发送到服务器进行分析。同样适用于 Claude（Anthropic）和 Gemini（Google）。
+- 在运行 AI 分析功能时，系统将从“<https://ollama.com/library>”加载新的和更新的本地 AI 模型。
+- 当点击带有“<img src=https://...>”HTML标签的Tasker操作标签或TaskerNet描述中的图像和视频源热链接时，系统将访问这些链接。示例：imgur.com、YouTube、Dropbox、Google Drive等。
 
 ## 贡献指南
 
@@ -384,11 +406,6 @@ AI 分析功能仅在图形界面中可用。您只能针对单个 Project、Pro
 感谢您为改进 MapTasker 所提供的帮助！
 
 ## 已知问题
-
-- 对于中文、韩语或日语的名称，图表连接线会出现错位。
-- 并非所有 Task 的 Action 和 Profile 的 State/Event 编辑都受支持，因为其中一些需要仅在 Android 设备上才能获得的信息。
-
-## 贡献者
 
 [Taskometer](https://github.com/Taskomater/Tasker-XML-Info)
 

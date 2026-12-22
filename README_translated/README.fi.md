@@ -42,7 +42,7 @@
 
 > Tämä käännös on luotu automaattisesti. Mahdollisten ristiriitojen tapauksessa alkuperäinen [englanninkielinen README](../README.md) on määräävä.
 
-## Näytä, muokkaa ja analysoi Tasker-sovelluksen Project-, Profile-, Task- ja Scene-kohteita työpöytäselaimessasi (Mac/Windows 11/Linux) Taskerin varmuuskopio- tai viedyn XML-tiedoston pohjalta
+Näytä, muokkaa ja analysoi Tasker-projektisi, -profiilisi, -tehtäväsi ja -kohtauksesi työpöytäselaimessa (macOS, Windows 11 tai Linux) käyttämällä Taskerin varmuuskopiota tai vietyä XML-tiedostoa.
 
 Konfiguraatiokartta (Configuration Map)...
 ![MapTaskerin konfiguraatiokartta: project, sen profiles ja tasks värikoodattuna sisennettynä kaaviona, jossa jokaisen taskin numeroidut actions ja niiden asetukset on lueteltu alla](../documentation_images/intro.png)
@@ -62,39 +62,59 @@ Taskerin varmuuskopio tai muu Taskerin viety XML voidaan joko latata manuaalises
 
 ## Ominaisuudet
 
-- Valitsemasi tulostuksen yksityiskohtien taso, alkaen yleisestä yleiskatsauksesta erittäin yksityiskohtaiseen asetusten tasoon.
-- Näytä vain yksi projekti, profiili tai tehtävä.
-- Sisällytä/poista profiilin ja tehtävän ehdot: Tilat, tapahtumat jne.
-- Toista kaikki tai muokkaa tulosta niin, että kaikki kentät ovat linjassa.
-- Muuta ulkonäköä: valitse 'valo' tai 'tumma' -tila.
-- Tulosta käyttämällä suosikkikirjainta, ja korosta "Project", "Profile" ja "Task" -nimien avulla, esimerkiksi lihapainamalla, kursivoimalla, alleviivottamalla tai muulla tavalla.
-- Muokkaa eri tulosteen osa-alueisiin liittyviä värejä, jotta ne vastaavat mielentilaasi.
-- Sisällytä TaskerNet-kuvaukset ja/tai Taskerin asetukset.
-- Monimutkaisille asetuksille voidaan lisätä valinnaisesti sanasto, jossa on lyhenteitä (hotlinks) projekteihisi, profiileihisi, tehtäviisi ja kohtauksiisi.
-- Esitä kaavion, joka näyttää koko Tasker-asetuksesi sekä tehtävien kulun.
-- Komentoriväline tai graafinen käyttöliittymä.
-- Käytä tuotettua XML-tiedostoa tai hanki XML-tiedosto suoraan Android-laitteiltasi konfiguraation kartoittamiseen.
-- Lähetä projekteja, profiileja, tehtäviä ja kohtauksia takaisin Tasker-sovellukseen Android-laitteellasi.
-- Tallenna ja palauta suoritustilanteen asetukset.
-- Tunnista tehtävät, joissa on liian monta "toimintoa", ja jotka voisivat mahdollisesti jaettuna useiksi eri tehtäviksi.
-- "Ai-analyysi -ominaisuus mahdollistaa tietyn projektin, profiilin, tehtävän tai kohtauksen analysoinnin käyttämällä joko palvelimella toimivia ChatGPT/Claude/Gemini- tai paikallisesti toimivia Llama-malleja (Ollaman kautta).
-- Näytä tulokset suoraan käyttöliittymässä: (Konfiguraatio) Kartanäkymä, puunäkymä ja kaavionäkymä.
-- Automaattinen päivitysten havaitseminen ja valinnaisen uusien versioiden asennus.
-- Parannettu hakutoiminto ja rakenteellinen "Etsi/Korvaa" -toiminto.
-- Lisää ja muokkaa projekteja, profiileja, tehtäviä ja kohtauksia (katso [Huom. 6](#6))
-- Luettelon muutokset tietty päivämäärään mennessä.
-- Analysoi Tasker-XML:n terveyttä sekä useita muuttujia asetuksissa.
-- Vertaa XML-tiedostoa latautuneeseen XML-tiedostoon.
-- Tarkista TaskerNet-sivustolta päivitykset projekteille, profiileille ja tehtäville, ja ota ne käyttöön, jos mahdollista.
-- Tuo Tasker-objekti toisesta XML-tiedostosta, sekä kaikki sen riippuvuudet.
-- Suorita trendianalyysi nähdäksesi, onko koodisi kehittymässä (tai ei).
-- Tee inventaario kaikista asioista, joita tehtävä käyttää Android-laitteen ulkopuolella.
-- Määritä, mikä "laukeaa" tietyn ehdon (tilanteen tai tapahtuman) perusteella.
-- Tutki tehtävän logiikkaa ja vertaile yhtä suoritusta toiseen.
-- Käytä Android-laitteessa reaaliaikaista valvontaa nähdäksesi, mitkä profiilit ja tehtävät aktivoituvat.
-- Tunnista, mitkä asiat kuluttavat akkusi nopeasti.
-- Vie kaikki tekstit, joita henkilö lukee (Flash, Notify, Say, dialogit, kohtausnimet), taulukoiksi, jotka voidaan kääntää tai muokata, ja palauta muokatut tekstit.
-- Hallitse globaaleja muuttujia: tarkista, missä ne on määritetty ja luettu, nimeä yksi muuttuja uudelleen kaikissa paikoissa, muuta sen arvoa ja lähetä se puhelimelle.
+### Näytä määrityksesi
+
+- Valitse haluamasi yksityiskohtaisuustaso ulostulolle, alkaen yleiskatsauksesta ja päättyen erittäin yksityiskohtaiseen kuvaan määrityksestäsi.
+- Näytä vain yksi projekti, profiili, tehtävä tai näkymä... tai koko XML-konfiguraatio.
+- Sisällytä/poista profiilin ja tehtävän ehdot: tilat, tapahtumat jne.
+- Voit joko suoratoistaa kaiken tai muotoilla tulosteen siistimmäksi kohdistamalla kaikki kentät.
+- Näytä koko Tasker-kokoonpanosi kaavio sekä tehtävien työnkulku.
+- Muuta ulkoasua: valitse joko 'vaalea' tai 'tumma' teema, suosikkifonttisi sekä eri osien värit.
+- Korosta projekti-, profiili- ja tehtävänimiä käyttämällä kursivointia, lihavointia, taustaväriä ja/tai alleviivausta.
+- Lisää TaskerNet-kuvaukset ja/tai Tasker-asetukset.
+- Monimutkaisissa kokoonpanoissa voit halutessasi sisällyttää pikayhteyslinkkien sanaston, joka viittaa projekteihisi, profiileihisi, tehtäviisi ja näkymiisi.
+- Parannettu haku ja jäsennelty Etsi ja korvaa -toiminto.
+- Lisää muistiinpanoja ja tunnisteita projekteihisi, profiileihisi, tehtäviisi ja näkymiisi.
+- Määritä, milloin jokin tapahtuma käynnistyy, tietyn ehdon (tilan tai tapahtuman) perusteella.
+
+### Muokkaa ja päivitä
+
+- Lisää ja muokkaa projekteja, profiileja, tehtäviä ja näkymiä.
+- Tuo Tasker-objekti toisesta XML-tiedostosta ja kaikki sen riippuvuudet.
+- Muunna vanha Scene-kokoonpano Scenes V2 -luonnokseksi.
+- Hallitse globaaleja muuttujia: näe, missä ne on määritetty ja mistä niitä käytetään, nimeä ne uudelleen kaikkialla, muuta niiden arvoa ja lähetä ne puhelimeesi.
+- Kerää kaikki käyttäjän näkemät tekstit (Flash-, Notify-, Say-ilmoitukset, valintaikkunat, kohteiden nimet) taulukkomuotoon, jotta niitä voidaan kääntää tai muokata, ja aseta muokatut tekstit takaisin.
+- Käytä nimeämis- ja rakenneohjeita ja jaa suuri projekti pienempiin osiin.
+- Projektien riippuvuudet: tarkastele, mitkä projektit käyttävät muiden projektien sisältämiä tehtäviä, näkymiä ja globaaleja muuttujia, ja mitkä niistä voidaan jakaa vain yhdessä.
+
+### Analysoi ja tarkista
+
+- Analysoi Tasker-XML-tiedoston kunto ja tutki lukuisat muuttujat koko kokoonpanossa.
+- Etsi tehtävät, joissa on liian monta toimintoa, ja jotka kannattaisi mahdollisesti jakaa useampaan tehtävään. Etsi myös tehtävät, jotka ovat lähes identtisiä toistensa kanssa.
+- Yhteensopivuuden tarkistus: Tarkista, mitkä toiminnot, tapahtumat ja tilat, joita kokoonpanosi käyttää, ovat peräisin uudemmasta Tasker-versiosta kuin kohdeversiosi, ja missä niitä kaikkia käytetään.
+- Puuttuvat resurssit: etsi tiedostot, kansiot, kuvat, äänet, kohtaukset ja sovellukset, joihin Tasker-tehtäväsi viittaavat, mutta joita ei ole puhelimessasi.
+- Luo luettelo kaikista Taskerin käyttämistä ulkoisista resursseista ja kaikesta, mitä siihen tulee ulkopuolelta.
+- Lisäosien käytöstä luopumisen opas: Etsi Taskerin nykyään itse suorittamat käyttämäsi lisäosat, selvitä mitkä sisäänrakennetut ominaisuudet korvaavat ne ja missä lisäosia käytetään.
+- Uuden puhelimen tarkistuslista: kaikki asennettavat, myönnettävät, syötettävät ja käytettävät asetukset uudessa puhelimessa, verrattuna jo määritettyyn puhelimeesi, edistymisesi tallentaen.
+- AI-analyysi - Valitse analysoitava kohde (projekti, profiili, tehtävä tai näkymä) ja käytä analyysiin joko palvelinpohjaista ChatGPT/Claude/Gemini-mallia tai paikallisesti asennettua Llama-mallia (Ollaman kautta).
+- Vertaa XML-tiedostoa ladattuun XML-tiedostoon, listaa muutokset tietystä päivämäärästä lähtien ja suorita trendianalyysi nähdäksesi, onko koodisi parantunut (vai ei).
+- Käy läpi Taskin logiikka vaihe vaiheelta ja vertaa eri suorituskertoja.
+- Selvitä, mikä kuluttaa akkua eniten.
+
+### Työskentele Android-laitteesi kanssa
+
+- Käytä vietyä XML-tiedostoa tai hae XML-tiedosto suoraan Android-laitteestasi konfiguraation määrittämistä varten.
+- Lähetä projektit, profiilit, tehtävät ja näkymät takaisin Taskeriin Android-laitteellasi.
+- Käynnistä reaaliaikainen valvonta Android-laitteessa, jotta näet, mitkä profiilit ja tehtävät käynnistyvät.
+- Tarkista TaskerNetistä projektien, profiilien ja tehtävien päivitykset ja asenna ne, jos niitä on saatavilla.
+- Jos käytössäsi on Tasker-versio 6.8.1 beta tai uudempi, voit yhdistää tämän tietokoneen puhelimeesi, jolloin Taskerin paikallinen ohjaus (MCP) toimii. Tällöin voit käyttää sen toimintoja konsolista, joka kysyy käyttäjältä vahvistuksen ennen kuin tehdään muutoksia puhelimeen.
+
+### Tee se haluamallasi
+
+- Komentorivikäyttöliittymä tai graafinen käyttöliittymä. Myös tarkistukset, vertailut, muutosten seuranta, trendianalyysi ja vienti voidaan suorittaa ilman ikkunaa, esimerkiksi päivittäisenä tarkistuksena (katso [Raportit komentoriviltä](#reports-from-the-command-line)).
+- Tallenna ja palauta suoritusaikaiset asetukset.
+- Uusien versioiden automaattinen etsiminen ja valinnainen asennus.
+- Kopioi vianmääritystiedot. Valitsemalla tämän vaihtoehdon kohdasta ”Ilmoita ongelmasta” kopioidaan leikepöydälle ohjelman versio, järjestelmätiedot ja viimeisimmät ongelmat, jolloin tiedot, kuten polut, nimet ja avaimet, on poistettu. Näin virheilmoitukseen voidaan liittää kaikki tarvittavat tiedot ongelman syyn selvittämiseksi.
 
 ## Ohjelman riippuvuudet
 
@@ -112,45 +132,49 @@ Taskerin varmuuskopio tai muu Taskerin viety XML voidaan joko latata manuaalises
 
 Tämä ohjelma ja kaikki sen esivaatimukset vievät noin 230 Mt tilaa. Suositellaan asentamista virtuaaliympäristöön (vaihtoehto 2).
 
-1- Asenna MapTasker syöttämällä jokin seuraavista komennoista terminaaliin/komentoriville:
+| | pip| uv |
+|---|---|---|
+| Asenna| `python -m pip install maptasker -U` | `uv add maptasker` |
+| Asenna käyttäen AI-analyysiä| `python -m pip install "maptasker[ai]" -U` | `uv add "maptasker[ai]"` |
+| Suorita| `maptasker` | `uv run maptasker` |
 
-     ```python -m pip install maptasker -U```
-                 ...TAI...
-     ```uv add maptasker```
+AI-analyysitoiminnot vaativat lisäkirjastoja (OpenAI, Anthropic, Google ja Ollama). MapTasker ei asenna niitä automaattisesti; jos haluat käyttää niitä, asenna MapTasker `ai`-lisäosan kanssa, kuten toisella rivillä on esitetty.
+
+### Asennetaan virtuaaliympäristöön
+
+`xxx` on hakemisto, johon haluat asentaa virtuaalisen ympäristön.
 
 2- Asentaaksesi sen virtuaaliseen ympäristöön, kirjoita seuraava komento terminaaliin/komentoriville:
 
-  pip:n kautta...
-  - `cd xxx`, missä 'xxx' on hakemisto, johon haluat asettaa virtuaaliympäristön.
-  - `python -m venv venv`
-  - Aktivoi virtuaaliympäristö...
-    MAC/Linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
-  - `pip install maptasker`
+```
+cd xxx
+python -m venv venv
+source venv/bin/activate          # macOS/Linux
+venv\Scripts\activate             # Windows
+pip install maptasker
+```
 
   ...tai...
 
-  uv:n kautta...
-  - `cd xxx`, missä 'xxx' on hakemisto, johon haluat asettaa virtuaaliympäristön.
-  - `uv venv`
-  - Aktivoi virtuaaliympäristö...
-    MAC/Linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
-  - `uv pip install maptasker`
-
-- AI-analyysiominaisuudet tarvitsevat ylimääräisiä kirjastoja (OpenAI, Anthropic, Google ja Ollama). MapTasker ei asenna niitä puolestasi; jos haluat ne, asenna MapTasker sen sijaan `ai`-lisäosan kanssa:
-
-     ```python -m pip install "maptasker[ai]" -U```
-                 ...TAI...
-     ```uv add "maptasker[ai]"```
+```
+cd xxx
+uv venv
+source .venv/bin/activate         # macOS/Linux
+.venv\Scripts\activate            # Windows
+uv pip install maptasker
+```
 
 ## Käyttö
 
-- Syötä komento:
+### Pikaohje
 
-     ```maptasker```
-     ...tai, jos käytät uv:tä virtuaaliympäristön hallintaan...
-     ```uv run maptasker```
+1. Suorita `maptasker` (tai `uv run maptasker`). MapTasker-ikkunassa avautuu selainikkuna osoitteessa `http://127.0.0.1:8080` tai seuraava vapaa portti, jos portti 8080 on käytössä.
+2. Lataa konfiguraatio kohdasta **Suoritus**, joka löytyy oikeanpuoleisesta paneelista:
+   - **Valitse paikallinen XML-tiedosto**: Valitse tietokoneelta Taskerin varmuuskopio- tai vientitiedosto (XML).
+   - **Lataa esimerkkikonfiguraatio**: tämä on luotu näytekopio, jonka avulla voit tutustua ohjelmaan, jos sinulla ei ole omaa konfiguraatiota käytettävissä.
+   - **Hae XML-tiedot Android-laitteesta**: hae tiedot puhelimestasi (katso [Huomautus 2](#2)).
+3. Valitse **Kartta**, **Kaavio** tai **Puunäkymä** kohdasta **Näyttötavat**. Vasemmalla olevat asetukset (tarkkuustaso, ehdot, nimet, fontti) määrittävät, mitä näytetään.
+4. Kirjoita yläosassa oikeanpuoleiseen paneeliin hakukenttään **Etsi komento...** löytääksesi muita työkaluja, kuten Health Check, Compatibility Check tai Missing Resources.
 
 ### Raportit komentorivilta
 
@@ -167,9 +191,17 @@ maptasker -text apply -table edited.csv -file backup.xml  # put the edited table
 maptasker -watch ~/TaskerBackups                        # record each new backup in the history
 ```
 
-- **`-file`** hyväksyy varmuuskopion tai kansion (uusinta `.xml`-tiedostoa käytetään). `-outdir` valitsee, minne tiedostot kirjoitetaan, ja `-save` tallentaa raportin myös tiedostona, kuten ikkuna tekee.
-- **Vain raportti, ja ainoastaan raportti, menee vakiotulosteeseen (standard output)**; kaikki muu menee vakiovirhetulosteeseen, jolloin `maptasker -healthcheck -file backup.xml > report.txt` tuottaa siistin raportin.
-- **Poistumiskoodit (Exit codes)** antavat skriptille mahdollisuuden toimia tuloksen perusteella:
+- **`-file`** ottaa varmuuskopion tai käyttää kansiota (josta käytetään uusin **`.xml`** -tiedosto). **`-outdir`** määrittää, minne tiedostot tallennetaan, ja **`-save`** tallentaa myös raportin tiedostona, kuten ikkunassa tehdään.
+- **Raportti lähetetään ainoastaan vakiotulostevirtaan**; kaikki muu lähetetään vakiovirhevirtaan, joten `maptasker -healthcheck -file backup.xml > report.txt` tuottaa selkeän raportin.
+
+- **Historia.** Ladattu varmuuskopio tallennetaan kokoonpanohistoriaan, jota `-changes_since` käyttää.
+  - `-watch FOLDER` tallenta jokaisen uuden, valmiin varmuuskopion, joka ilmestyy `FOLDER`:ään, ja tiedostopäivämäärä merkitään, joten historia täyttyy päivinä, jolloin et edes avaa MapTaskeria.
+  - `-watch FOLDER -once` tarkistaa kerran, suoritettavan ajoitetun tehtävän osalta.
+  - Historia tallennetaan `MapTasker_Timeline`-kansioon, joka sijaitsee MapTaskerin käynnistyskansiossa. Aikataulutetun tehtävän tulisi käyttää `-history_dir`-asetusta viittaamaan samaan kansioon kuin ikkunakin.
+
+- **Muut asetukset eivät muutu.** Nämä suoritukset eivät koskaan avaa selainta eivätkä muuta ikkunan tallentamia asetuksia.
+
+- **Palautuskoodit** mahdollistavat sen, että skripti reagoi tulokseen:
 
   | Koodi | Merkitys |
   |---|---|
@@ -184,16 +216,13 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
   | 7 | Virheellinen valinta, kuten väärä väri, tuntematon `-fail_on`-arvo, tai tiedoston vertaaminen itseensä |
   | 8 | Pyyntö Tasker-palvelinta ajavalle Android-laitteelle epäonnistui |
 
-- **Historia.** Jokainen ladattu varmuuskopio tallennetaan konfiguraatiohistoriaan, jota `-changes_since` lukee. `-watch FOLDER` tallentaa jokaisen uuden, täydellisen varmuuskopion, joka ilmestyy `FOLDER`-kansioon, tiedoston päivämäärän mukaan, jolloin historia täyttyy myös niinä päivinä, kun et koskaan avaa MapTaskeria; `-watch FOLDER -once` tarkistaa vain yhden kerran, ajoitettua työtä varten. Historia säilytetään `MapTasker_Timeline`-kansiossa siinä hakemistossa, josta MapTasker käynnistetään, niin ajoitetun työn tulisi käyttää `-history_dir`-valintaa osoittamaan samaan kansioon, jota ikkuna käyttää.
-- **Mikään muu ei muutu.** Nämä ajot eivät koskaan avaa selainta, eivätkä koskaan kirjoita uudelleen asetuksia, joita ikkuna säilyttää.
-
 ## Ohjelman tulosteet
 
 MapTasker tuottaa useita tulostetiedostoja, sekä työpöydälle että Android-laitteelle.
 
 Katso [wiki](https://github.com/mctinker/Map-Tasker/wiki/Generated-Output) saadaksesi täydellisen luettelon MapTaskerin tuottamista tulosteista.
 
-## Lisää: [[Ajonaikaiset asetukset]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[Esimerkkejä ajonaikaisista asetuksista]](https://github.com/mctinker/Map-Tasker/wiki/Sample-Runtime-Options)&nbsp;&nbsp;&nbsp;[[Esimerkkituloste]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
+## Lisää: [[Runtime-asetukset]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[Esimerkkituloste]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
 
 ## Projektin rakenne
 
@@ -253,9 +282,10 @@ V: Edellytykset:
 
 1- Selaimen ja Android-laitteen on oltava samassa paikallisverkossa.
 
-2- Seuraavat kaksi esimerkkiprojektia Tasker-ohjelmalle, jotka on suunniteltu Android-laitteellesi, ja jotka on asennettava sekä kaikki profiilit käytössä:
-  ['Http Server Example' Tasker-projekti](https://shorturl.at/bwCD4)
-  ['Tasker HTTP API' Tasker-projekti](https://shorturl.at/hlTj0)
+2- Seuraavat kaksi esimerkki-Tasker-projektia on asennettava kohde-Android-laitteeseen, ja niissä kaikkien profiilien on oltava käytössä:
+
+  ['HTTP-palvelinesimerkki' Tasker -projekti](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example)
+['Tasker HTTP API' Tasker -projekti](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API)
 
 Lisätietoja on saatavilla tämän ohjeen [kohdassa 2](#2).
 
@@ -282,11 +312,11 @@ Yksityiskohdat joistakin kohdista, jotka mainittiin "Vianmääritys ja usein kys
 
 Hakeaksesi Tasker-XML-tiedoston suoraan:
 
-- Varmista, että sekä tietokone- että Android-laitteet ovat samassa paikallisessa verkossa ja että Tasker-sovellus on käynnissä.
-- ['Http Server Example' - Tasker-projekti](https://shorturl.at/bwCD4) ja ['Tasker HTTP API' - Tasker-projekti](https://shorturl.at/hlTj0) on asuttava ja aktiivisia Android-laitteella, kun palvelin on käynnissä. Muista suorittaa "Update GD HTTP Info" -tehtävä ja (vain ensimmäisellä kerralla) syöttää Google Drive -tunnuksesi, kun sitä pyydetään.
-  - HUOMIO: MapTaskerissä on mahdollisuus asentaa "Http Server Example" -ohjelma automaattisesti. Löydät tämän vaihtoehdon "Hanki XML ANDROID-LAITTEESTA" -kohdasta. Mutta jotta tämä toimii, sinun on *tietty* että "Tasker HTTP API" on jo asennettu.
-- Kun tiedosto on ladattu, se tallennetaan työpöydälle, ja sitä ei tarvitse ladata uudelleen, ellei sitä ole muutettu.
-- Muut MapTaskerin ominaisuudet pyytävät ensin sinulta Android-laitteellasi käyttöoikeuden kyseiselle ominaisuudelle.
+- Varmista, että sekä tietokone että Android-laite ovat samassa paikallisessa verkossa ja että Tasker on käynnissä.
+- Sekä ['Http Server Example' Tasker -projekti](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example) että ['Tasker HTTP API' Tasker -projekti](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API) on oltava asennettuna ja aktiivisena Android-laitteessa, ja palvelimen on oltava käynnissä. Muista suorittaa tehtävä "Päivitä GD HTTP -tiedot" ja (vain ensimmäisellä käyttökerralla) syöttää Google Drive -tunnuksesi, kun sitä pyydetään.
+  - HUOM: MapTaskerissä on mahdollisuus asentaa valmis ”Http Server Example” -esimerkki. Tämä asennusvaihtoehto löytyy ”HAE XML-TIETOJA ANDROID-LAITTEESTA” -valikosta. Jotta tämä toimisi, sinulla täytyy kuitenkin olla ”Tasker HTTP API” asennettuna etukäteen.
+- Kun tiedosto on haettu, XML-tiedosto tallennetaan työpöydälle, eikä sitä tarvitse ladata uudelleen, ellei sitä ole muutettu.
+- Useita muita MapTasker-ominaisuuksia pyytävät ensin luvaksesi käyttää niitä Android-laitteellasi.
 
 ### 3
 **AI-tuki**
@@ -295,24 +325,16 @@ AI-analyysi on käytettävissä vain graafisen käyttöliittymän kautta. Voit s
 
 Llama-pohjaiset mallit on tuettuja [Ollaman](https://ollama.com/) kautta, joka sinun täytyy manuaalisesti ladata, asentaa ja ajaa kerran palvelimen asettamiseksi työpöydällesi. MapTasker lataa Llama-mallit puolestasi dynaamisesti, jos niitä ei ole vielä ladattu.
 
-AI-tukimoduuleja ei asenneta oletuksena, kun MapTasker asennetaan. Sen sijaan ne asennetaan dynaamisesti, kun tiettyä AI-pyyntöä käytetään ensimmäistä kertaa. Tällä tavalla, jos et aio käyttää AI:ta, sinulle ei koidu tätä ylimääräistä kuormaa.
+MapTasker ei sisällä AI-kirjastoja (OpenAI, Anthropic, Google ja Ollama), eikä se asenna niitä automaattisesti. Jos haluat käyttää AI-analyysejä, asenna MapTasker `ai`-lisäosan (tai `pip install "maptasker[ai]"`- tai `uv add "maptasker[ai]"`-lisäosan) kanssa. Jos suoritat analyysin ilman tarvittavaa kirjastoa, MapTasker näyttää varoituksen, jossa kerrotaan puuttuvan paketin nimi ja asennuskomento. Näin ollen, jos et aio käyttää AI-toimintoja, sinun ei tarvitse asentaa ylimääräisiä kirjastoja.
 
 ## Sovelluksen muokkaukseen ja analyysiin liittyvät varoitukset
 **MapTaskerin muokkaukseen ja analyysiin liittyvät varoitukset**
 
-Katso [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.txt)-dokumentti saadaksesi lisätietoja.
+Lisätietoja on dokumentissa [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.md).
 
 ## Tehtävälista (ei erityisessä järjestyksessä)
 
 - [x] Tehtävätestit – Tallenna ja vertaile tehtävien vaiheiden sessioita ennen ja jälkeen muutosten tekemisen
-
-- [x] TaskerNet-kuvaukset: lisää/muokkaa.
-
-- [x] Lisää vaatimukset TaskerNet-kuvaan
-
-- [x] Muuttujien hallinta
-
-- [x] Lisäosien poistoneuvoja
 
 - [x] Lämpökartta, joka näyttää reaaliaikaiset tulipalot tietyn ajanjakson aikana, paljastaa, milloin tulipalot tapahtuvat.
 
@@ -322,29 +344,29 @@ Katso [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.txt)-
 
 - [ ] Omat mallikirjastot: Tallenna uudelleenkäytettäviä toimintojaksoja, tehtäviä ja profiilimalleja ja lisää ne parametrien avulla.
 
-- [ ] Selkeät, helpottavat selitykset kartalla: tekoälyn luoma, välimuistiin tallennettu ja muokattava lyhyt yhteenveto jokaisesta profiilista ja tehtävästä
-
-- [ ] Dokumentaation sivuston vienti: linkitetty koko, joka koostuu Markdown- tai HTML-sivuista, yksi jokaiselle Projektille, Profilille, Tehtävälle ja Kohtaukselle, sekä kuvioista
-
 - [ ] Kolmen tietojen yhdistäminen, jotta kaksi erillistä varmuuskopioa voidaan yhdistää
-
-- [ ] Projektin riippuvuussuunnitelma
 
 ## Tietosuojaseloste
 
 Mitään tietoja ei kerätä ja lähetetä verkon yli minulle tai millekään kolmannelle osapuolelle, lukuun ottamatta alla lueteltuja (verkkoliikenne).
 
+AI-avainesi säilytetään käyttöjärjestelmäsi avainhallinnassa (macOS:ssä Keychain, Windowsissa Credential Manager, Linuxissa Secret Service). Vain sellainen tietokone, jossa ei ole avainhallintaa, saa avaimet tiedostona, joka tallennetaan omaan konfiguraatiokansioosi ja jonka voit lukea itse.
+
 Kun ilmoitat virheestä, sinua pyydetään todennäköisesti toimittamaan virheen tulosteloki ja XML-tiedostosi, joita molempia käytetään vain ohjelman virheenkorjaukseen ja jotka poistetaan sen jälkeen välittömästi.
 
 Verkkoliikenne on seuraavaa:
 
-- Paikallinen LAN-liikenne, kun XML haetaan suoraan Android-laitteestasi.
-- Käynnistyksen yhteydessä kerran päivässä tarkistetaan pypi.com:sta, on uusi versio saatavilla.
-- Ohjelma päivitetään pypi.com:sta (via 'pip'), jos "Upgrade" valitaan graafisessa käyttöliittymässä.
-- Tiedosto 'Changelog.md' luetaan osoitteesta '<https://github.com/mctinker/Map-Tasker>', jos "What's New" valitaan graafisessa käyttöliittymässä.
-- chatgpt.com-palvelua käytetään, kun AI-analyysiä käytetään jonkin OpenAi-mallin kanssa. MapTaskerin tuloste lähetetään palvelimelle vakiomuotoisen API-kutsun kautta analysoitavaksi. Sama pätee Claudeen (Anthropic) ja Geminiin (Google).
-- Uusia ja päivitettyjä paikallisia AI-malleja ladataan osoitteesta '<https://ollama.com/library>', kun AI-analyysiominaisuutta käytetään.
-- Task-action-tunnisteissa ja TaskerNet-kuvauksissa '<img src=https://...>' HTML-tagilla määritellyt kuva- ja videolähteiden hyperlinkit avataan, kun niitä klikataan. Esimerkkejä: imggur.com, Youtube, Dropbox, Google Drive jne.
+- Paikallinen LAN-liikenne, kun XML-tiedot haetaan suoraan Android-laitteestasi.
+- Kun ohjelma käynnistetään kerran päivässä, tarkistetaan sivustolta pypi.org, onko uusi versio saatavilla.
+- Päivitä ohjelma osoitteesta pypi.org (`pip`:n kautta), jos käyttöliittymässä on valittu ”Päivitä”.
+- Lue tiedosto ’Changelog.md’ kansiosta ’<https://github.com/mctinker/Map-Tasker>’, jos ”Uudet ominaisuudet” on valittu käyttöliittymässä.
+- Kun tarkistat TaskerNetistä päivityksiä, kysy 'taskernet.com'-palvelimelta tietoja jaetusta projektista, profiilista tai tehtävästä. Pyynnössä välitetään jaetun kohteen osoite sekä MapTaskerin nimi ja versio, mutta mitään tietoja käyttäjän omasta konfiguraatiosta ei lähetetä.
+- Kun AI-analyysi tallennetaan, hae aikavyöhykkeesi osoitteesta 'ipinfo.io', jotta tiedostoon voidaan lisätä päivämäärä. ipinfo.io näkee julkisen IP-osoitteesi, aivan kuten mikä tahansa muu verkkosivusto, jolla vierailet.
+- ’Ilmoita ongelmasta’ avaa GitHubin ongelmasivun selaimessa. ’Kopioi vianmääritystiedot’ tallentaa raportin leikepöydälle, josta polut, nimet ja avaimet on poistettu; mitään tietoja ei lähetetä, vaan voit lukea ja liittää raportin itse.
+- LAN-yhteyden (MCP) kautta tehtävä ohjaus koskee vain puhelintasi paikallisessa verkossa.
+- Käytä osoitetta api.openai.com, kun käytät AI-analyysiä minkä tahansa OpenAi-mallin kanssa. MapTaskerin tuloste lähetetään palvelimelle analysoitavaksi tavallisen API-pyynnön kautta. Sama koskee myös Claude- (Anthropic) ja Gemini- (Google) -malleja.
+- Uudet ja päivitetty AI-mallit ladataan paikallisesti kansiosta '<https://ollama.com/library>', kun AI-analyysitoimintoa käytetään.
+- Kun kuvaa tai videota sisältävää linkkiä klikataan, siihen pääsee käsiksi. Linkit ovat määritelty Tasker-toimintojen kuvauksissa ja TaskerNet-kuvauksissa käytetyn ‘<img src=https://...>’-HTML-tagin avulla. Esimerkkejä: imgur.com, Youtube, Dropbox, Google Drive jne.
 
 ## Osallistuminen
 
@@ -384,11 +406,6 @@ Osallistumiset ovat tervetulleita! Tässä muutamia tapoja osallistua MapTaskeri
 Arvostamme apuasi MapTaskerin kehittämisessä!
 
 ## Tunnetut ongelmat
-
-- Kaavion yhdysviivat ovat väärin kohdistettuja, jos nimet ovat kiinaksi, koreaksi tai japaniksi.
-- Kaikkia Task-toimintoja ja Profile-tilojen/tapahtumien muokkauksia ei tueta, koska jotkin vaativat tietoja, jotka ovat saatavilla vain Android-laitteella.
-
-## Osallistujat
 
 [Taskometer](https://github.com/Taskomater/Tasker-XML-Info)
 

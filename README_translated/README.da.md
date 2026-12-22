@@ -222,7 +222,7 @@ MapTasker genererer en række outputfiler, både på skrivebordet og på Android
 
 Se [wikien](https://github.com/mctinker/Map-Tasker/wiki/Generated-Output) for en komplet liste over MapTaskers genererede output.
 
-## Mere: [[Kørselsindstillinger]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[Eksempler på kørselsindstillinger]](https://github.com/mctinker/Map-Tasker/wiki/Sample-Runtime-Options)&nbsp;&nbsp;&nbsp;[[Eksempel på output]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
+## Flere: [[Runtime-indstillinger]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[Eksempel på output]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
 
 ## Projektstruktur
 
@@ -282,9 +282,10 @@ S: Forudsætninger:
 
 1- Browseren og Android-enheden skal være på samme lokale netværk.
 
-2- De følgende to eksempler på Tasker-projekter på din mål-Android-enhed, som begge skal installeres med alle profiler aktiveret:
-  ['Eksempel på HTTP-server' Tasker-projekt](https://shorturl.at/bwCD4)
-  ['Tasker HTTP API' Tasker-projekt](https://shorturl.at/hlTj0)
+2- Følgende to eksempel-Tasker-projekter skal være installeret på din Android-enhed, og alle profiler i dem skal være aktiverede:
+
+  [Tasker-projektet 'Http Server Example'](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example)  
+  [Tasker-projektet 'Tasker HTTP API'](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API)
 
 Yderligere detaljer findes i afsnittet [Note 2](#2) i denne README-fil.
 
@@ -311,11 +312,11 @@ Detaljer om nogle af de punkter, der er nævnt i afsnittet "Fejlfinding og ofte 
 
 For at hente Tasker-XML-filen direkte:
 
-- Sørg for, at både desktop- og Android-enheder er på samme lokale netværk, og at Tasker er i gang.
-- Projekterne '['Http Server Example' Tasker Projekt](https://shorturl.at/bwCD4) og '['Tasker HTTP API' Tasker Projekt](https://shorturl.at/hlTj0) skal begge være installeret og aktive på Android-enheden, med serveren i gang. Husk at køre "Update GD HTTP Info"-opgaven og (kun første gang) indtaste dit Google Drive-ID, når du bliver bedt om det.
-  - VIGTIGT: MapTasker har mulighed for at installere 'Http Server Example' for dig. Du finder denne mulighed under panelet 'HENT XML FRA ANDROID-ENHED'. Men du *skal* have 'Tasker HTTP API' installeret, før dette virker.
-- Når den er hentet, gemmes XML-filen på dit skrivebord, og den behøver ikke at hentes igen, medmindre den er blevet ændret.
-- Forskellige andre funktioner i MapTasker vil først bede dig om at give tilladelse på din Android-enhed for at kunne bruge den pågældende funktion.
+- Sørg for, at både din computer og din Android-enhed er på det samme lokale netværk, og at Tasker kører.
+- Både Tasker-projektet ['Http Server Example'](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example) og Tasker-projektet ['Tasker HTTP API'](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API) skal være installeret og aktiveret på Android-enheden, og serveren skal være startet. Husk at køre opgaven "Opdater GD HTTP-info", og (kun første gang) indtaste dit Google Drive-id, når du bliver bedt om det.
+  - BEMÆRK: MapTasker har mulighed for at installere eksemplet 'Http Server' for dig. Du kan finde denne mulighed under panelet 'HENT XML FRA ANDROID-ENHEDEN'. Men du *skal* have 'Tasker HTTP API' forudinstalleret, for at dette kan fungere.
+- Når XML-filen er hentet, gemmes den på din skrivebord, og du behøver ikke at hente den igen, medmindre den er blevet ændret.
+- Før du kan bruge forskellige andre funktioner i MapTasker, vil du blive bedt om at give tilladelse på din Android-enhed til at aktivere den pågældende funktion.
 
 ### 3
 **AI-understøttelse**

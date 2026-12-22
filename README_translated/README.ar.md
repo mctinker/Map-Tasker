@@ -170,11 +170,11 @@ uv pip install maptasker
 
 ### ابدأ بسرعة
 
-1. تشغيل `maptasker` (أو `uv run maptasker`). سيتم فتح علامة تبويب في المتصفح داخل نافذة MapTasker، على العنوان `http://127.0.0.1:8080`، أو على أول منفذ متاح إذا كان المنفذ 8080 قيد الاستخدام.
-2. تحميل ملف إعداد، ضمن قسم **التشغيل** في اللوحة الموجودة على اليمين:
-   - **احصل على ملف XML محلي**: اختر ملف نسخة احتياطية أو ملف XML تم تصديره من Tasker موجود على هذا الكمبيوتر.
-   - **تحميل ملف إعداد تجريبي**: ملف نسخة احتياطية وهمي يمكنك استخدامه للاطلاع والتجربة، في حالة عدم وجود ملف لديك.
-   - **استرداد ملف XML من جهاز أندرويد**: قم باسترداده من هاتفك (راجع [ملاحظة 2](#2)).
+1. تشغيل `maptasker` (أو `uv run maptasker`). سيتم فتح علامة تبويب في المتصفح على نافذة MapTasker، على المنفذ `http://127.0.0.1:8080`، أو المنفذ المتاح التالي إذا كان المنفذ 8080 قيد الاستخدام.
+2. تحميل ملف إعداد، ضمن قسم "**التنفيذ**" في اللوحة الموجودة على اليمين:
+   - **الحصول على ملف XML محلي**: اختر ملف XML يحتوي على نسخة احتياطية من Tasker أو ملفًا تم تصديره من Tasker موجود على هذا الكمبيوتر.
+   - **تحميل ملف تجريبي**: ملف نسخ احتياطي وهمي يمكنك استخدامه للاطلاع عليه، في حالة عدم وجود ملف لديك.
+   - **احصل على ملف XML من جهاز الأندرويد**: قم باستخراجه من هاتفك (راجع [ملاحظة 2](#2)).
 3. انقر على **خريطة** أو **مخطط** أو **شجرة** ضمن **طرق العرض**. الخيارات الموجودة على اليسار (مستوى التفاصيل، والشروط، والأسماء، والخط) تحدد ما سيتم عرضه.
 4. اكتب **"ابحث عن أمر..."** في أعلى الجزء الأيمن من اللوحة للعثور على أي من الأدوات الأخرى، مثل "فحص الحالة" أو "فحص التوافق" أو "الموارد المفقودة".
 
@@ -224,7 +224,7 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
 
 راجع [الويكي (wiki)](https://github.com/mctinker/Map-Tasker/wiki/Generated-Output) للحصول على قائمة كاملة بالمخرجات التي يُنتجها MapTasker.
 
-## للمزيد: [[خيارات وقت التشغيل]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[أمثلة على خيارات وقت التشغيل]](https://github.com/mctinker/Map-Tasker/wiki/Sample-Runtime-Options)&nbsp;&nbsp;&nbsp;[[نموذج مخرجات]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
+## المزيد: [[خيارات وقت التشغيل]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[مثال على المخرجات]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
 
 ## بنية المشروع
 
@@ -284,9 +284,10 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
 
 1- أن يكون المتصفح وجهاز Android على نفس الشبكة المحلية.
 
-2- فيما يلي نموذجان لمشاريع Tasker على جهاز Android المستهدف، وكلاهما يجب تثبيته مع تمكين جميع الملفات التعريفية:
-  [مشروع "مثال خادم HTTP" لـ Tasker](https://shorturl.at/bwCD4)
-  [مشروع "واجهة برمجة تطبيقات HTTP" لـ Tasker](https://shorturl.at/hlTj0)
+2- فيما يلي نموذجان لمشاريع Tasker على جهاز Android المستهدف، ويجب تثبيت كليهما مع تمكين جميع الملفات الشخصية:
+
+  [مشروع Tasker 'Http Server Example'](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example)  
+  [مشروع Tasker 'Tasker HTTP API'](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API)
 
 يمكن العثور على مزيد من التفاصيل في القسم [الملاحظة 2](#2) من هذا المستند.
 
@@ -313,11 +314,11 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
 
 للحصول على ملف Tasker XML مباشرة:
 
-- تأكد من أن كلا من جهاز الكمبيوتر وجهاز Android متصلان بنفس الشبكة المحلية وأن تطبيق Tasker قيد التشغيل.
-- يجب تثبيت مشروعي Tasker ['Http Server Example'](https://shorturl.at/bwCD4) و ['Tasker HTTP API'](https://shorturl.at/hlTj0) وتشغيلهما على جهاز Android، مع تشغيل الخادم. تذكّر تشغيل المهمة "Update GD HTTP Info" و(في المرة الأولى فقط) إدخال معرّف Google Drive عند المطالبة.
-  - ملاحظة: يتيح لك برنامج MapTasker خيار تثبيت "مثال خادم HTTP" نيابةً عنك. يمكنك العثور على هذا الخيار ضمن قسم "الحصول على بيانات XML من جهاز Android". ولكن، *يجب* أن يكون "واجهة برمجة تطبيقات HTTP لـ Tasker" مثبتًا مسبقًا حتى يعمل هذا الخيار.
-- بمجرد استرجاعها، يتم حفظ ملف XML على سطح المكتب، ولا يلزم إعادة استرجاعه باستمرار إلا إذا تم تعديله.
-- ستحتاج أيضًا إلى منح تطبيق MapTasker صلاحيات معينة على جهاز Android الخاص بك حتى يتمكن من تشغيل بعض الميزات.
+- تأكد من أن جهاز الكمبيوتر وجهاز Android متصلان بنفس الشبكة المحلية وأن تطبيق Tasker قيد التشغيل.
+- يجب تثبيت وتشغيل كل من [مشروع Tasker المسمى 'Http Server Example'](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example) و[مشروع Tasker المسمى 'Tasker HTTP API'](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API) على جهاز Android، مع تشغيل الخادم. تذكر تشغيل مهمة "Update GD HTTP Info" وإدخال معرف Google Drive الخاص بك (في المرة الأولى فقط) عند مطالبتك بذلك.
+  - ملاحظة: يتيح لك برنامج MapTasker تثبيت تطبيق "مثال الخادم HTTP". يمكنك العثور على هذا الخيار ضمن لوحة "الحصول على ملف XML من جهاز Android". ولكن يجب أن يكون لديك تطبيق "Tasker HTTP API" مثبتًا مسبقًا لكي يعمل هذا.
+- بمجرد استردادها، يتم حفظ ملف XML على سطح المكتب ولا يحتاج إلى إعادة تحميل مستمر إلا إذا تم تعديله.
+- ستطلب منك العديد من ميزات MapTasker الأخرى أولاً إذنًا على جهاز Android الخاص بك لتشغيل الميزة المحددة.
 
 ### 3
 **دعم الذكاء الاصطناعي**

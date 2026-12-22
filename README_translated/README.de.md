@@ -42,7 +42,7 @@
 
 > Diese Übersetzung wurde automatisch erstellt. Bei Abweichungen gilt die [ursprüngliche englische README](../README.md).
 
-## Zeigen, bearbeiten und analysieren Sie Ihre Tasker-Projects, -Profiles, -Tasks und -Scenes im Desktop-Browser (Mac/Windows 11/Linux) anhand der Tasker-Backup- oder exportierten XML-Datei
+Zeigen, bearbeiten und analysieren Sie Ihre Tasker-Projekte, -Profile, -Aufgaben und -Szenen in Ihrem Desktop-Browser (macOS, Windows 11 oder Linux) mithilfe der Tasker-Sicherung oder der exportierten XML-Datei.
 
 Konfigurationskarte (Configuration Map)...
 ![MapTasker-Konfigurationskarte: ein Project, seine Profiles und seine Tasks als farblich codierte, eingerückte Gliederung, mit den nummerierten Actions jeder Task und ihren Einstellungen darunter](../documentation_images/intro.png)
@@ -62,39 +62,59 @@ Das Tasker-Backup oder eine andere von Tasker exportierte XML-Datei kann entwede
 
 ## Funktionen
 
-- Die Wahl des gewünschten Detaillierungsgrades für die Ausgabe, von einer allgemeinen Übersicht bis hin zu einer sehr detaillierten Darstellung Ihrer Konfiguration.
-- Zeigen Sie nur ein einzelnes Projekt, Profil oder Aufgabe an.
-- Einschließen/ausschließen von Profil- und Aufgabenbedingungen: Zustände, Ereignisse usw.
-- Entweder alles streamen oder das Ergebnis so gestalten, dass alle Felder ausgerichtet sind.
-- Ändern Sie das Aussehen: wählen Sie die Modi "hell" oder "dunkel".
-- Ausgabe mit Ihrer bevorzugten Schriftart mit fester Breite, und heben Sie die Namen der Projekte, Profile und Aufgaben durch Kursivschrift, Fettdruck, Hervorhebung und/oder Unterstreichung hervor.
-- Passen Sie die Farben an, die verschiedenen Aspekte der Ausgabe zugeordnet sind, an Ihren aktuellen Zustand an.
-- Fügen Sie Beschreibungen und/oder Präferenzen für TaskerNet ein.
+### Ihre Konfiguration anzeigen
+
+- Wählen Sie hier das gewünschte Detaillierungsgrad für die Ausgabe, von einer zusammenfassenden Übersicht bis hin zu einer sehr detaillierten Darstellung Ihrer Konfiguration.
+- Zeige nur ein einzelnes Projekt, Profil, eine einzelne Aufgabe oder Szene an … oder die gesamte XML-Konfiguration.
+- Profile und Aufgabenbedingungen ein-/ausschließen: Zustände, Ereignisse usw.
+- Entweder alles einfach ausgeben oder die Ausgabe durch Ausrichtung aller Felder optisch ansprechender gestalten.
+- Zeigen Sie ein Diagramm Ihrer gesamten Tasker-Konfiguration sowie einen Aufgabenfluss an.
+- Ändern Sie das Aussehen: Wählen Sie den Modus „hell“ oder „dunkel“, Ihre bevorzugte Schriftart und die Farben der verschiedenen Elemente der Ausgabe.
+- Projekt-, Profil- und Aufgabenbezeichnungen durch Kursiv-, Fettdruck-, Hervorhebungs- und/oder Unterstreichungsformatierung hervorheben.
+- TaskerNet-Beschreibungen und/oder Tasker-Einstellungen einbeziehen.
 - Für komplexe Konfigurationen können Sie optional ein Wörterbuch mit Verknüpfungen zu Ihren Projekten, Profilen, Aufgaben und Szenen hinzufügen.
-- Zeigen Sie ein Diagramm Ihrer gesamten Tasker-Konfiguration sowie einen Flussdiagramm.
-- Befehlszeile oder grafische Benutzeroberfläche.
-- Verwenden Sie das exportierte XML-Format oder laden Sie das XML-Format direkt von Ihrem Android-Gerät für die Konfigurationszuordnung.
-- Senden Sie Projekte, Profile, Aufgaben und Szenen an Tasker auf Ihrem Android-Gerät zurück.
-- Einstellungen während der Laufzeit speichern und wiederherstellen.
-- Identifizieren Sie Aufgaben, die zu viele "Aktionen" enthalten, und die möglicherweise in mehrere Aufgaben aufgeteilt werden sollten.
-- Die Option "KI-Analyse" ermöglicht die Analyse eines bestimmten Projekts, Profils, Aufgaben oder Szenarios mithilfe der mit dem Server arbeitenden Modelle ChatGPT/Claude/Gemini oder der lokal arbeitenden Modelle Llama (über Ollama).
-- Ergebnisse direkt innerhalb der grafischen Benutzeroberfläche anzeigen: (Konfiguration) Kartenansicht, Baumansicht und Diagramm-Ansicht.
-- Automatische Erkennung von Updates und optionale Installation neuer Versionen.
-- Verbesserte Suchfunktion und strukturierte "Finden/Ersetzen"-Funktion.
-- Fügen Sie Projekte, Profile, Aufgaben und Szenen hinzu und bearbeiten Sie diese (siehe [Hinweis 6](#6))
-- Auflistung der Änderungen seit einem bestimmten Datum.
-- Analysieren Sie die Gesundheit der Tasker-XML-Datei sowie die zahlreichen Variablen in der Konfiguration.
-- Vergleichen Sie eine XML-Datei mit der geladenen XML-Datei.
-- Überprüfen Sie TaskerNet auf Aktualisierungen für Projekte, Profile und Aufgaben, und wenden Sie diese gegebenenfalls an.
-- Importieren Sie ein Tasker-Objekt aus einer anderen XML-Datei, zusammen mit allen zugehörigen Abhängigkeiten.
-- Führen Sie eine Trendanalyse durch, um festzustellen, ob Ihr Code sich verbessert (oder verschlechtert).
-- Erstellen Sie eine Liste aller Ressourcen, die eine Aufgabe außerhalb des Android-Geräts benötigt.
-- Bestimmen Sie, welche Aktionen ausgelöst werden, basierend auf einer bestimmten Bedingung (Zustand oder Ereignis).
-- Verfolgen Sie den Ablauf einer Aufgabe und vergleichen Sie eine Ausführung mit einer anderen.
-- Richten Sie eine Echtüberwachung auf dem Android-Gerät ein, um zu sehen, welche Profile und Aufgaben ausgeführt werden.
-- Identifizieren Sie, was Ihre Batterie besonders stark belastet.
-- Extrahieren Sie jeden Text, den eine Person liest (z. B. Flash-Nachrichten, Benachrichtigungen, Sätze, Dialoge, Szenenbeschriftungen), und speichern Sie ihn als Tabelle, um ihn zu übersetzen oder zu bearbeiten, und geben Sie die bearbeiteten Texte dann wieder zurück.
-- Verwalten Sie die globalen Variablen: Überprüfen Sie, wo jede Variable definiert und gelesen wird, benennen Sie eine Variable überall um, ändern Sie ihren Wert und senden Sie sie an das Telefon.
+- Erweiterte Suche und strukturierte Funktion „Suchen und Ersetzen“.
+- Fügen Sie Ihren Projekten, Profilen, Aufgaben und Szenen Notizen und Tags hinzu.
+- Definieren Sie, „was wann ausgelöst wird“, basierend auf einer bestimmten Bedingung (Status oder Ereignis).
+
+### Bearbeiten und ändern
+
+- Projekte, Profile, Aufgaben und Szenen hinzufügen und bearbeiten.
+- Ein Tasker-Objekt aus einer anderen XML-Datei importieren, einschließlich aller zugehörigen Abhängigkeiten.
+- Konvertieren Sie eine ältere Szene in einen Entwurf für das neue Szenenformat (Scenes V2).
+- Globale Variablen verwalten: Anzeigen, wo jede Variable definiert und verwendet wird, eine Variable überall umbenennen, ihren Wert ändern und sie an Ihr Telefon senden.
+- Alle angezeigten Texte (Flash, Benachrichtigungen, Sprachausgabe, Dialoge, Szenenbeschriftungen) werden als Tabelle extrahiert, um sie zu übersetzen oder zu bearbeiten. Die bearbeiteten Texte werden anschließend wieder eingefügt.
+- Benennungs- und Strukturregeln anwenden und ein großes Projekt in kleinere Projekte aufteilen.
+- Projekt-Abhängigkeiten: Hier sehen Sie, welche Projekte Aufgaben, Szenen und globale Variablen verwenden, die in anderen Projekten definiert sind, und welche nur gemeinsam aufgeteilt werden können.
+
+### Analysieren und überprüfen
+
+- Analysieren Sie die Integrität der Tasker-XML-Datei sowie die zahlreichen Variablen in der gesamten Konfiguration.
+- Aufgaben identifizieren, die zu viele „Aktionen“ enthalten und möglicherweise in mehrere Aufgaben aufgeteilt werden sollten, und Aufgaben finden, die nahezu identisch sind.
+- Kompatibilitätsprüfung: Hier sehen Sie, welche der in Ihrer Konfiguration verwendeten Aktionen, Ereignisse und Zustände in einer neueren Tasker-Version eingeführt wurden, und wo diese jeweils verwendet werden.
+- Fehlende Ressourcen: Finden Sie die Dateien, Ordner, Bilder, Audiodateien, Szenen und Apps, auf die sich Ihre Tasks beziehen, die aber nicht auf Ihrem Telefon vorhanden sind.
+- Erstellen Sie eine Liste aller Elemente, die ein Task außerhalb des Android-Geräts verwendet, und aller Elemente, die von außerhalb eingehen.
+- Plugin-Ausmusterungs-Assistent: Finden Sie die Plugins, die Sie verwenden, und erfahren Sie, welche Funktionen Tasker jetzt selbst bietet, welche integrierten Funktionen diese ersetzen und wo das Plugin verwendet wird.
+- Checkliste für neues Smartphone: Hier finden Sie alles, was auf Ihrem neuen Smartphone installiert, aktiviert, eingegeben und freigegeben werden muss. Die Liste wird mit den Einstellungen Ihres bereits eingerichteten Smartphones verglichen, und Ihr Fortschritt wird gespeichert.
+- Option „KI-Analyse“, um ein bestimmtes Projekt, Profil, eine bestimmte Aufgabe oder Szene mithilfe der serverbasierten Modelle ChatGPT/Claude/Gemini oder der lokal verfügbaren Modelle Llama (über Ollama) zu analysieren.
+- Vergleichen Sie eine XML-Datei mit der geladenen XML-Datei, listen Sie Änderungen seit einem bestimmten Datum auf und führen Sie eine Trendanalyse durch, um zu sehen, ob sich Ihr Code verbessert (oder nicht).
+- Die Logik einer Aufgabe Schritt für Schritt durchgehen und einen Durchlauf mit einem anderen vergleichen.
+- Ermitteln Sie, was Ihren Akku stark beansprucht.
+
+### Mit Ihrem Android-Gerät arbeiten
+
+- Verwenden Sie die exportierte XML-Datei oder rufen Sie die XML-Datei direkt von Ihrem Android-Gerät ab, um die Konfiguration abzugleichen.
+- Projekte, Profile, Aufgaben und Szenen zurück an Tasker auf Ihrem Android-Gerät senden.
+- Führen Sie eine Echtzeitüberwachung auf dem Android-Gerät aus, um zu sehen, welche Profile und Aufgaben aktiviert werden.
+- Überprüfen Sie TaskerNet auf Aktualisierungen für Projekte, Profile und Aufgaben und wenden Sie diese gegebenenfalls an.
+- Verwenden Sie Tasker 6.8.1 Beta oder eine neuere Version, um diesen Computer mit Ihrem Smartphone zu verbinden, damit Sie Tasker über das LAN (MCP) steuern und dessen Funktionen über eine Konsole ausführen können, die vor jeder Änderung an Ihrem Smartphone um Bestätigung bittet.
+
+### Machen Sie es, wie Sie möchten.
+
+- Befehlszeilen- oder grafische Benutzeroberfläche. Die Funktionen „Integritätsprüfung“, „Vergleich“, „Änderungen seit“, „Trend“ und „Export“ können auch ohne Fenster ausgeführt werden, um eine tägliche Überprüfung durchzuführen (siehe [Berichte über die Befehlszeile](#reports-from-the-command-line)).
+- Einstellungen für die Laufzeit speichern und wiederherstellen.
+- Automatische Erkennung neuer Versionen und optionale Installation.
+- „Diagnosedaten kopieren“ (unter „Problem melden“) kopiert die Versions-, System- und aktuellen Problemangaben in Ihre Zwischenablage, wobei Pfade, Namen und Schlüssel entfernt werden, damit eine Fehlerbeschreibung alle notwendigen Informationen zur Ursachenfindung enthält.
 
 ## Programmabhängigkeiten
 
@@ -112,45 +132,49 @@ Das Tasker-Backup oder eine andere von Tasker exportierte XML-Datei kann entwede
 
 Dieses Programm und alle seine Voraussetzungen benötigen etwa 230 MB Speicherplatz. Es wird empfohlen, es in einer virtuellen Umgebung zu installieren (Option 2).
 
-1- Installieren Sie MapTasker, indem Sie eine der folgenden Befehle in die Kommandozeile/den Befehlszeilen-Editor eingeben:
+| | pip| uv |
+|---|---|---|
+| Installieren| `python -m pip install maptasker -U` | `uv add maptasker` |
+| Mit KI-Analyse installieren| `python -m pip install "maptasker[ai]" -U` | `uv add "maptasker[ai]"` |
+| Ausführen| `maptasker` | `uv run maptasker` |
 
-     ```python -m pip install maptasker -U```
-                 ...ODER...
-     ```uv add maptasker```
+Die KI-Analysefunktionen benötigen zusätzliche Bibliotheken (OpenAI, Anthropic, Google und Ollama). MapTasker installiert diese nicht automatisch. Wenn Sie diese Funktionen nutzen möchten, installieren Sie MapTasker mit dem Zusatz „`ai`“, wie in der zweiten Zeile angegeben.
+
+### Installation in einer virtuellen Umgebung
+
+`xxx` ist ein Verzeichnis, in dem Sie die virtuelle Umgebung einrichten möchten.
 
 2- Um es in einer virtuellen Umgebung zu installieren, geben Sie den folgenden Befehl in Terminal/Eingabeaufforderung ein:
 
-  über pip...
-  - `cd xxx`, wobei 'xxx' das Verzeichnis ist, in dem Sie die virtuelle Umgebung einrichten möchten.
-  - `python -m venv venv`
-  - Aktivieren Sie die virtuelle Umgebung...
-    MAC/Linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
-  - `pip install maptasker`
+```
+cd xxx
+python -m venv venv
+source venv/bin/activate          # macOS/Linux
+venv\Scripts\activate             # Windows
+pip install maptasker
+```
 
   ...oder...
 
-  über uv...
-  - `cd xxx`, wobei 'xxx' das Verzeichnis ist, in dem Sie die virtuelle Umgebung einrichten möchten.
-  - `uv venv`
-  - Aktivieren Sie die virtuelle Umgebung...
-    MAC/Linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
-  - `uv pip install maptasker`
-
-- Die KI-Analysefunktionen benötigen zusätzliche Bibliotheken (OpenAI, Anthropic, Google und Ollama). MapTasker installiert diese nicht automatisch; wenn Sie sie möchten, installieren Sie MapTasker stattdessen mit dem `ai`-Extra:
-
-     ```python -m pip install "maptasker[ai]" -U```
-                 ...ODER...
-     ```uv add "maptasker[ai]"```
+```
+cd xxx
+uv venv
+source .venv/bin/activate         # macOS/Linux
+.venv\Scripts\activate            # Windows
+uv pip install maptasker
+```
 
 ## Verwendung
 
-- Geben Sie den Befehl ein:
+### Schnellstart
 
-     ```maptasker```
-     ...oder, wenn Sie uv zur Verwaltung der virtuellen Umgebung verwenden...
-     ```uv run maptasker```
+1. Führe `maptasker` (oder `uv run maptasker`) aus. Ein Browser-Tab öffnet sich im MapTasker-Fenster unter `http://127.0.0.1:8080` oder am nächsten freien Port, falls Port 8080 bereits belegt ist.
+2. Laden Sie eine Konfiguration unter **Ausführung** im Bedienfeld auf der rechten Seite.
+   - **Lokale XML-Datei auswählen**: Wählen Sie eine Tasker-Backup- oder exportierte XML-Datei auf diesem Computer aus.
+   - **Demo-Konfiguration laden**: Eine Beispiel-Sicherung, mit der Sie sich ein Bild machen können, falls Sie keine eigene zur Hand haben.
+   - **XML von Android-Gerät abrufen**: Ruft die Datei von Ihrem Smartphone ab (siehe [Hinweis 2](#2)).
+3. Klicken Sie unter „Anzeigeeinstellungen“ auf „**Karte**“, „**Diagramm**“ oder „**Baumansicht**“. Die Optionen auf der linken Seite (Detailgrad, Bedingungen, Namen, Schriftart) bestimmen, was angezeigt wird.
+4. Geben Sie oben im rechten Bereich **Befehl suchen…** ein, um die anderen Tools wie z. B. Health Check, Compatibility Check oder Missing Resources zu finden.
 
 ### Berichte über die Kommandozeile
 
@@ -167,9 +191,17 @@ maptasker -text apply -table edited.csv -file backup.xml  # put the edited table
 maptasker -watch ~/TaskerBackups                        # record each new backup in the history
 ```
 
-- **`-file`** akzeptiert ein Backup oder einen Ordner (die neueste `.xml`-Datei darin wird verwendet). `-outdir` legt fest, wohin Dateien geschrieben werden, und `-save` speichert den Bericht ebenfalls als Datei, genau wie das Fenster.
-- **Nur der Bericht, und ausschließlich der Bericht, geht an die Standardausgabe**; alles andere geht an die Standardfehlerausgabe, sodass `maptasker -healthcheck -file backup.xml > report.txt` einen sauberen Bericht ergibt.
-- **Exit-Codes** ermöglichen es einem Skript, basierend auf dem Ergebnis zu handeln:
+- **`-file`** erstellt eine Sicherungskopie oder verwendet einen Ordner (die neueste `.xml`-Datei darin wird verwendet). **`-outdir`** legt fest, wo die Dateien gespeichert werden, und **`-save`** speichert den Bericht ebenfalls als Datei, so wie es das Fenster tut.
+- **Nur der Bericht wird an die Standardausgabe ausgegeben**; alles andere wird an die Standardfehlerausgabe geleitet, sodass `maptasker -healthcheck -file backup.xml > report.txt` einen übersichtlichen Bericht liefert.
+
+- **Der Verlauf.** Eine geladene Sicherungskopie wird im Konfigurationsverlauf gespeichert, den `-changes_since` ausliest.
+  - `-watch FOLDER` protokolliert jedes neue, vollständige Backup, das in `FOLDER` erscheint, und ordnet es dem Datum der Datei zu, sodass die Historie auch an Tagen gefüllt wird, an denen Sie MapTasker nicht geöffnet haben.
+  - `-watch FOLDER -once` wird einmalig für eine geplante Aufgabe ausgeführt.
+  - Der Verlauf wird in einem Ordner namens `MapTasker_Timeline` im Verzeichnis gespeichert, von dem aus MapTasker ausgeführt wird. Daher sollte ein geplanter Job `-history_dir` verwenden, um auf denselben Ordner zu verweisen, den auch das Fenster verwendet.
+
+- **Nichts anderes wird geändert.** Diese Ausführungen öffnen niemals einen Browser und überschreiben niemals die Einstellungen, die das Fenster speichert.
+
+- **Rückgabewerte** ermöglichen es einem Skript, auf das Ergebnis zu reagieren:
 
   | Code | Bedeutung |
   |---|---|
@@ -184,16 +216,13 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
   | 7 | Ungültige Option, z. B. eine falsche Farbe, ein unbekannter `-fail_on`-Wert, oder der Vergleich einer Datei mit sich selbst |
   | 8 | Die Anfrage an das Android-Gerät, auf dem der Tasker-Server läuft, ist fehlgeschlagen |
 
-- **Der Verlauf (History).** Jedes geladene Backup wird im Konfigurationsverlauf erfasst, den `-changes_since` liest. `-watch FOLDER` erfasst jedes neue, vollständige Backup, das in `FOLDER` erscheint, datiert nach der Datei, sodass der Verlauf auch an Tagen weiter gefüllt wird, an denen Sie MapTasker nie öffnen; `-watch FOLDER -once` prüft nur einmal, für einen geplanten Job. Der Verlauf wird in einem Ordner namens `MapTasker_Timeline` in dem Verzeichnis gespeichert, aus dem MapTasker ausgeführt wird; ein geplanter Job sollte daher `-history_dir` verwenden, um auf denselben Ordner zu verweisen, den das Fenster verwendet.
-- **Sonst ändert sich nichts.** Diese Läufe öffnen niemals einen Browser und überschreiben niemals die Einstellungen, die das Fenster speichert.
-
 ## Programmausgabe
 
 MapTasker erzeugt mehrere Ausgabedateien, sowohl auf dem Desktop als auch auf dem Android-Gerät.
 
 Eine vollständige Liste der von MapTasker erzeugten Ausgabe finden Sie im [Wiki](https://github.com/mctinker/Map-Tasker/wiki/Generated-Output).
 
-## Mehr: [[Laufzeitoptionen]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[Beispiele für Laufzeitoptionen]](https://github.com/mctinker/Map-Tasker/wiki/Sample-Runtime-Options)&nbsp;&nbsp;&nbsp;[[Beispielausgabe]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
+## Mehr: [[Runtime-Optionen]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[Beispielausgabe]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
 
 ## Projektstruktur
 
@@ -253,9 +282,10 @@ A: Voraussetzungen:
 
 1- Browser und Android-Gerät müssen sich im gleichen lokalen Netzwerk befinden.
 
-2- Die folgenden beiden Beispiel-Tasker-Projekte auf Ihrem Ziel-Android-Gerät, die beide aktiviert sein müssen:
-  [Tasker-Projekt "Beispiel für einen HTTP-Server"](https://shorturl.at/bwCD4)
-  [Tasker-Projekt "HTTP API von Tasker"](https://shorturl.at/hlTj0)
+2- Die folgenden beiden Beispiel-Tasker-Projekte müssen auf Ihrem Ziel-Android-Gerät installiert sein, wobei alle Profile aktiviert sein müssen:
+
+  ['Beispielprojekt „HTTP-Server“ für Tasker'](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example)
+['Tasker-Projekt „Tasker HTTP API“'](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API)
 
 Weitere Informationen finden Sie im Abschnitt [Hinweis 2](#2) dieser README-Datei.
 
@@ -282,11 +312,11 @@ Details zu einigen der im Abschnitt "Fehlerbehebung und FAQ" erwähnten Punkte s
 
 Um die Tasker-XML-Datei direkt abzurufen:
 
-- Stellen Sie sicher, dass sowohl Ihr Desktop- als auch Ihr Android-Gerät sich im selben lokalen Netzwerk befinden und dass Tasker ausgeführt wird.
-- Die Projekte „['Http Server Example' Tasker Projekt](https://shorturl.at/bwCD4)" und „['Tasker HTTP API' Tasker Projekt](https://shorturl.at/hlTj0)" müssen sowohl auf dem Android-Gerät installiert und aktiviert sowie der Server laufen. Denken Sie daran, die Aufgabe „Update GD HTTP Info" auszuführen und (nur beim ersten Mal) Ihre Google Drive-ID einzugeben, wenn Sie dazu aufgefordert werden.
-  - ACHTUNG: MapTasker bietet die Möglichkeit, das 'Http Server Example' für Sie zu installieren. Sie finden diese Option im Bereich 'XML VON DEM ANDROID-GERÄT ABHOLEN'. Aber Sie *müssen* sicherstellen, dass 'Tasker HTTP API' bereits installiert ist, damit dies funktioniert.
-- Sobald die XML-Datei heruntergeladen wurde, wird sie auf Ihrem Desktop gespeichert und muss nicht ständig erneut abgerufen werden, es sei denn, sie wurde verändert.
-- Verschiedene andere Funktionen von MapTasker werden zunächst auf Ihrem Android-Gerät darum bitten, die entsprechende Funktion auszuführen.
+- Stellen Sie sicher, dass sowohl der Computer als auch das Android-Gerät mit demselben lokalen Netzwerk verbunden sind und dass Tasker ausgeführt wird.
+- Das Tasker-Projekt „['Http Server Example'](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example)“ und das Tasker-Projekt „['Tasker HTTP API'](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API)“ müssen auf dem Android-Gerät installiert und aktiv sein, und der Server muss laufen. Vergessen Sie nicht, die Aufgabe „Update GD HTTP Info“ auszuführen und (nur beim ersten Mal) Ihre Google Drive-ID einzugeben, wenn Sie dazu aufgefordert werden.
+  - HINWEIS: MapTasker bietet die Möglichkeit, das Beispiel „Http Server“ für Sie zu installieren. Diese Option finden Sie im Bereich „XML VON EINEM ANDROID-GERÄT ABrufen“. Beachten Sie jedoch, dass die „Tasker HTTP API“ vorab installiert sein muss, damit dies funktioniert.
+- Nach dem Abrufen wird die XML-Datei auf Ihrem Desktop gespeichert und muss nicht ständig erneut abgerufen werden, es sei denn, sie wurde geändert.
+- Verschiedene andere Funktionen von MapTasker fordern Sie zunächst auf Ihrem Android-Gerät auf, die Berechtigung zur Ausführung der jeweiligen Funktion zu erteilen.
 
 ### 3
 **KI-Unterstützung**
@@ -295,30 +325,16 @@ Die KI-Analyse ist nur über die grafische Oberfläche verfügbar. Sie können e
 
 Llama-basierte Modelle werden über [Ollama](https://ollama.com/) unterstützt, das Sie manuell herunterladen, installieren und einmal ausführen müssen, um den Server auf Ihrem Desktop einzurichten. MapTasker lädt die Llama-Modelle für Sie dynamisch, falls sie noch nicht geladen sind.
 
-Die unterstützenden KI-Module werden bei der Installation von MapTasker nicht standardmäßig installiert. Stattdessen werden sie dynamisch bei der ersten Verwendung der jeweiligen KI-Anfrage installiert. Auf diese Weise entsteht Ihnen kein zusätzlicher Aufwand, wenn Sie nicht planen, KI zu verwenden.
+Die unterstützenden KI-Bibliotheken (OpenAI, Anthropic, Google und Ollama) werden nicht mit MapTasker installiert, und MapTasker installiert sie auch nicht automatisch für Sie. Wenn Sie eine KI-Analyse durchführen möchten, installieren Sie MapTasker mit dem Zusatzpaket `ai` (oder `pip install "maptasker[ai]"` bzw. `uv add "maptasker[ai]"`). Wenn Sie eine Analyse ohne die erforderliche Bibliothek ausführen, zeigt MapTasker eine Warnmeldung an, in der das fehlende Paket und der Installationsbefehl genannt werden. Wenn Sie also nicht vorhaben, KI zu verwenden, entstehen keine zusätzlichen Ressourcenkosten.
 
 ## Hinweise zur Bearbeitung und Analyse der Anwendung
 **MapTasker-Hinweise zur Bearbeitung und Analyse**
 
-Einzelheiten finden Sie im Dokument [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.txt).
+Weitere Informationen finden Sie im Dokument [Einschränkungen](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.md).
 
 ## To-Do-Liste (in keiner bestimmten Reihenfolge)
 
 - [x] Live Run Monitor: live streamen, welche Profiles und Tasks auf dem Telefon ausgelöst werden, und sie in der Diagram-Ansicht hervorheben
-
-- [x] Abhängigkeitsdiagramm des Projekts
-
-- [x] Aufgabenbeschreibungen in TaskerNet bearbeiten/hinzufügen.
-
-- [x] Batterietest
-
-- [x] Variablen-Manager
-
-- [ ] Aufgaben-Einstellungen für Tasker speichern
-
-- [x] Einlagerung, ähnlich der Auslagerung, aber für eingehende Artikel
-
-- [x] Regeln für die Benennung und Struktur
 
 - [ ] Persönliche Snippet-Bibliothek: wiederverwendbare Action-Sequenzen, Tasks und Profile-Vorlagen speichern und mit Parametern einfügen
 
@@ -336,15 +352,21 @@ Es werden keinerlei Informationen über das Netzwerk erfasst und an mich oder Dr
 
 Wenn Sie einen Fehler melden, werden Sie höchstwahrscheinlich gebeten, die Ausgabeprotokolldatei des Fehlers und Ihre XML-Datei bereitzustellen, beide werden ausschließlich zur Fehlerbehebung des Programms verwendet und danach sofort gelöscht.
 
+Wenn Sie einen Fehler melden, werden Sie höchstwahrscheinlich aufgefordert, die Ausgabeprotokolldatei des Fehlers und Ihre XML-Datei bereitzustellen. Beide Dateien werden ausschließlich zur Fehlerbehebung des Programms verwendet und anschließend sofort gelöscht.
+
 Der Netzwerkverkehr ist wie folgt:
 
-- Lokaler LAN-Verkehr beim direkten Abrufen des XML von Ihrem Android-Gerät.
-- Beim Start, einmal täglich, wird bei pypi.com geprüft, ob eine neue Version verfügbar ist.
-- Aktualisierung des Programms von pypi.com (über 'pip'), wenn 'Upgrade' in der grafischen Oberfläche ausgewählt wird.
-- Lesen der Datei 'Changelog.md' von '<https://github.com/mctinker/Map-Tasker>', wenn "What's New" in der grafischen Oberfläche ausgewählt wird.
-- Verwendung von chatgpt.com bei der Verwendung der KI-Analyse mit einem der OpenAi-Modelle. Die Ausgabe von MapTasker wird über den Standard-API-Aufruf zur Analyse an den Server gesendet. Dasselbe gilt für Claude (Anthropic) und Gemini (Google).
-- Neue und aktualisierte lokale KI-Modelle werden von '<https://ollama.com/library>' geladen, wenn die KI-Analysefunktion ausgeführt wird.
-- Bild- und Video-Quell-Hyperlinks, die über das HTML-Tag '<img src=https://...>' in Task-Action-Labels und TaskerNet-Beschreibungen definiert sind, werden beim Anklicken aufgerufen. Beispiele: imggur.com, Youtube, Dropbox, Google Drive usw.
+- Lokaler LAN-Datenverkehr beim direkten Abrufen der XML-Datei von Ihrem Android-Gerät.
+- Beim Start einmal täglich wird geprüft, ob auf pypi.org eine neue Version verfügbar ist.
+- Aktualisiere das Programm von pypi.org (über `pip`), wenn im GUI die Option „Upgrade“ ausgewählt ist.
+- Liest die Datei „Changelog.md“ von „<https://github.com/mctinker/Map-Tasker>“, wenn im Benutzerinterface „Neuheiten“ ausgewählt ist.
+- Wenn Sie TaskerNet auf Updates prüfen, fragen Sie 'taskernet.com' nach einem freigegebenen Projekt, Profil oder einer Aufgabe. Die Anfrage enthält die Adresse der Freigabe sowie den Namen und die Version von MapTasker, jedoch keine Daten aus Ihrer Konfiguration.
+- Fordern Sie bei einer AI-Analyse und deren Speicherung die Zeitzone von „ipinfo.io“ an, damit die Datei mit dem korrekten Datum versehen werden kann. „ipinfo.io“ erfasst Ihre öffentliche IP-Adresse, so wie es jede besuchte Website tut.
+- „Problem melden“ öffnet die GitHub-Seite für Problemberichte in Ihrem Browser. „Diagnosedaten kopieren“ fügt lediglich einen Bericht in Ihre Zwischenablage ein, wobei Pfade, Namen und Schlüssel entfernt werden; es werden keine Daten gesendet, und Sie lesen und fügen sie selbst ein.
+- Die LAN-Steuerung (MCP) kommuniziert ausschließlich mit Ihrem Telefon in Ihrem lokalen Netzwerk.
+- Verwenden Sie api.openai.com, wenn Sie die KI-Analyse mit einem der OpenAi-Modelle nutzen. Die Ausgabe von MapTasker wird zur Analyse per Standard-API-Aufruf an den Server gesendet. Dasselbe gilt für Claude (Anthropic) und Gemini (Google).
+- Neue und aktualisierte lokale KI-Modelle werden von „<https://ollama.com/library>“ geladen, wenn die KI-Analyse-Funktion ausgeführt wird.
+- Bilder und Videos aus den angegebenen Quellen werden beim Anklicken abgerufen. Die Quellen werden über das HTML-Tag ‚<img src=https://...>‘ in den Beschreibungen von Tasker-Aktionen und TaskerNet-Beschreibungen definiert. Beispiele: imgur.com, YouTube, Dropbox, Google Drive usw.
 
 ## Mitwirken
 
@@ -384,11 +406,6 @@ Beiträge sind willkommen! Hier sind einige Möglichkeiten, wie Sie zu MapTasker
 Wir danken Ihnen für Ihre Hilfe bei der Verbesserung von MapTasker!
 
 ## Bekannte Probleme
-
-- Diagramm-Verbindungen sind falsch ausgerichtet, wenn Namen in Chinesisch, Koreanisch oder Japanisch vorliegen.
-- Nicht alle Task-Actions und Profile-State/Event-Bearbeitungen werden unterstützt, da einige Informationen erfordern, die nur auf einem Android-Gerät verfügbar sind.
-
-## Mitwirkende
 
 [Taskometer](https://github.com/Taskomater/Tasker-XML-Info)
 

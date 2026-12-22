@@ -42,7 +42,7 @@
 
 > 이 번역은 자동으로 생성되었습니다. 내용에 차이가 있는 경우 [원본 영어 README](../README.md)가 우선합니다.
 
-## Tasker의 백업 또는 내보낸 XML 파일을 기반으로, 데스크톱 브라우저(Mac/Windows 11/Linux)에서 Tasker의 Project, Profile, Task, Scene을 표시/편집/분석하세요
+Tasker의 백업 파일 또는 내보낸 XML 파일을 사용하여 데스크톱 브라우저(macOS, Windows 11 또는 Linux)에서 Tasker 프로젝트, 프로필, 작업 및 장면을 확인, 편집 및 분석합니다.
 
 구성 맵(Configuration Map)...
 ![MapTasker 구성 맵: 하나의 project와 그 profiles, tasks를 색상으로 구분된 들여쓰기 개요로 표시하며, 각 task의 번호가 매겨진 action과 그 설정이 아래에 나열됨](../documentation_images/intro.png)
@@ -62,39 +62,59 @@ Tasker 백업 또는 기타 Tasker 내보내기 XML은 수동으로 PC/Mac/Linux
 
 ## 기능
 
-- 출력 상세 수준을 선택할 수 있습니다. 요약된 개요부터 사용 설정에 따라 매우 상세한 정보까지 선택 가능합니다.
-- 단 하나의 프로젝트, 프로필 또는 작업만 표시합니다.
-- 프로필 및 작업 조건 (상태, 이벤트 등) 포함/제외
-- 모든 것을 스트리밍하거나, 모든 필드를 정렬하여 출력을 "깔끔하게" 만들 수 있습니다.
-- 외관 변경: '밝은 모드' 또는 '어두운 모드'를 선택하세요.
-- 원하는 고정 글꼴을 사용하여 결과를 출력하고, '프로젝트', '프로필', '작업' 등의 이름에 이탤릭체, 굵은 글꼴, 강조 표시, 밑줄 등을 사용하여 강조합니다.
-- 출력의 다양한 요소와 관련된 색상을 원하는 대로 변경하여 기분에 맞게 조정하세요.
-- TaskerNet에 대한 설명 및/또는 Tasker 사용 선호 사항을 포함합니다.
-- 복잡한 설정의 경우, 프로젝트, 프로필, 작업, 장면 등의 핫링크를 포함하는 사전을 선택적으로 포함할 수 있습니다.
-- 전체 Tasker 설정 및 작업 흐름을 보여주는 다이어그램을 표시하십시오.
-- 명령줄 또는 그래픽 사용자 인터페이스.
-- 구성 매핑을 위해 내보낸 XML 파일을 사용하거나, Android 기기에서 직접 XML 파일을 가져올 수 있습니다.
-- ANdroid 장치에서 프로젝트, 프로필, 작업 및 장면을 Tasker로 다시 보내세요.
-- 실행 중인 설정의 저장 및 복원
-- '액션'이 너무 많은 작업을 식별하고, 여러 개의 작업으로 분할해야 할 가능성이 있는 작업을 파악합니다.
-- AI 분석 기능을 사용하여 서버 기반의 ChatGPT/Claude/Gemini 또는 로컬 기반의 Llama (Ollama를 통해)를 지원하는 모델을 사용하여 특정 프로젝트, 프로필, 작업 또는 장면을 분석할 수 있습니다.
-- GUI 내에서 결과를 직접 표시: (설정) 지도 보기, 트리 보기 및 다이어그램 보기.
-- 자동 업데이트 감지 및 새로운 버전의 선택적 설치 기능.
-- 향상된 검색 기능 및 구조화된 '찾아 바꾸기' 기능.
-- 프로젝트, 프로필, 작업, 장면을 추가하고 편집합니다 (참조: [6번 노트](#6)).
-- 특정 날짜 이후 변경된 목록 내용
-- Tasker XML의 상태를 분석하고, 설정 내 다양한 변수들을 검토하십시오.
-- 로드된 XML 파일과 XML 파일을 비교합니다.
-- 프로젝트, 프로필, 작업에 대한 최신 정보를 TaskerNet에서 확인하고, 사용 가능한 경우 해당 정보를 적용하십시오.
-- 다른 XML 파일에서 Tasker 객체를 가져오고, 그에 필요한 모든 종속 항목도 함께 가져옵니다.
-- 코드의 개선 여부를 확인하기 위해 트렌드 분석을 수행해 보세요.
-- 애드레드 장치 외부에서 Task가 사용하는 모든 것을 목록으로 작성하십시오.
-- 특정 조건(상태 또는 이벤트)에 따라 "어떤 것이 실행될 것인가"를 결정합니다.
-- 작업의 논리를 따라가고, 한 번의 실행 결과를 다른 실행 결과와 비교해 보세요.
-- Android 장치에서 실시간 모니터를 실행하여 어떤 프로필과 작업이 실행되는지 확인하십시오.
-- 배터리 사용에 어려움을 겪는 요소를 파악하세요.
-- 사람이 읽는 모든 텍스트(플래시, 알림, 말, 대화 상자, 장면 레이블)를 표 형태로 추출하여 번역하거나 수정하고, 수정된 텍스트를 다시 삽입합니다.
-- 글로벌 변수를 관리합니다: 각 변수가 설정되고 읽히는 위치를 확인하고, 모든 곳에서 이름을 변경하고, 값을 변경한 다음, 이를 휴대폰으로 전송합니다.
+### 구성 확인
+
+- 출력 상세 수준을 선택하세요. 요약된 개요부터 구성의 매우 상세한 정보까지 제공됩니다.
+- 단일 프로젝트, 프로필, 작업 또는 장면만 표시하거나, 전체 XML 구성을 표시합니다.
+- 프로필 및 작업 조건 포함/제외: 상태, 이벤트 등
+- 모든 항목을 그대로 스트리밍하거나, 모든 필드를 정렬하여 보기 좋게 출력합니다.
+- 전체 Tasker 구성을 다이어그램으로 표시하고 작업 흐름도 함께 보여줍니다.
+- 화면 테마 변경: '밝게' 또는 '어둡게' 모드를 선택하고, 원하는 글꼴과 결과 창의 다양한 요소 색상을 설정하세요.
+- 프로젝트, 프로필, 작업 이름을 기울임꼴, 굵게, 강조 또는 밑줄로 표시하여 강조합니다.
+- TaskerNet 설명 및/또는 Tasker 설정을 포함합니다.
+- 복잡한 구성의 경우, 프로젝트, 프로필, 작업 및 장면으로 연결되는 바로 가기 링크 사전(dictionary)을 선택적으로 포함할 수 있습니다.
+- 향상된 검색 및 구조화된 '찾기/바꾸기' 기능.
+- 프로젝트, 프로필, 작업, 씬에 메모와 태그를 추가합니다.
+- 특정 조건(상태 또는 이벤트)을 기반으로 '어떤 상황에서 동작이 실행될지' 결정합니다.
+
+### 편집 및 변경
+
+- 프로젝트, 프로필, 작업, 장면을 추가하고 편집합니다.
+- 다른 XML 파일에서 Tasker 객체와 모든 관련 항목을 가져옵니다.
+- 기존 Scene을 Scenes V2 초안으로 변환합니다.
+- 전역 변수를 관리합니다. 각 변수가 설정 및 사용되는 위치를 확인하고, 모든 곳에서 변수의 이름을 변경하거나, 값을 수정하고, 휴대폰으로 보낼 수 있습니다.
+- 사용자가 읽을 수 있는 모든 텍스트(Flash, 알림, 음성 출력, 대화 상자, 장면 레이블)를 표 형식으로 추출하여 번역하거나 편집하고, 편집된 텍스트를 다시 적용합니다.
+- 이름 지정 및 구조 규칙을 적용하고, 큰 프로젝트를 더 작은 프로젝트로 분할합니다.
+- 프로젝트 간의 종속성: 다른 프로젝트에 있는 작업, 장면 및 전역 변수를 사용하는 프로젝트와 함께 분리해야 하는 프로젝트를 확인합니다.
+
+### 분석 및 확인
+
+- Tasker XML 파일과 구성 전체에서 사용되는 다양한 변수의 상태를 분석합니다.
+- '작업'이 너무 많은 작업을 포함하고 있어 여러 개의 '작업'으로 분할하는 것이 더 효율적인 작업과 서로 유사한 작업을 찾아냅니다.
+- 호환성 검사: 현재 구성에서 사용하는 액션, 이벤트, 상태 중 어떤 것이 대상 Tasker 버전보다 최신 버전에서 추가된 것인지 확인하고, 각 요소가 어디에서 사용되는지 확인합니다.
+- 누락된 리소스: 작업에서 참조하는 파일, 폴더, 이미지, 사운드, 장면, 앱을 찾아 휴대폰에 없는 경우 추가합니다.
+- Task가 Android 기기 외부에서 사용하는 모든 요소와 외부에서 들어오는 모든 요소를 파악합니다.
+- 플러그인 대체 안내: Tasker에서 직접 지원하는 플러그인, 해당 플러그인을 대체하는 내장 기능, 그리고 플러그인이 사용되는 위치를 찾습니다.
+- 새 휴대폰 설정 점검 목록: 새 휴대폰에 설치, 권한 부여, 입력 및 활성화해야 할 모든 항목을 기존 휴대폰 설정과 비교하여 점검하고, 진행 상황을 저장합니다.
+- AI 분석 옵션을 사용하여 특정 프로젝트, 프로필, 작업 또는 장면을 서버 기반의 ChatGPT/Claude/Gemini 또는 로컬 기반의 Llama(Ollama를 통해) 지원 모델을 사용하여 분석합니다.
+- 로드된 XML 파일과 XML 파일을 비교하고, 특정 날짜 이후의 변경 사항을 목록으로 표시하며, 코드 개선 여부를 확인하기 위한 추세 분석을 수행합니다.
+- Task의 실행 흐름을 단계별로 확인하고, 서로 다른 실행 결과를 비교합니다.
+- 배터리 소모가 많은 부분을 찾아보세요.
+
+### Android 기기와 함께 작업
+
+- 내보낸 XML 파일을 사용하거나 Android 기기에서 XML 파일을 직접 가져와서 구성 매핑을 수행합니다.
+- 프로젝트, 프로필, 작업 및 장면을 Android 기기의 Tasker로 다시 전송합니다.
+- Android 기기에서 실시간 모니터를 실행하여 어떤 프로필과 작업이 실행되는지 확인합니다.
+- TaskerNet에서 프로젝트, 프로필 및 작업 업데이트를 확인하고, 업데이트가 있는 경우 적용합니다.
+- Tasker 6.8.1 베타 버전 이상을 사용하는 경우, 이 컴퓨터를 휴대폰과 연결하여 Tasker의 LAN 제어(MCP) 기능을 사용하고, 휴대폰 설정을 변경하기 전에 확인하는 콘솔에서 해당 도구를 실행하세요.
+
+### 원하는 대로 실행
+
+- 명령줄 또는 GUI 인터페이스. 상태 확인, 비교, 변경 사항, 추세 분석 및 내보내기 기능도 창 없이 실행하여 매일 밤 검사를 수행할 수 있습니다(자세한 내용은 [명령줄을 통한 보고서 생성](#reports-from-the-command-line)을 참조).
+- 실행 시간 설정을 저장하고 복원합니다.
+- 새 버전 자동 확인 및 선택적 설치.
+- ‘문제 보고’ 아래의 ‘진단 정보 복사’를 사용하면 버전, 시스템 정보, 최근 문제와 함께 경로, 이름, 키 정보가 제거된 내용이 클립보드에 복사됩니다. 이렇게 하면 문제 보고서에 문제의 원인을 파악하는 데 필요한 정보가 모두 포함됩니다.
 
 ## 프로그램 종속성
 
@@ -112,45 +132,49 @@ Tasker 백업 또는 기타 Tasker 내보내기 XML은 수동으로 PC/Mac/Linux
 
 이 프로그램과 모든 전제 조건은 약 230MB의 공간을 차지합니다. 가상 환경(옵션 2)에 설치하는 것이 권장됩니다.
 
-1- 터미널/명령 프롬프트에 다음 명령 중 하나를 입력하여 MapTasker를 설치합니다:
+| | pip| uv |
+|---|---|---|
+| 설치| `python -m pip install maptasker -U` | `uv add maptasker` |
+| AI 분석을 사용하여 설치| `python -m pip install "maptasker[ai]" -U` | `uv add "maptasker[ai]"` |
+| 실행| `maptasker` | `uv run maptasker` |
 
-     ```python -m pip install maptasker -U```
-                 ...또는...
-     ```uv add maptasker```
+AI 분석 기능에는 추가 라이브러리(OpenAI, Anthropic, Google, Ollama)가 필요합니다. MapTasker는 자동으로 설치해주지 않으므로, 사용하려면 두 번째 행에 표시된 대로 `ai` 추가 기능을 포함하여 MapTasker를 설치하세요.
+
+### 가상 환경에 설치 중
+
+`xxx`는 가상 환경을 설정하려는 디렉터리입니다.
 
 2- 가상 환경에 설치하려면, 터미널/명령 프롬프트에 다음 명령어를 입력하십시오:
 
-  pip를 통해...
-  - `cd xxx`, 여기서 'xxx'는 가상 환경을 설정할 디렉터리입니다.
-  - `python -m venv venv`
-  - 가상 환경을 활성화하세요...
-    MAC/Linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
-  - `pip install maptasker`
+```
+cd xxx
+python -m venv venv
+source venv/bin/activate          # macOS/Linux
+venv\Scripts\activate             # Windows
+pip install maptasker
+```
 
   ...또는...
 
-  uv를 통해...
-  - `cd xxx`, 여기서 'xxx'는 가상 환경을 설정할 디렉터리입니다.
-  - `uv venv`
-  - 가상 환경을 활성화하세요...
-    MAC/Linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
-  - `uv pip install maptasker`
-
-- AI 분석 기능에는 추가 라이브러리(OpenAI, Anthropic, Google, Ollama)가 필요합니다. MapTasker는 이를 자동으로 설치하지 않습니다. 필요하다면 `ai` extra와 함께 MapTasker를 설치하세요:
-
-     ```python -m pip install "maptasker[ai]" -U```
-                 ...또는...
-     ```uv add "maptasker[ai]"```
+```
+cd xxx
+uv venv
+source .venv/bin/activate         # macOS/Linux
+.venv\Scripts\activate            # Windows
+uv pip install maptasker
+```
 
 ## 사용법
 
-- 다음 명령을 입력하세요:
+### 빠른 시작
 
-     ```maptasker```
-     ...또는 uv로 가상 환경을 관리하는 경우...
-     ```uv run maptasker```
+1. `maptasker`(또는 `uv run maptasker`) 실행. MapTasker 창에서 브라우저 탭이 `http://127.0.0.1:8080`에서 열리거나, 8080 포트가 사용 중인 경우 다음 사용 가능한 포트에서 열립니다.
+2. 오른쪽 패널의 **실행** 섹션에서 구성을 불러옵니다.
+   - **로컬 XML 파일 선택**: 이 컴퓨터에서 Tasker 백업 또는 내보낸 XML 파일을 선택합니다.
+   - **데모 구성 불러오기**: 사용 가능한 구성이 없는 경우, 예시 설정을 불러와서 살펴보세요.
+   - **Android 기기에서 XML 가져오기**: 휴대폰에서 가져옵니다(“[참고 2](#2)” 참조).
+3. **표시 보기** 아래의 **맵**, **다이어그램** 또는 **트리**를 클릭합니다. 왼쪽의 옵션(세부 수준, 조건, 이름, 글꼴)이 표시되는 내용을 결정합니다.
+4. 오른쪽 패널 상단의 **명령어 찾기...** 입력란에 원하는 도구(예: 상태 검사, 호환성 검사 또는 누락된 리소스)를 입력하여 검색하세요.
 
 ### 명령줄에서의 리포트
 
@@ -167,9 +191,17 @@ maptasker -text apply -table edited.csv -file backup.xml  # put the edited table
 maptasker -watch ~/TaskerBackups                        # record each new backup in the history
 ```
 
-- **`-file`**은 백업 또는 폴더(그 안에서 가장 최신의 `.xml` 파일이 사용됨)를 받을 수 있습니다. `-outdir`는 파일을 저장할 위치를 지정하고, `-save`는 창(window)에서와 마찬가지로 리포트를 파일로도 저장합니다.
-- **리포트만, 오직 리포트만 표준 출력(standard output)으로 전달됩니다**. 그 외의 모든 것은 표준 오류(standard error)로 전달되므로, `maptasker -healthcheck -file backup.xml > report.txt`는 깨끗한 리포트를 만듭니다.
-- **종료 코드(Exit codes)**는 스크립트가 결과에 따라 동작할 수 있게 합니다:
+- **`-file`**는 백업을 수행하거나 폴더를 사용합니다(가장 최신 버전의 `.xml` 파일이 사용됨). **`-outdir`**는 파일이 저장될 위치를 선택하며, **`-save`**는 창과 마찬가지로 보고서를 파일로 저장합니다.
+- **보고서만 표준 출력으로 전송되고, 나머지는 모두 표준 오류로 전송되므로 `maptasker -healthcheck -file backup.xml > report.txt`는 깔끔한 보고서를 생성합니다.**
+
+- **변경 기록.** 불러온 백업은 구성 변경 기록에 저장되며, `-changes_since`가 이 기록을 읽습니다.
+  - `-watch FOLDER`는 `FOLDER`에 새롭게 생성된 모든 완전 백업 파일의 날짜를 기록하며, 따라서 MapTasker를 열지 않은 날에도 백업 기록이 쌓입니다.
+  - `-watch FOLDER -once`는 예약된 작업을 한 번 실행합니다.
+  - 히스토리는 MapTasker가 실행되는 디렉터리의 `MapTasker_Timeline` 폴더에 저장되므로, 예약된 작업은 창에서 사용하는 것과 동일한 폴더를 가리키도록 `-history_dir`를 사용해야 합니다.
+
+- **다른 내용은 변경되지 않습니다.** 이 실행은 브라우저를 열거나 창에 저장된 설정을 다시 쓰지 않습니다.
+
+- **종료 코드**를 사용하면 스크립트가 결과에 따라 작동하도록 할 수 있습니다.
 
   | 코드 | 의미 |
   |---|---|
@@ -184,16 +216,13 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
   | 7 | 잘못된 옵션, 예를 들어 잘못된 색상, 알 수 없는 `-fail_on` 값, 또는 파일을 자기 자신과 비교하는 경우 |
   | 8 | Tasker 서버를 실행 중인 Android 기기에 대한 요청이 실패함 |
 
-- **기록(History).** 로드된 모든 백업은 구성 기록(configuration history)에 기록되며, 이는 `-changes_since`가 읽는 데이터입니다. `-watch FOLDER`는 `FOLDER`에 나타나는 새롭고 완전한 백업을 파일의 날짜에 따라 기록하므로, MapTasker를 한 번도 열지 않은 날에도 기록이 채워집니다. `-watch FOLDER -once`는 예약된 작업을 위해 한 번만 확인합니다. 기록은 MapTasker가 실행되는 디렉터리의 `MapTasker_Timeline` 폴더에 보관되므로, 예약된 작업은 창(window)이 사용하는 것과 동일한 폴더를 가리키도록 `-history_dir`을 사용해야 합니다.
-- **다른 것은 변경되지 않습니다.** 이러한 실행은 브라우저를 열지 않으며, 창(window)이 보관하는 설정을 다시 쓰지 않습니다.
-
 ## 프로그램 출력
 
 MapTasker는 데스크톱과 Android 기기 모두에 여러 출력 파일을 생성합니다.
 
 MapTasker가 생성하는 출력의 전체 목록은 [위키(wiki)](https://github.com/mctinker/Map-Tasker/wiki/Generated-Output)를 참조하세요.
 
-## 더 보기: [[런타임 옵션]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[런타임 옵션 예시]](https://github.com/mctinker/Map-Tasker/wiki/Sample-Runtime-Options)&nbsp;&nbsp;&nbsp;[[샘플 출력]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
+## 자세히: [[실행 옵션]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[샘플 출력]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
 
 ## 프로젝트 구조
 
@@ -253,9 +282,10 @@ A: 전제 조건:
 
 1- 브라우저와 Android 기기가 동일한 로컬 네트워크에 있어야 합니다.
 
-2- 다음은 대상 안드로이드 장치에서 사용할 수 있는 Tasker 프로젝트 2가지입니다. 이 프로젝트는 모두 프로필을 활성화하여 설치해야 합니다.
-  ['Http Server 예제' Tasker 프로젝트](https://shorturl.at/bwCD4)
-  ['Tasker HTTP API' Tasker 프로젝트](https://shorturl.at/hlTj0)
+2- 다음은 대상 Android 기기에 설치되어 있고 모든 프로필이 활성화된 두 가지 샘플 Tasker 프로젝트입니다.
+
+  ['HTTP 서버 예제' Tasker 프로젝트](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example)
+['Tasker HTTP API' Tasker 프로젝트](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API)
 
 자세한 내용은 이 README 파일의 [참고 2](#2) 섹션에서 확인할 수 있습니다.
 
@@ -282,11 +312,11 @@ A: 경우에 따라 이러한 action, event 또는 state는 Android 및/또는 T
 
 Tasker XML 파일을 직접 가져오려면:
 
-- 데스크톱 및 안드로이드 장치가 동일한 로컬 네트워크에 연결되어 있고 Tasker 앱이 실행 중인지 확인하십시오.
-- ['Http Server Example' Tasker 프로젝트](https://shorturl.at/bwCD4)와 ['Tasker HTTP API' Tasker 프로젝트](https://shorturl.at/hlTj0)는 모두 Android 장치에 설치되어 실행 중이어야 하며, 서버도 실행되어 있어야 합니다. "Update GD HTTP Info" 작업을 실행하고, (처음 실행 시) 안내에 따라 Google Drive ID를 입력하는 것을 잊지 마세요.
-  - 참고: MapTasker는 'Http 서버 예제'를 설치해 줄 수 있는 옵션을 제공합니다. 이 옵션은 'ANDROID 기기에서 XML 가져오기' 패널에서 찾을 수 있습니다. 하지만 이 기능이 작동하려면 'Tasker HTTP API'가 미리 설치되어 있어야 합니다.
-- XML을 가져온 후에는 바탕 화면에 저장되며, 변경될 때마다 다시 가져올 필요는 없습니다.
-- MapTasker의 다른 기능들은 먼저 사용자의 Android 기기에서 해당 기능을 실행하기 위한 권한을 요청합니다.
+- 데스크톱과 Android 기기가 동일한 로컬 네트워크에 연결되어 있고 Tasker가 실행 중인지 확인하십시오.
+- ['Http Server 예제' Tasker 프로젝트](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example)와 ['Tasker HTTP API' Tasker 프로젝트](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API)가 모두 Android 기기에 설치되어 활성화되어 있어야 하며, 서버가 실행 중이어야 합니다. "GD HTTP 정보 업데이트" 작업을 실행하고 (처음 실행할 때만) 메시지가 표시되면 Google Drive ID를 입력해야 합니다.
+  - 참고: MapTasker는 'HTTP 서버 예제'를 자동으로 설치하는 옵션을 제공합니다. 이 옵션은 'Android 장치에서 XML 가져오기' 패널에서 찾을 수 있습니다. 하지만 이 기능을 사용하려면 'Tasker HTTP API'가 미리 설치되어 있어야 합니다.
+- XML 파일이 검색되면 바탕 화면에 저장되며, 내용이 변경되지 않는 한 계속해서 다시 검색할 필요가 없습니다.
+- 다양한 MapTasker 기능은 먼저 Android 기기에서 해당 기능을 실행할 수 있도록 권한을 요청합니다.
 
 ### 3
 **AI 지원**
@@ -295,30 +325,16 @@ AI 분석은 GUI를 통해서만 사용할 수 있습니다. 단일 Project, Pro
 
 Llama 기반 모델은 [Ollama](https://ollama.com/)를 통해 지원되며, 데스크톱에 서버를 설정하기 위해 직접 다운로드, 설치 및 한 번 실행해야 합니다. Llama 모델이 아직 로드되지 않은 경우 MapTasker가 이를 동적으로 로드해 줍니다.
 
-AI 지원 모듈은 MapTasker를 설치할 때 기본적으로 설치되지 않습니다. 대신 특정 AI 요청을 처음 사용할 때 동적으로 설치됩니다. 이러한 방식으로 AI를 사용할 계획이 없다면 그에 따른 오버헤드가 발생하지 않습니다.
+MapTasker에는 AI 지원 라이브러리(OpenAI, Anthropic, Google 및 Ollama)가 포함되어 있지 않으며, MapTasker는 자동으로 설치하지 않습니다. AI 분석을 사용하려면 `ai` 추가 기능(`pip install "maptasker[ai]"` 또는 `uv add "maptasker[ai]"`)이 포함된 버전의 MapTasker를 설치하십시오. 필요한 라이브러리 없이 분석을 실행하면 MapTasker에서 누락된 패키지 이름과 설치 명령을 알리는 메시지를 표시합니다. 따라서 AI를 사용할 계획이 없다면 불필요한 부담을 줄일 수 있습니다.
 
 ## 애플리케이션 편집 및 분석 주의 사항
 **MapTasker 편집 및 분석 주의 사항**
 
-자세한 내용은 [주의 사항(Caveats)](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.txt) 문서를 참조하세요.
+자세한 내용은 [주의 사항](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.md) 문서를 참조하십시오.
 
 ## 할 일 목록 (특정 순서 없음)
 
-- [x] 유사한 작업 찾기: 복사/붙여넣기를 통해 생성되었지만 약간의 차이가 있는 작업을 찾아 병합 제안 제공
-
-- [x] 준비 상태 확인 (Readiness Check)
-
-- [x] 종속성 포함 가져오기 (Import with Dependencies)
-
-- [x] 작업 테스트 - 작업 단계별 세션을 변경 전후로 저장하고 비교
-
-- [ ] 남은 Tasker 환경설정 매핑
-
 - [x] 리소스 누락 확인: 사용자가 참조하는 파일, 폴더, 이미지, 사운드, 장면 및 앱이 여전히 존재하는지 확인합니다.
-
-- [x] 입고되는 재고는, 출고되는 재고와 유사하지만, 들어오는 품목에 대한 재고
-
-- [x] 명명 규칙 및 구조
 
 - [x] Live Run Monitor: 휴대폰에서 어떤 Profile과 Task가 트리거되는지 실시간 스트리밍하고 Diagram View에서 강조 표시
 
@@ -334,17 +350,23 @@ AI 지원 모듈은 MapTasker를 설치할 때 기본적으로 설치되지 않�
 
 아래(네트워크 트래픽)에 나열된 것을 제외하고는, 어떠한 정보도 네트워크를 통해 수집되어 저 또는 다른 제3자에게 전송되지 않습니다.
 
+AI API 키는 운영 체제의 키체인에 저장됩니다(macOS의 Keychain, Windows의 Credential Manager, Linux의 Secret Service). 키체인이 없는 시스템에서는 대신 사용자 구성 폴더에 파일로 저장되며, 해당 파일은 사용자만 읽을 수 있습니다.
+
 오류를 신고할 경우, 오류의 출력 로그 파일과 XML 파일을 제공하라는 요청을 받을 가능성이 높으며, 둘 다 프로그램 디버깅에만 사용된 후 즉시 삭제됩니다.
 
 네트워크 트래픽은 다음과 같습니다:
 
-- Android 기기에서 직접 XML을 가져올 때의 로컬 LAN 트래픽.
-- 시작 시 하루에 한 번, pypi.com에서 새 릴리스가 있는지 확인합니다.
-- GUI에서 'Upgrade'를 선택하면 pypi.com에서('pip'를 통해) 프로그램을 업데이트합니다.
-- GUI에서 "What's New"를 선택하면 '<https://github.com/mctinker/Map-Tasker>'에서 'Changelog.md' 파일을 읽습니다.
-- OpenAi 모델 중 하나로 AI 분석을 사용할 때 chatgpt.com을 사용합니다. MapTasker의 출력은 분석을 위해 표준 API 호출을 통해 서버로 전송됩니다. Claude(Anthropic) 및 Gemini(Google)에도 동일하게 적용됩니다.
-- AI 분석 기능을 실행할 때 '<https://ollama.com/library>'에서 새롭고 업데이트된 로컬 AI 모델이 로드됩니다.
-- Task action 레이블 및 TaskerNet 설명에서 '<img src=https://...>' HTML 태그로 정의된 이미지 및 비디오 소스 하이퍼링크는 클릭 시 액세스됩니다. 예: imggur.com, Youtube, Dropbox, Google Drive 등.
+- Android 기기에서 XML 파일을 직접 가져올 때 발생하는 로컬 LAN 트래픽.
+- 하루에 한 번 시작 시, pypi.org를 확인하여 새 버전이 있는지 확인합니다.
+- GUI에서 ‘업데이트’를 선택한 경우 pypi.org(`pip`를 통해)에서 프로그램을 업데이트합니다.
+- GUI에서 "새로운 기능"이 선택된 경우 '<https://github.com/mctinker/Map-Tasker>'에서 'Changelog.md' 파일을 읽습니다.
+- TaskerNet에서 업데이트를 확인할 때 'taskernet.com'에 공유된 프로젝트, 프로필 또는 작업에 대해 문의합니다. 요청에는 공유 주소, MapTasker의 이름 및 버전이 포함되며, 사용자의 구성 정보는 포함되지 않습니다.
+- AI 분석 결과가 저장될 때 'ipinfo.io'에 현재 시간대를 문의하여 파일에 날짜 정보를 추가합니다. ipinfo.io는 사용자의 공개 IP 주소를 확인하며, 이는 방문하는 모든 웹사이트에서 수행하는 작업과 동일합니다.
+- '문제 보고'를 클릭하면 브라우저에서 GitHub 문제 페이지가 열립니다. '진단 정보 복사'는 경로, 이름, 키 정보를 제외한 보고서를 클립보드에 복사만 합니다. 어떠한 정보도 전송되지 않으며, 사용자가 직접 보고서를 확인하고 붙여넣어야 합니다.
+- LAN(MCP)을 통해 제어할 때, 연결은 로컬 네트워크 내의 휴대폰과만 이루어집니다.
+- OpenAI 모델을 사용하여 AI 분석을 수행할 때 api.openai.com을 사용하세요. MapTasker의 결과는 분석을 위해 표준 API 호출을 통해 서버로 전송됩니다. 마찬가지로 Claude(Anthropic) 및 Gemini(Google)에도 적용됩니다.
+- AI 분석 기능을 실행할 때 '<https://ollama.com/library>'에서 새 버전 및 업데이트된 로컬 AI 모델이 로드됩니다.
+- Tasker 작업 라벨 및 TaskerNet 설명에 정의된 '<img src=https://...>' HTML 태그를 통해 지정된 이미지 및 비디오 소스 핫링크는 클릭 시 접근됩니다. 예: imgur.com, YouTube, Dropbox, Google Drive 등
 
 ## 기여하기
 
@@ -384,11 +406,6 @@ AI 지원 모듈은 MapTasker를 설치할 때 기본적으로 설치되지 않�
 MapTasker를 개선하는 데 도와주셔서 감사합니다!
 
 ## 알려진 문제
-
-- 이름이 중국어, 한국어 또는 일본어인 경우 다이어그램 연결선이 잘못 정렬됩니다.
-- 일부 Task action 및 Profile state/event 편집은 Android 기기에서만 사용할 수 있는 정보가 필요하기 때문에 지원되지 않습니다.
-
-## 참여자
 
 [Taskometer](https://github.com/Taskomater/Tasker-XML-Info)
 

@@ -42,7 +42,7 @@
 
 > Esta traducción se generó automáticamente. Si hay alguna discrepancia, el [README original en inglés](../README.md) prevalece.
 
-## Visualice, edite y analice los Proyectos, Perfiles, Tareas y Escenas de Tasker en el navegador de su escritorio (Mac/Windows 11/Linux) a partir del archivo de copia de seguridad o del XML exportado por Tasker
+Visualice, edite y analice sus proyectos, perfiles, tareas y escenas de Tasker en su navegador de escritorio (macOS, Windows 11 o Linux), a partir de la copia de seguridad o del archivo XML exportado de Tasker.
 
 Mapa de configuración...
 ![Mapa de configuración de MapTasker: un proyecto, sus perfiles y sus tareas como un esquema sangrado y codificado por colores, con las acciones numeradas de cada tarea y su configuración debajo](../documentation_images/intro.png)
@@ -62,39 +62,59 @@ El archivo XML de copia de seguridad de Tasker, u otro XML exportado por Tasker,
 
 ## Características
 
-- El nivel de detalle de la salida que elija, desde una visión general hasta un nivel de detalle muy específico de su configuración.
-- Mostrar solo un único proyecto, perfil o tarea.
-- Incluir/excluir condiciones para perfiles y tareas: estados, eventos, etc.
-- Simplemente transmita todo o, en cambio, formatee la salida para que todos los campos estén alineados.
-- Cambia la apariencia: elige los modos 'claro' o 'oscuro'.
-- Genera la salida utilizando la fuente monoespaciada que prefieras, y destaca los nombres de "Proyecto", "Perfil" y "Tarea" utilizando negritas, cursivas, resaltes y/o subrayados.
-- Modifique los colores asociados a los diferentes aspectos de la salida para que se adapten a su estado de ánimo.
-- Incluya descripciones y/o preferencias de Tasker.
-- Para configuraciones complejas, opcionalmente incluya un diccionario de enlaces rápidos a sus proyectos, perfiles, tareas y escenas.
-- Muestra un diagrama de toda tu configuración de Tasker, así como un diagrama de flujo de tareas.
-- Interfaz de línea de comandos o interfaz gráfica de usuario.
-- Utilice el archivo XML exportado o obtenga el archivo XML directamente desde su dispositivo Android para la configuración.
-- Envía los proyectos, perfiles, tareas y escenas de nuevo a Tasker en tu dispositivo Android.
-- Guarda y restaura la configuración durante la ejecución.
-- Identifique las tareas que tienen demasiadas "acciones" y que podrían dividirse en varias tareas.
-- Opción de Análisis AI para analizar un proyecto, perfil, tarea o escena específicos utilizando los modelos compatibles, ya sean ChatGPT/Claude/Gemini basados en servidor o los modelos Llama basados localmente (a través de Ollama).
-- Mostrar los resultados directamente dentro de la interfaz gráfica de usuario: (Configuración) Vista de mapa, vista de árbol y vista de diagrama.
-- Detección automática de actualizaciones y, opcionalmente, instalación de nuevas versiones.
-- Búsqueda mejorada y función de "Buscar y Reemplazar" estructurada.
-- Añadir y editar proyectos, perfiles, tareas y escenas (ver [Nota 6](#6))
-- Lista de cambios desde una fecha específica.
-- Analice la salud del archivo XML de Tasker, así como las numerosas variables presentes en la configuración.
-- Compara un archivo XML con el XML cargado.
-- Verifique TaskerNet para obtener las últimas actualizaciones de los proyectos, perfiles y tareas, y aplíquelas si están disponibles.
-- Importe un objeto de Tasker de otro archivo XML, junto con todas sus dependencias.
-- Realice un análisis de tendencias para determinar si su código está mejorando (o no).
-- Realice un inventario de todo lo que una Tarea utiliza fuera del dispositivo Android.
-- Determinar "qué se activa" en función de una condición específica (estado o evento).
-- Analice la lógica de una tarea y compare un resultado con otro.
-- Ejecute una monitorización en tiempo real en el dispositivo Android para ver qué perfiles y tareas están activas.
+### Ver su configuración
+
+- Puede elegir el nivel de detalle de la salida, desde una descripción general hasta un nivel de detalle muy completo de su configuración.
+- Mostrar solo un Proyecto, Perfil, Tarea o Escena... o toda la configuración XML.
+- Incluir/excluir las condiciones de Perfil y Tarea: Estados, Eventos, etc.
+- Simplemente transmita todo o mejore la presentación de la salida alineando todos los campos.
+- Mostrar un diagrama de toda su configuración de Tasker, así como un flujo de tareas.
+- Cambie la apariencia: seleccione los modos «claro» o «oscuro», su fuente favorita y los colores de las distintas partes de la salida.
+- Resalte los nombres de los proyectos, perfiles y tareas poniéndolos en cursiva, en negrita, resaltándolos y/o subrayándolos.
+- Incluir descripciones de TaskerNet y/o preferencias de Tasker.
+- Para configuraciones complejas, puede incluir opcionalmente un diccionario de enlaces directos a sus Proyectos, Perfiles, Tareas y Escenas.
+- Búsqueda avanzada y función de 'Buscar/Reemplazar' estructurada.
+- Añada notas y etiquetas a sus Proyectos, Perfiles, Tareas y Escenas.
+- Determine qué condición (estado o evento) activa la acción.
+
+### Editar y modificar
+
+- Añada y edite proyectos, perfiles, tareas y escenas.
+- Importar un objeto de Tasker desde otro archivo XML, junto con todas sus dependencias.
+- Convertir una escena antigua en un borrador de Escenas V2.
+- Administrar las variables globales: ver dónde se define y se utiliza cada una, cambiar su nombre en todas partes, modificar su valor y enviarla a su teléfono.
+- Extrae todo el texto que el usuario ve (Flash, Notificaciones, Mensajes de voz, cuadros de diálogo, etiquetas de escena) y lo organiza en una tabla para su traducción o edición, y luego reincorpora el texto editado.
+- Aplicar las reglas de nomenclatura y estructura, y dividir un proyecto grande en proyectos más pequeños.
+- Dependencias del proyecto: vea qué proyectos utilizan tareas, escenas y variables globales que están en otros proyectos, y cuáles solo se pueden separar juntos.
+
+### Analizar y verificar
+
+- Analice el estado del archivo XML de Tasker, así como las numerosas variables que contiene la configuración.
+- Identificar las tareas que tienen demasiadas "acciones" y que podrían dividirse en varias tareas, y encontrar las tareas que son prácticamente duplicados entre sí.
+- Comprobación de compatibilidad: vea cuáles de las acciones, eventos y estados que utiliza su configuración son de una versión más reciente de Tasker que la versión a la que se dirige, y en qué lugares se utiliza cada uno.
+- Recursos faltantes: busque los archivos, carpetas, imágenes, sonidos, escenas y aplicaciones a los que hacen referencia sus tareas y que no están en su teléfono.
+- Realice un inventario de todos los elementos que una tarea utiliza fuera del dispositivo Android, así como de los que provienen del exterior.
+- Asesor de desinstalación de complementos: encuentre los complementos que utiliza y que ahora Tasker puede realizar por sí mismo, qué funciones integradas los reemplazan y dónde se utiliza cada complemento.
+- Lista de verificación para el nuevo teléfono: todo lo que hay que instalar, autorizar, introducir y activar en el nuevo teléfono, comparado con la configuración del teléfono que ya tienes, y con el progreso guardado.
+- Opción de análisis de IA para analizar un proyecto, perfil, tarea o escena específicos utilizando los modelos ChatGPT/Claude/Gemini basados en el servidor o los modelos Llama basados localmente (a través de Ollama).
+- Compare un archivo XML con el XML cargado, muestre los cambios desde una fecha específica y realice un análisis de tendencias para comprobar si su código está mejorando (o no).
+- Analice paso a paso la lógica de una tarea y compare una ejecución con otra.
 - Identifique qué está consumiendo más batería.
-- Extrae cada fragmento de texto que una persona lee (Flash, Notify, Say, diálogos, etiquetas de escena) y organízalos en una tabla para traducirlos o editarlos, y luego vuelve a insertar el texto editado.
-- Gestionar las variables globales: identificar dónde se establecen y se leen, renombrar una en todas las partes, modificar su valor y enviarla al teléfono.
+
+### Trabaje con su dispositivo Android.
+
+- Utilice el archivo XML exportado o acceda directamente al archivo XML de su dispositivo Android para realizar el mapeo de la configuración.
+- Enviar proyectos, perfiles, tareas y escenas de vuelta a Tasker en su dispositivo Android.
+- Ejecutar un monitor en tiempo real en el dispositivo Android para ver qué Perfiles y Tareas se activan.
+- Buscar actualizaciones para Proyectos, Perfiles y Tareas en TaskerNet y aplicarlas si están disponibles.
+- Con Tasker 6.8.1 beta o una versión posterior, vincule este ordenador con su teléfono para utilizar el control de Tasker a través de LAN (MCP) y ejecute sus herramientas desde una consola que le pida confirmación antes de realizar cualquier acción que pueda modificar la configuración de su teléfono.
+
+### Ejecútalo a tu manera.
+
+- Interfaz de línea de comandos o interfaz gráfica. Las funciones de verificación de estado, comparación, cambios desde la última ejecución, tendencias y exportación también se pueden ejecutar sin ventana, para realizar una comprobación nocturna (véase [Informes desde la línea de comandos](#reports-from-the-command-line)).
+- Guardar y restaurar la configuración en tiempo de ejecución.
+- Detección automática de actualizaciones e instalación opcional de nuevas versiones.
+- Copiar datos de diagnóstico, dentro de la opción "Informar de un problema", copia en el portapapeles la versión, el sistema y los problemas recientes, eliminando las rutas, los nombres y las claves, para que el informe de errores contenga la información necesaria para identificar la causa.
 
 ## Dependencias del programa
 
@@ -112,45 +132,49 @@ El archivo XML de copia de seguridad de Tasker, u otro XML exportado por Tasker,
 
 Este programa y todos sus requisitos previos ocuparán alrededor de 230 MB de espacio. Se recomienda instalarlo en un entorno virtual (opción 2).
 
-1- Instale MapTasker introduciendo uno de los siguientes comandos en la Terminal/Símbolo del sistema:
+| | pip| uv |
+|---|---|---|
+| Instalar| `python -m pip install maptasker -U` | `uv add maptasker` |
+| Instalar con análisis de IA| `python -m pip install "maptasker[ai]" -U` | `uv add "maptasker[ai]"` |
+| Ejecutar| `maptasker` | `uv run maptasker` |
 
-     ```python -m pip install maptasker -U```
-                 ...O BIEN...
-     ```uv add maptasker```
+Las funciones de análisis con IA requieren bibliotecas adicionales (OpenAI, Anthropic, Google y Ollama). MapTasker no las instala automáticamente; si las desea, instale MapTasker con el paquete adicional `ai`, como se muestra en la segunda fila.
+
+### Instalando en un entorno virtual.
+
+`xxx` es el directorio en el que desea configurar el entorno virtual.
 
 2- Para instalarlo en un entorno virtual, introduzca el siguiente comando en la terminal/línea de comandos:
 
-  mediante pip...
-  - `cd xxx`, donde 'xxx' es el directorio en el que desea configurar el entorno virtual.
-  - `python -m venv venv`
-  - Active el entorno virtual...
-    MAC/Linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
-  - `pip install maptasker`
+```
+cd xxx
+python -m venv venv
+source venv/bin/activate          # macOS/Linux
+venv\Scripts\activate             # Windows
+pip install maptasker
+```
 
   ...o bien...
 
-  mediante uv...
-  - `cd xxx`, donde 'xxx' es el directorio en el que desea configurar el entorno virtual.
-  - `uv venv`
-  - Active el entorno virtual...
-    MAC/Linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
-  - `uv pip install maptasker`
-
-- Las funciones de análisis con IA necesitan bibliotecas adicionales (OpenAI, Anthropic, Google y Ollama). MapTasker no las instala automáticamente; si las desea, instale MapTasker con el extra `ai`:
-
-     ```python -m pip install "maptasker[ai]" -U```
-                 ...O BIEN...
-     ```uv add "maptasker[ai]"```
+```
+cd xxx
+uv venv
+source .venv/bin/activate         # macOS/Linux
+.venv\Scripts\activate            # Windows
+uv pip install maptasker
+```
 
 ## Uso
 
-- Introduzca el comando:
+### Comenzar rápidamente
 
-     ```maptasker```
-     ...o, si usa uv para gestionar el entorno virtual...
-     ```uv run maptasker```
+1. Ejecutar `maptasker` (o `uv run maptasker`). Se abrirá una pestaña del navegador en la ventana de MapTasker, en `http://127.0.0.1:8080`, o en el siguiente puerto disponible si el 8080 está en uso.
+2. Cargar una configuración, en la sección **Ejecución** del panel de la derecha:
+   - **Obtener archivo XML local**: seleccione un archivo XML de copia de seguridad o exportado de Tasker en este equipo.
+   - **Cargar configuración de demostración**: una copia de seguridad ficticia para que pueda explorarla, en caso de que no tenga ninguna a mano.
+   - **Obtener el archivo XML del dispositivo Android**: descárgalo desde tu teléfono (consulta la [Nota 2](#2)).
+3. Haga clic en **Mapa**, **Diagrama** o **Árbol** debajo de **Vistas de visualización**. Las opciones de la izquierda (nivel de detalle, condiciones, nombres, fuente) determinan lo que se muestra.
+4. Escriba **Buscar un comando...** en la parte superior del panel derecho para encontrar cualquiera de las otras herramientas, como Verificación de estado, Verificación de compatibilidad o Recursos faltantes.
 
 ### Informes desde la línea de comandos
 
@@ -167,9 +191,17 @@ maptasker -text apply -table edited.csv -file backup.xml  # put the edited table
 maptasker -watch ~/TaskerBackups                        # record each new backup in the history
 ```
 
-- **`-file`** acepta una copia de seguridad, o una carpeta (se usa el `.xml` más reciente que contenga). `-outdir` elige dónde se escriben los archivos, y `-save` también guarda el informe como archivo, igual que hace la ventana.
-- **El informe, y solo el informe, se envía a la salida estándar**; todo lo demás se envía a la salida de error estándar, de modo que `maptasker -healthcheck -file backup.xml > report.txt` produce un informe limpio.
-- **Los códigos de salida** permiten que un script actúe según el resultado:
+- **`-file`** crea una copia de seguridad o utiliza una carpeta (se usa el archivo `.xml` más reciente que contenga). **`-outdir`** permite elegir la ubicación donde se guardan los archivos, y **`-save`** también guarda el informe como un archivo, tal como lo hace la ventana.
+- **El informe, y solo el informe, se envía a la salida estándar**; todo lo demás se envía a la salida de error, por lo que `maptasker -healthcheck -file backup.xml > report.txt` genera un informe limpio.
+
+- **El historial.** Cada copia de seguridad que se carga se registra en el historial de la configuración, que es lo que lee `-changes_since`.
+  - `-watch FOLDER` registra cada nueva copia de seguridad completa que aparece en `FOLDER`, indicando la fecha del archivo, de modo que el historial se completa incluso en los días en que no abres MapTasker.
+  - `-watch FOLDER -once` se ejecuta una sola vez, para una tarea programada.
+  - El historial se guarda en una carpeta llamada `MapTasker_Timeline` dentro del directorio desde el que se ejecuta MapTasker, por lo que una tarea programada debería utilizar `-history_dir` para que apunte a la misma carpeta que utiliza la ventana.
+
+- **Nada más se modifica.** Estas ejecuciones nunca abren un navegador ni reescriben la configuración que guarda la ventana.
+
+- Los **códigos de salida** permiten que un script actúe según el resultado:
 
   | Código | Significado |
   |---|---|
@@ -184,16 +216,13 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
   | 7 | Opción no válida, como un color incorrecto, un valor de `-fail_on` desconocido, o comparar un archivo consigo mismo |
   | 8 | Falló la solicitud al dispositivo Android que ejecuta el servidor de Tasker |
 
-- **El historial.** Toda copia de seguridad que se carga queda registrada en el historial de configuración, que es lo que lee `-changes_since`. `-watch FOLDER` registra cada copia de seguridad nueva y completa que aparece en `FOLDER`, con la fecha del archivo, de modo que el historial se completa incluso en los días en que nunca abre MapTasker; `-watch FOLDER -once` revisa una sola vez, útil para un trabajo programado. El historial se guarda en una carpeta `MapTasker_Timeline` dentro del directorio desde el que se ejecuta MapTasker, por lo que un trabajo programado debería usar `-history_dir` para apuntar a la misma carpeta que usa la ventana.
-- **Nada más cambia.** Estas ejecuciones nunca abren un navegador ni reescriben la configuración que conserva la ventana.
-
 ## Salida del programa
 
 MapTasker genera varios archivos de salida, tanto en el escritorio como en el dispositivo Android.
 
 Consulte la [wiki](https://github.com/mctinker/Map-Tasker/wiki/Generated-Output) para ver una lista completa de la salida generada por MapTasker.
 
-## Más información: [[Opciones de ejecución]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[Ejemplos de opciones de ejecución]](https://github.com/mctinker/Map-Tasker/wiki/Sample-Runtime-Options)&nbsp;&nbsp;&nbsp;[[Ejemplo de salida]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
+## Más: [[Opciones de ejecución]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[Ejemplo de salida]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
 
 ## Estructura del proyecto
 
@@ -253,9 +282,10 @@ R: Requisitos previos:
 
 1- El navegador y el dispositivo Android deben estar en la misma red local.
 
-2- Los siguientes dos proyectos de ejemplo de Tasker en su dispositivo Android, ambos de los cuales deben instalarse con todos los perfiles habilitados:
-  ['Ejemplo de servidor HTTP' Proyecto de Tasker](https://shorturl.at/bwCD4)
-  ['API HTTP de Tasker' Proyecto de Tasker](https://shorturl.at/hlTj0)
+2- Los siguientes dos proyectos de ejemplo de Tasker en su dispositivo Android de destino deben estar instalados y con todos los perfiles habilitados:
+
+  [Proyecto de Tasker 'Http Server Example'](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example)  
+  [Proyecto de Tasker 'Tasker HTTP API'](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API)
 
 Se pueden encontrar más detalles en la sección [Nota 2](#2) de este archivo README.
 
@@ -282,11 +312,11 @@ Los detalles de algunos de los puntos mencionados en la sección "Solución de p
 
 Para obtener el archivo XML de Tasker directamente:
 
-- Asegúrese de que tanto los dispositivos de escritorio como los de Android estén conectados a la misma red local y de que Tasker esté en funcionamiento.
-- Los proyectos de Tasker ['Http Server Example'](https://shorturl.at/bwCD4) y ['Tasker HTTP API'](https://shorturl.at/hlTj0) deben estar instalados y activos en el dispositivo Android, con el servidor en funcionamiento. Recuerde ejecutar la tarea "Update GD HTTP Info" y, solo la primera vez, introducir su ID de Google Drive cuando se le solicite.
-  - NOTA: MapTasker ofrece la opción de instalar "Ejemplo de Servidor HTTP" por usted. Puede encontrar esta opción en el panel "OBTENER XML DEL DISPOSITIVO ANDROID". Sin embargo, *es necesario* que "Tasker HTTP API" ya esté instalado para que funcione.
-- Una vez descargado, el archivo XML se guarda en el escritorio y no necesita ser descargado de nuevo con frecuencia, a menos que se haya modificado.
-- Otras características de MapTasker solicitarán primero permiso en su dispositivo Android para que la función específica pueda funcionar.
+- Asegúrese de que tanto el equipo de escritorio como el dispositivo Android estén conectados a la misma red local y de que Tasker esté en ejecución.
+- Los proyectos de Tasker ['Ejemplo de servidor HTTP'](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example) y ['API HTTP de Tasker'](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API) deben estar instalados y activos en el dispositivo Android, con el servidor en funcionamiento. Recuerde ejecutar la tarea "Actualizar información de GD HTTP" y (solo la primera vez) introducir su ID de Google Drive cuando se le solicite.
+  - NOTA: MapTasker tiene la opción de instalar el ejemplo de "Servidor HTTP" por usted. Puede encontrar esta opción en el panel "OBTENER XML DEL DISPOSITIVO ANDROID". Pero *debe* tener la "API HTTP de Tasker" preinstalada para que esto funcione.
+- Una vez recuperado, el archivo XML se guarda en el escritorio y no es necesario volver a descargarlo a menos que se modifique.
+- Otras funciones de MapTasker le solicitarán primero en su dispositivo Android que autorice la ejecución de la función específica.
 
 ### 3
 **Compatibilidad con IA**
@@ -295,24 +325,16 @@ El análisis con IA solo está disponible a través de la interfaz gráfica. Sol
 
 Los modelos basados en Llama son compatibles a través de [Ollama](https://ollama.com/), que debe descargar, instalar y ejecutar manualmente una vez para configurar el servidor en su escritorio. MapTasker cargará dinámicamente los modelos Llama por usted si aún no están cargados.
 
-Los módulos de soporte de IA no se instalan de forma predeterminada al instalar MapTasker. En su lugar, se instalan dinámicamente la primera vez que se usa la solicitud de IA específica. De esta forma, si no planea usar la IA, no incurrirá en esa sobrecarga.
+Las bibliotecas de IA necesarias (OpenAI, Anthropic, Google y Ollama) no se instalan con MapTasker, y MapTasker nunca las instala por usted. Si desea utilizar el análisis de IA, instale MapTasker con el paquete adicional `ai` (`pip install "maptasker[ai]"` o `uv add "maptasker[ai]"`). Si ejecuta un análisis sin la biblioteca necesaria, MapTasker mostrará una alerta indicando el paquete que falta y el comando para instalarlo. De esta manera, si no tiene previsto utilizar la IA, evitará incurrir en los recursos adicionales que requiere.
 
 ## Advertencias de edición y análisis de la aplicación
 **Advertencias de edición y análisis de MapTasker**
 
-Consulte el documento de [Advertencias (Caveats)](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.txt) para más detalles.
+Consulte el documento “[Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.md)” para obtener más información.
 
 ## Lista de tareas pendientes (sin un orden particular)
 
 - [x] Herramienta para encontrar tareas que han sido copiadas y pegadas con ligeras diferencias, y que ofrece la posibilidad de fusionarlas.
-
-- [x] Gráfico de dependencias del proyecto
-
-- [x] Comprobación de preparación (Readiness Check)
-
-- [x] Proyecto de separación
-
-- [x] Soporte para complementos adicionales
 
 - [x] Importación con dependencias (Import with Dependencies)
 
@@ -322,29 +344,29 @@ Consulte el documento de [Advertencias (Caveats)](https://github.com/mctinker/Ma
 
 - [x] Live Run Monitor: transmitir en vivo qué Perfiles y Tareas se activan en el teléfono y resaltarlos en la vista de Diagrama
 
-- [ ] Explicaciones en lenguaje sencillo dentro del Mapa: un resumen de una línea, escrito por IA, en caché y editable, de cada Perfil y Tarea
-
-- [ ] Exportación a sitio de documentación: un conjunto enlazado de páginas Markdown o HTML, una por cada Proyecto, Perfil, Tarea y Escena, con diagramas de llamadas
-
 - [ ] Fusión de tres fuentes para combinar dos copias de seguridad divergentes.
-
-- [ ] Gráfico de dependencias del proyecto
 
 ## Declaración de privacidad
 
 No se captura ni se envía por la red ninguna información a mí ni a ningún otro tercero, salvo lo indicado a continuación (Tráfico de red).
 
+Sus claves de la API de IA se guardan en el llavero de su sistema operativo (Keychain en macOS, Administrador de credenciales en Windows, el Servicio de secretos en Linux). Solo una máquina que no tenga llavero utilizará un archivo en su propia carpeta de configuración, y este archivo solo será legible para usted.
+
 Al reportar un error, es muy probable que se le pida que proporcione el archivo de registro de salida del error y su archivo XML, ambos usados únicamente para depurar el programa y luego eliminados de inmediato.
 
 El tráfico de red es el siguiente:
 
-- Tráfico de red local (LAN) al obtener el XML directamente desde su dispositivo Android.
-- Al inicio, una vez al día, se comprueba en pypi.com si hay una nueva versión disponible.
-- Se actualiza el programa desde pypi.com (mediante 'pip') si se selecciona 'Upgrade' (Actualizar) en la interfaz gráfica.
-- Se lee el archivo 'Changelog.md' desde '<https://github.com/mctinker/Map-Tasker>' si se selecciona "What's New" (Novedades) en la interfaz gráfica.
-- Se usa chatgpt.com cuando se utiliza el análisis con IA con cualquiera de los modelos de OpenAi. La salida de MapTasker se envía al servidor mediante la llamada API estándar para su análisis. Lo mismo ocurre con Claude (Anthropic) y Gemini (Google).
-- Se cargarán modelos de IA locales nuevos y actualizados desde '<https://ollama.com/library>' al ejecutar la función de Análisis con IA.
-- Se accederá a los hiperenlaces de origen de imágenes y videos definidos mediante la etiqueta HTML '<img src=https://...>' en las etiquetas de acción de Tareas y en las descripciones de TaskerNet, cuando se haga clic en ellos. Ejemplos: imggur.com, Youtube, Dropbox, Google Drive, etc.
+- Tráfico local en la red LAN al obtener el archivo XML directamente desde su dispositivo Android.
+- Al iniciar el programa, una vez al día, se comprueba en pypi.org si hay una nueva versión disponible.
+- Actualizar el programa desde pypi.org (a través de `pip`) si se selecciona «Actualizar» en la interfaz gráfica.
+- Leer el archivo 'Changelog.md' desde '<https://github.com/mctinker/Map-Tasker>' si se selecciona "Novedades" en la interfaz gráfica.
+- Cuando compruebe si hay actualizaciones en TaskerNet, pregunte a 'taskernet.com' sobre un Proyecto, Perfil o Tarea compartida. La solicitud incluye la dirección del recurso compartido, el nombre y la versión de MapTasker, pero no incluye ningún dato de su configuración.
+- Solicite a 'ipinfo.io' su zona horaria cuando se guarde un análisis de IA, para poder asignar una fecha al archivo. 'ipinfo.io' detecta su dirección IP pública, como lo hace cualquier sitio web que visite.
+- 'Reportar problema' abre la página de problemas de GitHub en su navegador. 'Copiar datos de diagnóstico' simplemente copia un informe en su portapapeles, eliminando las rutas, los nombres y las claves; no se envía nada, y usted mismo lo lee y lo pega.
+- El control a través de LAN (MCP) se comunica únicamente con su teléfono, dentro de su red local.
+- Utilice api.openai.com al usar el análisis de IA con cualquiera de los modelos de OpenAI. La salida de MapTasker se envía al servidor a través de la llamada API estándar para el análisis. Lo mismo ocurre con Claude (Anthropic) y Gemini (Google).
+- Los nuevos modelos de IA locales y las actualizaciones se cargarán desde '<https://ollama.com/library>' al ejecutar la función de análisis de IA.
+- Los enlaces directos a imágenes y vídeos, definidos mediante la etiqueta HTML '<img src=https://...>' en las etiquetas de las acciones de Tasker y en las descripciones de TaskerNet, se abrirán al hacer clic. Ejemplos: imgur.com, Youtube, Dropbox, Google Drive, etc.
 
 ## Cómo contribuir
 
@@ -382,11 +404,6 @@ El tráfico de red es el siguiente:
 - Este proyecto utiliza [Ruff](https://docs.astral.sh/ruff/formatter/) para el formateo de código. Asegúrese de que sus contribuciones estén formateadas con Ruff.
 
 ¡Agradecemos su ayuda para mejorar MapTasker!
-
-## Problemas conocidos
-
-- Los conectores del diagrama quedan desalineados si los nombres están en chino, coreano o japonés.
-- No se admite la edición de todas las acciones de Tareas y estados/eventos de Perfiles, ya que algunos requieren información que solo está disponible en un dispositivo Android.
 
 ## Contribuciones
 
