@@ -400,6 +400,7 @@ class MyGui:
     is_map: Any
     italicize: Any
     preferences: Any
+    acthistory_dialog: Any
     refactor_dialog: Any
     rerun: Any
     reset: Any

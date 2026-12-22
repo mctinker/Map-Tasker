@@ -22,6 +22,7 @@ from maptasker.src.gui.guiutils import (
     refresh_tasker_object_pulldowns,
     reset_single_item_selection,
 )
+from maptasker.src.gui.guiwins_acthistory import build_history_dialog
 from maptasker.src.gui.guiwins_compat import build_compatibility_window
 from maptasker.src.gui.guiwins_firesim import build_firesim_dialog
 from maptasker.src.gui.guiwins_fix import build_fix_dialog
@@ -40,6 +41,7 @@ from maptasker.src.gui.guiwins_tnupdate import build_tnupdate_dialog
 from maptasker.src.gui.guiwins_trend import build_trend_dialog
 from maptasker.src.gui.guiwins_varman import build_variable_manager
 from maptasker.src.gui.userintr_group import HandlerGroup
+from maptasker.src.mapops import acthistory
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Coroutine
@@ -339,6 +341,29 @@ class ToolEventHandlers(HandlerGroup):
         if dialog is None:
             return
         self.gui.restore_dialog = dialog
+        dialog.open()
+
+    def action_history_event(self) -> None:
+        """Open the Action History dialog, on the Task or Profile selected in the main window if there is one.
+
+        Rebuilt on every press: the list of objects and the history are those of the moment of the press.
+        """
+        dialog = getattr(self.gui, "acthistory_dialog", None)
+        self.gui.acthistory_dialog = None
+        if dialog is not None:
+            with suppress_logged("Deleting the Action History dialog"):
+                dialog.delete()
+
+        profile = getattr(self.gui, "single_profile_name", "")
+        task = getattr(self.gui, "single_task_name", "")
+        if is_no_selection(task) and not is_no_selection(profile):
+            kind, name = acthistory.PROFILE, profile
+        else:
+            kind, name = acthistory.TASK, "" if is_no_selection(task) else task
+        dialog = build_history_dialog(self.state, kind, name)
+        if dialog is None:
+            return
+        self.gui.acthistory_dialog = dialog
         dialog.open()
 
     def taskernet_updates_event(self) -> None:

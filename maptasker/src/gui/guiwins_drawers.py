@@ -655,6 +655,19 @@ def _create_history_buttons_section(self: MyGui) -> None:
         ),
     )
 
+    # The same history read the other way round: not one configuration against now, but one object
+    # through all of them.
+    _teal_report_button(
+        translate_string("Action History"),
+        self.event_handlers.tools.action_history_event,
+        "manage_history",
+        translate_string(
+            "For one Task or Profile: every kept configuration in which it changed, what changed, and "
+            "which configuration introduced each of its actions.\n\nIt reads the same history as "
+            "'Changes Since...' and changes nothing.",
+        ),
+    )
+
     # Under Restore From History because it is that dialog's other source: an object brought in
     # one at a time from a configuration that is not the one open -- here, the TaskerNet share
     # it came from rather than a file kept in the history.

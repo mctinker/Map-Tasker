@@ -24,6 +24,8 @@ from typing import TYPE_CHECKING, Any, NamedTuple, cast
 
 from maptasker.src.core import clock
 from maptasker.src.core.actionc import action_codes
+from maptasker.src.core.condjoin import boolean_operators, join_conditions
+from maptasker.src.core.mapjump import actions_in_map_order
 from maptasker.src.core.piiscan import redact_in_text
 from maptasker.src.core.sysconst import MY_VERSION, SCENE_TASK_TYPES
 
@@ -392,6 +394,32 @@ _VALUE_LIMIT = 80
 _CONTEXT = 24
 
 
+# How many arguments action_line spells out, and the operators of an action's conditions (action.evaluate_condition's,
+# without the HTML that the Map needs).
+_LINE_ARGUMENTS = 6
+_PLUGIN_BLURB = "com.twofortyfouram.locale.intent.extra.BLURB"
+_CONDITION_OPERATORS = {
+    "0": "=",
+    "1": "NEQ",
+    "2": "~",
+    "3": "!~",
+    "4": "~R",
+    "5": "!~R",
+    "6": "<",
+    "7": ">",
+    "8": "=",
+    "9": "!=",
+    "12": "is set",
+    "13": "not set",
+}
+
+
+def _clipped(value: str) -> str:
+    """A value flattened, redacted and cut to the length a line can carry."""
+    flat = _flat(value)
+    return flat if len(flat) <= _VALUE_LIMIT else f"{flat[: _VALUE_LIMIT - 3]}..."
+
+
 def _flat(text: str) -> str:
     """One line, with anything that is a secret hidden: whitespace runs, newlines included, become one space.
 
@@ -526,8 +554,10 @@ def _task_details(
     canonical text, which is why _canonical drops <Action>'s own sr -- that IS the
     position, and keeping it would make every shifted action look different.
     """
-    before_actions = before.findall("Action")
-    after_actions = after.findall("Action")
+    # The Map's order, not the file's: Tasker writes act0, act1, act10, act2, and read that way one inserted
+    # action shifts every one after it out of step -- see mapjump.actions_in_map_order.
+    before_actions = actions_in_map_order(before)
+    after_actions = actions_in_map_order(after)
     matcher = SequenceMatcher(
         a=[_canonical(action) for action in before_actions],
         b=[_canonical(action) for action in after_actions],
@@ -921,7 +951,7 @@ def _summary_for(kind: str, side: _Side, key: str) -> list[str]:
     """What an added or removed object was, so its entry means something on its own."""
     element = side.objects[kind][key]
     if kind == "Task":
-        actions = element.findall("Action")
+        actions = actions_in_map_order(element)
         shown = [_action_summary(action, number) for number, action in enumerate(actions[:_SUMMARY_ACTIONS], start=1)]
         more = [f"...{len(actions) - _SUMMARY_ACTIONS} more"] if len(actions) > _SUMMARY_ACTIONS else []
         return [f"{len(actions)} actions.", *shown, *more]
@@ -972,12 +1002,23 @@ def _is_the_same_object(kind: str, older: _Side, newer: _Side, key: str) -> bool
     scratch under the SAME name is a change, and reporting it as a replacement would be
     actively wrong.
     """
-    if older.name_of(kind, key) == newer.name_of(kind, key):
+    return same_object(
+        kind,
+        (older.name_of(kind, key), older.objects[kind][key]),
+        (newer.name_of(kind, key), newer.objects[kind][key]),
+    )
+
+
+def same_object(kind: str, older: tuple[str, Element], newer: tuple[str, Element]) -> bool:
+    """Whether two (name, element) pairs of one kind, matched by id, are one object in two states."""
+    old_name, old_element = older
+    new_name, new_element = newer
+    if old_name == new_name:
         return True
 
     name_tag = next(tag for object_kind, _, _, tag in _KINDS if object_kind == kind)
-    before = _content_signature(older.objects[kind][key], name_tag)
-    after = _content_signature(newer.objects[kind][key], name_tag)
+    before = _content_signature(old_element, name_tag)
+    after = _content_signature(new_element, name_tag)
     if not before and not after:
         # Two empty objects that differ only in name: a rename, nothing else to go on.
         return True
@@ -1166,6 +1207,77 @@ def compare(older: Configuration, newer: Configuration) -> tuple[str, dict[str, 
     entries, collisions = _entries(older_side, newer_side)
     report = _build_report(older, newer, older_side, newer_side, entries, collisions, clock.now())
     return report, _counts(entries)
+
+
+# ##################################################################################
+# One object at a time, for a caller that walks many configurations (see acthistory)
+# and cannot afford to compare each whole one with the next.
+# ##################################################################################
+
+
+def action_signature(action: Element) -> str:
+    """What makes two actions the same one: their content, not their position."""
+    return _canonical(action)
+
+
+def action_line(action: Element) -> str:
+    """One action on one line, unnumbered: its name, its filled-in arguments, and whether it is off, labelled or conditional.
+
+    A plugin's arguments are its own business and have no names, so it is described by the summary it wrote
+    for itself.  An argument with no name, or a switch that is off, is left out.  Secrets are hidden, as
+    everywhere in this module.
+    """
+    code = _text(action, "code")
+    names = _argument_names(code)
+    switched_off = {child.get("sr", "")[3:] for child in action.findall("Int") if child.get("val") == "0"}
+    arguments = [
+        f"{names[arg_id]} = '{_clipped(value)}'"
+        for arg_id, value in sorted(_action_arguments(action).items(), key=lambda item: (len(item[0]), item[0]))
+        if value and arg_id in names and arg_id not in switched_off
+    ][:_LINE_ARGUMENTS]
+    if blurb := (action.findtext(f".//{_PLUGIN_BLURB}") or "").strip():
+        arguments.append(f"'{_clipped(blurb)}'")
+    line = _action_code_name(code) + (f": {', '.join(arguments)}" if arguments else "")
+
+    condition_list = action.find("ConditionList")
+    if condition_list is not None:
+        conditions: list[str] = []
+        for condition in condition_list.findall("Condition"):
+            operator = _CONDITION_OPERATORS.get(_text(condition, "op"), "?")
+            right = "" if "set" in operator else _text(condition, "rhs")
+            conditions.append(f"{_text(condition, 'lhs')} {operator} {right}".strip())
+        if conditions:
+            joined = join_conditions(conditions, boolean_operators(condition_list, len(conditions)))
+            line += f"  [if {_clipped(joined)}]"
+    if label := _text(action, "label"):
+        line += f"  [label: {_clipped(label)}]"
+    if action.find("on") is not None:  # Tasker writes <on>false</on> only on an action that is switched off.
+        line += "  [off]"
+    return line
+
+
+def action_changes(before: Element, after: Element) -> list[str]:
+    """What differs inside two actions, setting by setting -- for when their lines read the same."""
+    return _element_differences(before, after)
+
+
+def task_field_changes(before: Element, after: Element) -> list[str]:
+    """What differs in a Task's own settings, as opposed to its actions."""
+    return _task_field_changes(before, after)
+
+
+def profile_changes(
+    before: Element,
+    after: Element,
+    before_task_names: dict[str, str],
+    after_task_names: dict[str, str],
+) -> list[str]:
+    """What changed about a Profile itself.  The names are {Task id: name} for the Tasks each side runs."""
+    sides = [
+        _Side(objects={"Profile": {"": profile}}, names={"Task": dict(names)})
+        for profile, names in ((before, before_task_names), (after, after_task_names))
+    ]
+    return _profile_details(sides[0], sides[1], "")
 
 
 def differences(older: Configuration, newer: Configuration) -> list[Entry]:

@@ -4,9 +4,9 @@ MapTasker displays your Android Tasker configuration based on your uploaded Task
 
 Once the XML file is loaded, you can optionally edit your Projects, Profiles, Tasks, and Scenes.
 
-This page describes each of the **99** commands, options and tabs in MapTasker's Help screen, in the same order, with more detail on each and the caveats that go with it.
+This page describes each of the **100** commands, options and tabs in MapTasker's Help screen, in the same order, with more detail on each and the caveats that go with it.
 
-_Generated from the MapTasker 16.1.1 source by `build_command_wiki.py`._ _Do not edit this page by hand -- rerun that program instead._
+_Generated from the MapTasker 16.1.2 source by `build_command_wiki.py`._ _Do not edit this page by hand -- rerun that program instead._
 
 ## How to use this page
 
@@ -17,6 +17,7 @@ _Generated from the MapTasker 16.1.1 source by `build_command_wiki.py`._ _Do not
 ## Contents
 
 * ['?' buttons](#cmd-buttons)
+* [Action History](#cmd-action-history)
 * [Analyze tab](#cmd-analyze-tab)
   * [Show/Edit API Key(s)](#cmd-show-edit-api-key-s)
   * [Change Prompt](#cmd-change-prompt)
@@ -439,6 +440,18 @@ Show what has changed in your configuration since a moment you choose -- today, 
 
 Bring back a Task, Profile or Scene that has been deleted, or put one back as it was before it was edited, from any configuration kept in that history. One object at a time: each restore is previewed before anything is done, says what it leaves for you to do (a Profile to relink, say), and is one press of Undo afterwards.
 
+<a id="cmd-action-history"></a>
+### Action History
+
+**Type:** Command  
+**Where:** Right Drawer
+
+For one Task or Profile, list every configuration in that history in which it changed, with the differences in its actions, and show beside each action it has now the configuration that introduced it. A line that was only moved keeps the date it first appeared. Nothing is changed.
+
+**Opens:** Plan
+
+**Commands in it:** [Preview](#cmd-preview)
+
 <a id="cmd-variable-xref"></a>
 ### Variable Xref
 
@@ -786,7 +799,7 @@ Make a copy of the selected Scene element.
 _Part of [Add, Edit and Save](#cmd-add-edit-and-save)._
 
 **Type:** Command  
-**Where:** Build; Buttons; Draw Row (and 8 more)
+**Where:** Build; Buttons; Draw Row (and 9 more)
 
 Display the Scene being edited as it will appear.
 
