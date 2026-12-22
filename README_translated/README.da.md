@@ -42,7 +42,7 @@
 
 > Denne oversættelse er genereret automatisk. Ved eventuelle afvigelser er den [originale engelske README](../README.md) gældende.
 
-## Vis/rediger/analyser Tasker-Projects, -Profiles, -Tasks og -Scenes i din skrivebordsbrowser (Mac/Windows 11/Linux) baseret på Taskers backup- eller eksporterede XML-fil
+Vis, rediger og analyser dine Tasker-projekter, -profiler, -opgaver og -scener i din browser på din computer (macOS, Windows 11 eller Linux) ved hjælp af Taskers sikkerhedskopi eller eksporterede XML-fil.
 
 Konfigurationskort (Configuration Map)...
 ![MapTasker-konfigurationskort: et project, dets profiles og dets tasks som et farvekodet, indrykket skitse, med hver tasks nummererede actions og deres indstillinger angivet nedenunder](../documentation_images/intro.png)
@@ -62,39 +62,59 @@ Taskers backup-fil eller andet Tasker-eksporteret XML kan enten uploades manuelt
 
 ## Funktioner
 
-- Dit valg af detaljeringsgrad for outputtet, fra et overordnet resumé til en meget detaljeret beskrivelse af din konfiguration.
-- Vis kun ét projekt, profil eller opgave.
-- Inkluder/ekskluder profil- og opgavekriterier: Tilstande, begivenheder osv.
-- Enten kan du streame alt, eller også kan du formatere outputtet, så alle felterne er justeret.
-- Ændr udseendet: vælg 'lyst' eller 'mørkt' tema.
-- Output ved hjælp af din foretrukne monospace-skrifttype, og fremhæv projekter, profiler og opgaver ved at gøre deres navne kursive, fed, fremhævede og/eller understregede.
-- Juster farverne, der er forbundet med forskellige elementer i outputtet, så de passer til dit humør.
-- Inkluder beskrivelser og/eller præferencer for TaskerNet.
-- For komplekse konfigurationer, kan du valgfrit inkludere en ordbog med links til dine projekter, profiler, opgaver og scener.
-- Vis et diagram over hele din Tasker-konfiguration samt en flow-diagram.
-- Kommandolinje eller grafisk brugergrænseflade.
-- Brug det eksporterede XML-format eller hent XML-filen direkte fra din Android-enhed til konfigurationsmapping.
+### Vis din konfiguration
+
+- Vælg det ønskede detaljeringsniveau for outputtet, fra et overordnet resumé til et meget detaljeret niveau af din konfiguration.
+- Vis kun et enkelt projekt, en profil, en opgave eller en scene ... eller hele XML-konfigurationen.
+- Medtag/udelad betingelser for profil og opgave: Tilstande, hændelser osv.
+- Du kan enten bare streame alt eller gøre outputtet mere overskueligt ved at justere alle felterne.
+- Vis et diagram over hele din Tasker-konfiguration samt et taskflow.
+- Ændr udseendet: Vælg mellem 'lyst' og 'mørkt' tema, din foretrukne skrifttype og farverne på de forskellige dele af outputtet.
+- Fremhæv projekter, profiler og opgavenavne ved at gøre dem kursive, fede, fremhævede og/eller understregede.
+- Inkluder TaskerNet-beskrivelser og/eller Tasker-indstillinger.
+- For mere komplekse konfigurationer kan du eventuelt inkludere en ordliste med hurtiglinks til dine projekter, profiler, opgaver og scener.
+- Avanceret søgning og struktureret 'Find/Udskift'-funktion.
+- Tilføj noter og tags til dine projekter, profiler, opgaver og scener.
+- Bestem, 'hvad der udløser handlingen', baseret på en bestemt betingelse (tilstand eller hændelse).
+
+### Rediger og ændr
+
+- Tilføj og rediger projekter, profiler, opgaver og scener.
+- Importer et Tasker-objekt fra en anden XML-fil sammen med alle dets afhængigheder.
+- Konverter en ældre Scene til et udkast i formatet Scenes V2.
+- Administrer de globale variabler: se, hvor hver enkelt er defineret og anvendt, omdøb dem alle, ændr deres værdi og overfør dem til din telefon.
+- Udtræk al den tekst, som brugeren læser (tekst i Flash, Notifikationer, Talefunktion, dialogbokse, scenelabels), og organiser den i en tabel, så den kan oversættes eller redigeres. Indsæt derefter den redigerede tekst igen.
+- Anvend navngivnings- og struktureringsregler, og opdel et stort projekt i mindre projekter.
+- Projektets afhængigheder: Se, hvilke projekter bruger opgaver, scener og globale variabler, der er defineret i andre projekter, og som kun kan udskilles sammen.
+
+### Analyser og kontroller
+
+- Analyser kvaliteten af Tasker XML-filen samt de mange variabler i konfigurationen.
+- Find opgaver, der har for mange "handlinger", og som potentielt bør opdeles i flere opgaver, og find opgaver, der er næsten identiske med hinanden.
+- Kompatibilitetskontrol: Se, hvilke af dine konfigurations handlinger, begivenheder og tilstande, der er tilføjet i en nyere version af Tasker end den, du bruger, og hvor de bruges.
+- Manglende ressourcer: Find de filer, mapper, billeder, lyde, scener og apps, som dine opgaver refererer til, men som ikke findes på din telefon.
+- Udfør en gennemgang af alt, hvad en Task bruger uden for Android-enheden, og af hvad der kommer ind udefra.
+- Plugin-udfaseringsvejledning: Find de plugins, du bruger, som Tasker nu kan udføre selv, se hvilke indbyggede funktioner der erstatter dem, og hvor pluginnet bruges.
+- Tjekliste til ny telefon: alt hvad du skal installere, give tilladelser til, indtaste og aktivere på din nye telefon, sammenlignet med den telefon, du allerede har konfigureret, og din fremgang gemmes løbende.
+- AI-analyse: Analyser et specifikt projekt, en profil, en opgave eller en scene ved hjælp af enten den serverbaserede ChatGPT/Claude/Gemini eller de lokalt installerede Llama-modeller (via Ollama).
+- Sammenlign en XML-fil med den indlæste XML-fil, vis en liste over ændringer siden en bestemt dato, og udfør en tendensanalyse for at se, om din kode er blevet bedre (eller ej).
+- Gennemgå logikken i en Task, og sammenlign en kørsel med en anden.
+- Find ud af, hvad der dræner batteriet.
+
+### Arbejd med din Android-enhed.
+
+- Brug den eksporterede XML-fil, eller hent XML-filen direkte fra din Android-enhed til konfigurationsafbildningen.
 - Send projekter, profiler, opgaver og scener tilbage til Tasker på din Android-enhed.
-- Gem og gendan indstillinger under kørsel.
-- Identificer opgaver, der har for mange "handlinger", og som potentielt bør opdeles i flere opgaver.
-- Mulighed for at analysere et specifikt projekt, profil, opgave eller scene ved hjælp af enten serverbaserede modeller som ChatGPT/Claude/Gemini eller lokale modeller, der understøttes via Llama (via Ollama).
-- Vis resultater direkte i GUI'en: (Konfiguration) Kortvisning, trævisning og diagramvisning.
-- Automatisk opdagelse af opdateringer og mulighed for valgfri installation af nye versioner.
-- Forbedret søgning og struktureret "Find/Erstat"-funktion.
-- Tilføj og rediger projekter, profiler, opgaver og scener (se [Note 6](#6))
-- Vis ændringer i listen siden en bestemt dato.
-- Analyser sundheden af Tasker-XML'en samt de mange variabler i konfigurationen.
-- Sammenlign en XML-fil med den indlæste XML-fil.
-- Tjek TaskerNet for opdateringer af projekter, profiler og opgaver, og anvend dem, hvis de er tilgængelige.
-- Importer et Tasker-objekt fra en anden XML-fil, sammen med alle dets afhængigheder.
-- Udfør en trendanalyse for at se, om din kode forbedres (eller ikke).
-- Lav en liste over alt, hvad en opgave bruger, der ikke er tilgængeligt på Android-enheden.
-- Bestem 'hvad der udløses', baseret på en bestemt betingelse (tilstand eller begivenhed).
-- Følg logikken i en opgave og sammenlign et udførelsesforløb med et andet.
 - Kør en live-overvågning på Android-enheden for at se, hvilke profiler og opgaver der aktiveres.
-- Find ud af, hvad der tærer mest på din batterilevetid.
-- Ekstraher al tekst, en person læser (Flash, Notifikationer, Siger, dialoger, Scenetiketter) og opret en tabel til oversættelse eller redigering, og indsæt den redigerede tekst igen.
-- Administrer de globale variabler: se, hvor de er defineret og læst, omdøb én overalt, ændr dens værdi og send den til telefonen.
+- Søg efter opdateringer til projekter, profiler og opgaver i TaskerNet, og installer dem, hvis de er tilgængelige.
+- Med Tasker 6.8.1 beta eller nyere kan du parre denne computer med din telefon for at bruge Taskers "Control over LAN" (MCP), og køre de tilhørende værktøjer fra en konsol, der spørger, før der foretages ændringer på din telefon.
+
+### Kør den, som du ønsker
+
+- Kommandolinje- eller GUI-grænseflade. Funktionerne Sundhedstjek, Sammenlign, Ændringer siden, Tendens og Eksport kan også køres uden vindue, f.eks. som en del af et natligt tjek (se [Rapporter fra kommandolinjen](#reports-from-the-command-line)).
+- Gem og gendan indstillinger for kørsel.
+- Automatisk detektering af nye versioner og valgfri installation.
+- Kopiér diagnostikdata. Under "Rapportér problem" kopieres version, system og nylige problemer til din udklipsholder, hvor dine stier, navne og nøgler er fjernet, så en fejlrapport indeholder de oplysninger, der er nødvendige for at finde årsagen.
 
 ## Programafhængigheder
 
@@ -112,45 +132,49 @@ Taskers backup-fil eller andet Tasker-eksporteret XML kan enten uploades manuelt
 
 Dette program og alle dets forudsætninger vil kræve omkring 230 MB plads. Det anbefales at installere det i et virtuelt miljø (valgmulighed 2).
 
-1- Installer MapTasker ved at indtaste en af følgende kommandoer i Terminalen/Command Prompt:
+| | pip| uv |
+|---|---|---|
+| Installer| `python -m pip install maptasker -U` | `uv add maptasker` |
+| Installer med AI-analyse| `python -m pip install "maptasker[ai]" -U` | `uv add "maptasker[ai]"` |
+| Kør| `maptasker` | `uv run maptasker` |
 
-     ```python -m pip install maptasker -U```
-                 ...ELLER...
-     ```uv add maptasker```
+AI-analysefunktionerne kræver yderligere biblioteker (OpenAI, Anthropic, Google og Ollama). MapTasker installerer dem ikke automatisk; hvis du ønsker at bruge dem, skal du installere MapTasker med den ekstra komponent `ai`, som vist i den anden række.
+
+### Installerer i et virtuelt miljø
+
+`xxx` er den mappe, hvor du vil oprette det virtuelle miljø.
 
 2- For at installere det i et virtuelt miljø, skal du indtaste følgende kommando i Terminal/kommandoprompt:
 
-  via pip...
-  - `cd xxx`, hvor 'xxx' er den mappe, du vil opsætte det virtuelle miljø i.
-  - `python -m venv venv`
-  - Aktiver det virtuelle miljø...
-    MAC/Linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
-  - `pip install maptasker`
+```
+cd xxx
+python -m venv venv
+source venv/bin/activate          # macOS/Linux
+venv\Scripts\activate             # Windows
+pip install maptasker
+```
 
   ...eller...
 
-  via uv...
-  - `cd xxx`, hvor 'xxx' er den mappe, du vil opsætte det virtuelle miljø i.
-  - `uv venv`
-  - Aktiver det virtuelle miljø...
-    MAC/Linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
-  - `uv pip install maptasker`
-
-- AI-analysefunktionerne kræver ekstra biblioteker (OpenAI, Anthropic, Google og Ollama). MapTasker installerer ikke disse for dig; hvis du vil have dem, skal du installere MapTasker med `ai`-ekstraen i stedet:
-
-     ```python -m pip install "maptasker[ai]" -U```
-                 ...ELLER...
-     ```uv add "maptasker[ai]"```
+```
+cd xxx
+uv venv
+source .venv/bin/activate         # macOS/Linux
+.venv\Scripts\activate            # Windows
+uv pip install maptasker
+```
 
 ## Anvendelse
 
-- Indtast kommandoen:
+### Kom hurtigt i gang
 
-     ```maptasker```
-     ...eller, hvis du bruger uv til at administrere det virtuelle miljø...
-     ```uv run maptasker```
+1. Kør `maptasker` (eller `uv run maptasker`). Et browservindue åbnes i MapTasker-vinduet på `http://127.0.0.1:8080`, eller på den næste ledige port, hvis port 8080 allerede er i brug.
+2. Indlæs en konfiguration under **Udførelse** i panelet til højre:
+   - **Vælg lokal XML-fil**: Vælg en Tasker-sikkerhedskopi eller eksporteret XML-fil på denne computer.
+   - **Indlæs eksempelkonfiguration**: en fiktiv sikkerhedskopi, som du kan bruge til at se, hvordan programmet fungerer, hvis du ikke har nogen egne konfigurationer.
+   - **Hent XML-fil fra Android-enhed**: Hent den fra din telefon (se [Note 2](#2)).
+3. Klik på **Kort**, **Diagram** eller **Træ** under **Visningsindstillinger**. Indstillingerne i venstre side (detaljeringsgrad, betingelser, navne, skrifttype) bestemmer, hvad der vises.
+4. Skriv **Find en kommando...** øverst i højre panel for at finde de andre værktøjer, f.eks. Sundhedstjek, Kompatibilitetstjek eller Manglende ressourcer.
 
 ### Rapporter fra kommandolinjen
 
@@ -167,9 +191,17 @@ maptasker -text apply -table edited.csv -file backup.xml  # put the edited table
 maptasker -watch ~/TaskerBackups                        # record each new backup in the history
 ```
 
-- **`-file`** accepterer en backup eller en mappe (den nyeste `.xml`-fil i den bruges). `-outdir` vælger, hvor filer skrives, og `-save` gemmer også rapporten som en fil, ligesom vinduet gør.
-- **Kun rapporten, og kun rapporten, sendes til standard output**; alt andet sendes til standard error, så `maptasker -healthcheck -file backup.xml > report.txt` giver en ren rapport.
-- **Exit-koder** gør det muligt for et script at handle baseret på resultatet:
+- **`-file`** opretter en sikkerhedskopi eller bruger en mappe (den nyeste `.xml`-fil i mappen anvendes). **`-outdir`** bestemmer, hvor filerne gemmes, og **`-save`** gemmer også rapporten som en fil, ligesom vinduet gør.
+- **Rapporten – og kun rapporten – sendes til standardoutput**; alt andet sendes til standardfejl, så `maptasker -healthcheck -file backup.xml > report.txt` genererer en ren rapport.
+
+- **Historikken.** En indlæst sikkerhedskopi registreres i konfigurationshistorikken, som `-changes_since` bruger.
+  - `-watch FOLDER` registrerer hver ny, komplet sikkerhedskopi, der vises i `FOLDER`, og daterer dem efter filens dato, så historikken fyldes op på de dage, hvor du ikke åbner MapTasker.
+  - `-watch FOLDER -once` udføres én gang, for en planlagt opgave.
+  - Historikken gemmes i en mappe med navnet `MapTasker_Timeline` i den mappe, hvor MapTasker kører. Derfor bør en planlagt opgave bruge `-history_dir` til at referere til den samme mappe, som vinduet bruger.
+
+- **Intet andet ændres.** Disse kørsler åbner aldrig en browser og ændrer aldrig de indstillinger, som vinduet gemmer.
+
+- **Afslutningskoder** giver et script mulighed for at reagere på resultatet:
 
   | Kode | Betydning |
   |---|---|
@@ -183,9 +215,6 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
   | 6 | Ingen fil blev angivet, eller filen/mappen findes ikke |
   | 7 | Ugyldig indstilling, såsom en forkert farve, en ukendt `-fail_on`-værdi, eller sammenligning af en fil med sig selv |
   | 8 | Anmodningen til Android-enheden, der kører Tasker-serveren, mislykkedes |
-
-- **Historikken.** Hver backup, der indlæses, registreres i konfigurationshistorikken, som er det, `-changes_since` læser. `-watch FOLDER` registrerer hver ny, komplet backup, der dukker op i `FOLDER`, dateret efter filen, så historikken fyldes op, selv på dage hvor du aldrig åbner MapTasker; `-watch FOLDER -once` kontrollerer kun en enkelt gang, til et planlagt job. Historikken opbevares i en mappe kaldet `MapTasker_Timeline` i den mappe, MapTasker køres fra, så et planlagt job bør bruge `-history_dir` til at pege på den samme mappe, vinduet bruger.
-- **Intet andet ændres.** Disse kørsler åbner aldrig en browser og overskriver aldrig de indstillinger, vinduet opbevarer.
 
 ## Programoutput
 
@@ -295,36 +324,22 @@ AI-analyse er kun tilgængelig via den grafiske brugergrænseflade. Du kan kun k
 
 Llama-baserede modeller understøttes via [Ollama](https://ollama.com/), som du manuelt skal downloade, installere og køre én gang for at opsætte serveren på dit skrivebord. MapTasker vil dynamisk indlæse Llama-modellerne for dig, hvis de ikke allerede er indlæst.
 
-De understøttende AI-moduler installeres ikke som standard, når MapTasker installeres. I stedet installeres de dynamisk ved første brug af den specifikke AI-anmodning. På denne måde pådrager du dig ikke denne overhead, hvis du ikke planlægger at bruge AI.
+De understøttende AI-biblioteker (OpenAI, Anthropic, Google og Ollama) er ikke installeret sammen med MapTasker, og MapTasker installerer dem aldrig automatisk for dig. Hvis du ønsker AI-analyse, skal du installere MapTasker med den ekstra `ai`-pakke (`pip install "maptasker[ai]"` eller `uv add "maptasker[ai]"`). Hvis du kører en analyse uden det nødvendige bibliotek, viser MapTasker en advarsel, der angiver det manglende bibliotek og kommandoen til at installere det. På denne måde undgår du unødvendig belastning, hvis du ikke planlægger at bruge AI.
 
 ## Forbehold ved redigering og analyse af applikationen
 **MapTasker-forbehold ved redigering og analyse**
 
-Se dokumentet [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.txt) for detaljer.
+Se dokumentet [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.md) for yderligere oplysninger.
 
 ## To-do-liste (i ingen bestemt rækkefølge)
 
 - [x] Live Run Monitor: strøm live, hvilke Profiles og Tasks der udløses på telefonen, og markér dem i Diagram-visningen
-
-- [x] Projektets afhængighedsgraf
-
-- [x] Tilføj/rediger beskrivelser for TaskerNet.
-
-- [x] Variabeladministrator
-
-- [x] Støtte for noter og tags
 
 - [ ] Forklaringer i almindeligt sprog i Map'en: en AI-skrevet, cachelagret og redigerbar en-linjes opsummering af hver Profile og Task
 
 - [x] Indgående lager, der er analogt med det udgående lager, men for varer, der kommer ind.
 
 - [x] Regler for navngivning og struktur
-
-- [x] Kontrol af manglende ressourcer: bekræft, at de filer, mapper, billeder, lyde, Scenes og apps, dine actions refererer til, stadig findes
-
-- [x] Kompleksitets- og trend-dashboard: følg Task-længde, indlejring, kalde-kædedybde og fund over tid
-
-- [ ] Eksport af dokumentationswebsted: et sammenkoblet sæt Markdown- eller HTML-sider, én pr. Project, Profile, Task og Scene, med kaldediagrammer
 
 - [ ] Sammenlægning af tre forskellige sikkerhedskopier for at kombinere dem
 
@@ -334,17 +349,23 @@ Se dokumentet [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/cavea
 
 Der indsamles og sendes ingen oplysninger overhovedet via netværket til mig eller nogen anden tredjepart, bortset fra det, der er anført nedenfor (netværkstrafik).
 
+Dine AI API-nøgler gemmes i dit operativsystems nøglelager (Keychain på macOS, Credential Manager på Windows, Secret Service på Linux). Kun en maskine uden nøglelager får i stedet en fil, som gemmes i din egen konfigurationsmappe og kun er tilgængelig for dig.
+
 Når du rapporterer en fejl, vil du højst sandsynligt blive bedt om at angive output-logfilen for fejlen samt din XML-fil, som begge udelukkende bruges til at fejlfinde programmet og derefter slettes med det samme.
 
 Netværkstrafikken er som følger:
 
 - Lokal LAN-trafik, når XML hentes direkte fra din Android-enhed.
-- Ved opstart, én gang dagligt, kontrolleres pypi.com for at afgøre, om en ny version er tilgængelig.
-- Programmet opdateres fra pypi.com (via 'pip'), hvis 'Upgrade' vælges i den grafiske brugergrænseflade.
-- Filen 'Changelog.md' læses fra '<https://github.com/mctinker/Map-Tasker>', hvis "What's New" vælges i den grafiske brugergrænseflade.
-- chatgpt.com bruges, når AI-analyse anvendes med en af OpenAi-modellerne. Output fra MapTasker sendes til serveren via det almindelige API-kald til analyse. Det samme gælder for Claude (Anthropic) og Gemini (Google).
-- Nye og opdaterede lokale AI-modeller indlæses fra '<https://ollama.com/library>', når AI-analysefunktionen køres.
-- Billede- og video-kilde-hyperlinks defineret via HTML-tagget '<img src=https://...>' i Task-action-labels og TaskerNet-beskrivelser vil blive tilgået, når der klikkes på dem. Eksempler: imggur.com, Youtube, Dropbox, Google Drive osv.
+- Ved opstart, én gang om dagen, kontrolleres på pypi.org for at se, om en ny version er tilgængelig.
+- Opdater programmet fra pypi.org (via `pip`), hvis 'Opdater' er valgt i brugergrænsefladen.
+- Læs filen 'Changelog.md' fra '<https://github.com/mctinker/Map-Tasker>', hvis "Hvad er nyt" er valgt i brugergrænsefladen.
+- Når du tjekker TaskerNet for opdateringer, kan du bede 'taskernet.com' om at dele et projekt, en profil eller en opgave. Anmodningen indeholder adressen på det delte element samt MapTaskers navn og version, men ingen data fra din konfiguration.
+- Anmod om din tidszone fra 'ipinfo.io', når en AI-analyse gemmes, så filen kan tidsstemples. 'ipinfo.io' får adgang til din offentlige IP-adresse, ligesom enhver anden hjemmeside, du besøger.
+- 'Rapporter problem' åbner siden med GitHub-problemer i din browser. 'Kopiér diagnosticeringsdata' placerer blot en rapport i din udklipsholder, hvor stier, navne og nøgler er fjernet; der sendes intet, og du skal selv læse og indsætte den.
+- Styr via LAN (MCP) – kommunikerer kun med din telefon på dit lokale netværk.
+- Brug api.openai.com, når du anvender AI-analyse med en af OpenAi-modellerne. MapTaskers output sendes til serveren via standard-API-kaldet til analyse. Det samme gælder for Claude (Anthropic) og Gemini (Google).
+- Nye og opdaterede lokale AI-modeller indlæses fra '<https://ollama.com/library>', når funktionen AI-analyse køres.
+- Billed- og videokilder, der er angivet via HTML-tagget '<img src=https://...>' i Tasker-handlingsetiketter og TaskerNet-beskrivelser, vil blive åbnet, når der klikkes på dem. Eksempler: imgur.com, Youtube, Dropbox, Google Drive osv.
 
 ## Bidrag
 
@@ -384,11 +405,6 @@ Bidrag er velkomne! Her er nogle måder, du kan bidrage til MapTasker på:
 Vi værdsætter din hjælp til at gøre MapTasker bedre!
 
 ## Kendte problemer
-
-- Diagramforbindelser er forkert justeret, hvis navne er på kinesisk, koreansk eller japansk.
-- Ikke alle Task-actions og Profile-state/event-redigeringer understøttes, da nogle kræver oplysninger, der kun er tilgængelige på en Android-enhed.
-
-## Bidragydere
 
 [Taskometer](https://github.com/Taskomater/Tasker-XML-Info)
 

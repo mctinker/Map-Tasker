@@ -219,10 +219,10 @@ maptasker -watch ~/TaskerBackups                        # record each new backup
 
 MapTasker generates a number of output files, both on the desktop and on the Android device.
 
-Refer to the [wiki](https://github.com/mctinker/Map-Tasker/wiki/Generated-Output) for a complete list of the MapTasker generated output.
+Refer to the [wiki](https://github.com/mctinker/Map-Tasker/wiki/Generated-Output) for a complete list of all MapTasker generated output.
 
 
-## More: [[Runtime Options]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[Runtime Option Examples]](https://github.com/mctinker/Map-Tasker/wiki/Sample-Runtime-Options)&nbsp;&nbsp;&nbsp;[[Sample Output]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
+## More: [[Runtime Options]](https://github.com/mctinker/Map-Tasker/wiki/Runtime-Options)&nbsp;&nbsp;&nbsp;[[Sample Output]](https://github.com/mctinker/Map-Tasker/wiki#sample-output)
 
 ## Project Structure
 
@@ -283,8 +283,9 @@ A: Prerequisites:
 1- Browser and Android device on the same local network.
 
 2- The following two sample Tasker projects on your target Android device, both of which must be installed with all Profiles enabled:
-  ['Http Server Example' Tasker Project](https://shorturl.at/bwCD4)  
-  ['Tasker HTTP API' Tasker Project](https://shorturl.at/hlTj0)
+
+  ['Http Server Example' Tasker Project](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example)  
+  ['Tasker HTTP API' Tasker Project](https://taskernet.com/shares/?user=AS35m8l2%2FwhEId3sxz1jQWC8bgdrFTfNum%2BukXm6kwMk%2F4aLMYkmj8YbXhSTAjxapw%3D%3D&id=Project%3ATasker+HTTP+API)
 
 Further details are available in the [Note 2](#2) section of this README.
 
@@ -312,7 +313,7 @@ Details for some of the points mentioned in the "Troubleshooting and FAQ" sectio
 To retrieve the Tasker XML file directly, and interact directly with Tasker for other MapTasker features:
 
 - Ensure both desktop and Android devices are on the same local network and that Tasker is running.
-- The ['Http Server Example' Tasker Project](https://shorturl.at/bwCD4) and ['Tasker HTTP API' Tasker Project](https://shorturl.at/hlTj0) must both be installed and active on the Android device, with the server running. Remember to run the "Update GD HTTP Info" Task and (first time only) enter your Google Drive ID when prompted.
+- The ['Http Server Example' Tasker Project](https://taskernet.com/shares/?user=AS35m8ne7oO4s%2BaDx%2FwlzjdFTfVMWstg1ay5AkpiNdrLoSXEZdFfw1IpXiyJCVLNW0yn&id=Project%3AHttp+Server+Example) and ['Tasker HTTP API' Tasker Project](https://shorturl.at/hlTj0) must both be installed and active on the Android device, with the server running. Remember to run the "Update GD HTTP Info" Task and (first time only) enter your Google Drive ID when prompted.
   - NOTE: MapTasker has the option to install 'Http Server Example' for you.  You can find this option under the 'GET XML FROM ANDROID DEVICE' panel.  But you *must* have 'Tasker HTTP API' pre-installed for this to work.
 - Once retrieved, the XML is saved on your desktop and doesn't need constant re-fetching unless changed.
 - Various other MapTasker features will first prompt you on your Android device for authorization to run the specific feature.
