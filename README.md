@@ -133,8 +133,8 @@ This program and all of its prerequisites will take about 230MBs of space.  It i
   - `cd xxx`, where 'xxx' is a directory into which you want to set up the virtual environment.
   - `uv venv`
   - Activate the virtual environment...
-    MAC/linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
+    MAC/linux: `source {directory path to 'xxx'}/.venv/bin/activate`
+    Windows: `.venv\Scripts\activate`
   - `uv pip install maptasker`
 
 - The AI analysis features need extra libraries (OpenAI, Anthropic, Google and Ollama).  MapTasker does not install them for you; if you want them, install MapTasker with the `ai` extra instead:
@@ -274,7 +274,7 @@ Details for some of the points mentioned in the "Troubleshooting and FAQ" sectio
 ### 1
 **Windows 11 Specifics:**
 
-- Only WIndows 11 is supported.  Any earlier versions of Windows are not supported.
+- Only Windows 11 is supported.  Any earlier versions of Windows are not supported.
 - For `MapTasker_Map.txt` display issues in Notepad, use an alternative text editor like Typepad and set it as default for `.txt` files.
 
 ### 2
@@ -296,13 +296,13 @@ Ai analysis is available through the GUI only. You can run an analysis using a s
 
 Llama based models are supported via [Ollama](https://ollama.com/), which you must manually download, install and run it once to set up the server on your desktop.  MapTasker will dynamically load the Llama models for you if not already loaded.
 
-The supporting AI modules are not installed by default when MapTasker is installed.  Instead, they are dynamically installed upon first-use of the specific AI request.  In this way, if you do not plan to use AI, then you do not incur the overhead.
+The supporting AI libraries (OpenAI, Anthropic, Google and Ollama) are not installed with MapTasker, and MapTasker never installs them for you.  If you want AI analysis, install MapTasker with the `ai` extra (`pip install "maptasker[ai]"`, or `uv add "maptasker[ai]"`).  If you run an analysis without the library it needs, MapTasker shows an alert naming the missing package and the command to install it.  In this way, if you do not plan to use AI, then you do not incur the overhead.
 
 
 ## Application Editing and Analysis Caveats
 **MapTasker Editing and Analysis Caveats**
 
-Refer the the [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.txt) document for details.
+Refer to the [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.md) document for details.
 
 
 ## To-Do List (in no particular order)
@@ -321,7 +321,7 @@ Refer the the [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/cavea
 
 - [x] Inbound Inventory, similar to the Outbound Inventory but for incoming items
 
-- [x] Namaing and Structure Rules
+- [x] Naming and Structure Rules
 
 - [ ] Personal snippet library: save reusable action sequences, Tasks and Profile templates and insert them with parameters
 
@@ -343,12 +343,12 @@ When reporting an error, you will most likely be asked to provide the output log
 Network traffic is as follows:
 
 - Local LAN traffic when fetching XML directly from your Android device.
-- On startup once a day, check against pypi.com to determine if a new release is available.
-- Update the program from pypi.com (via 'pip) if 'Upgrade' is selected in the GUI.
+- On startup once a day, check against pypi.org to determine if a new release is available.
+- Update the program from pypi.org (via `pip`) if 'Upgrade' is selected in the GUI.
 - Read file 'Changelog.md' from '<https://github.com/mctinker/Map-Tasker>' if "What's New" is selected in the GUI.
-- Use chatgpt.com when using AI analysis with any of the OpenAi models.  The output of MapTasker is sent to the server via the standard API call for analysis.  Likewise for Claude (Anthropic), and Gemini (Google).
+- Use api.openai.com when using AI analysis with any of the OpenAi models.  The output of MapTasker is sent to the server via the standard API call for analysis.  Likewise for Claude (Anthropic), and Gemini (Google).
 - New and updated local AI models will be loaded from '<https://ollama.com/library>' when running the AI Analysis feature.
-- Image and video source hotlinks as defined via the '<img src=https://...>' HTML tag in Task action labels and TaskerNet descriptions will be accessed when clicked.  Examples: imggur.com, Youtube, Dropbox, Google Drive, etc.
+- Image and video source hotlinks as defined via the '<img src=https://...>' HTML tag in Task action labels and TaskerNet descriptions will be accessed when clicked.  Examples: imgur.com, Youtube, Dropbox, Google Drive, etc.
 
 ## Contributing
 
@@ -376,7 +376,7 @@ Contributions are welcome! Here are some ways you can contribute to MapTasker:
     1. Fork the repository.
     2. Create a new branch for your feature or bug fix (e.g., `feature/new-output-format` or `fix/xml-parsing-error`).
     3. Make your changes.
-    4. Ensure your code adheres to the Black code style (as indicated by the badge).
+    4. Ensure your code adheres to the Ruff code style (as indicated by the badge).
     5. Add tests for your changes in the `tests/` directory if applicable.
     6. Ensure all tests pass.
     7. Submit a pull request to the `Master` branch.
