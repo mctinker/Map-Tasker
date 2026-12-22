@@ -588,7 +588,7 @@ def fix(results: list[Findings], required: set[str], locale: Path, *, translate:
 FENCE_OPEN = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 LINK_TARGET = re.compile(r"\]\(<?([^)>\s]+)>?(?:\s+\"[^\"]*\")?\)")
 HTML_TARGET = re.compile(r"""(?:src|href|srcset)=["']([^"']+)["']""")
-BARE_URL = re.compile(r"(?<![(<\"'=])https?://[^\s)>\"'\]]+")
+BARE_URL = re.compile(r"(?<![(<\"'=])https?://[^\s)>\"'\]`]+")
 CODE_SPAN = re.compile(r"(`+)(.+?)\1")
 HTML_TAG = re.compile(r"</?[A-Za-z][^>]*>")
 LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
