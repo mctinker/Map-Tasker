@@ -40,7 +40,7 @@
 
 # MapTasker
 
-## Display/Edit/Analyze the Tasker Project(s), Profile(s), Task(s), and Scene(s) in your (MAC/Windows11/Linux) desktop browser based on Tasker's backup or exported XML file
+Display, edit and analyze your Tasker Projects, Profiles, Tasks and Scenes in your desktop browser (macOS, Windows 11 or Linux), from Tasker's backup or exported XML file.
 
 Configuration Map...
 ![MapTasker configuration map: a project, its profiles and its tasks as a color-coded indented outline, with each task's numbered actions and their settings listed beneath it](./documentation_images/intro.png)
@@ -60,39 +60,59 @@ The Tasker backup or other Tasker exported XML can either be manually uploaded t
 
 ## Features
 
+### See your configuration
+
 - Your choice of output detail level, from a summary overview to a very detailed level of your configuration.
 - Display just a single Project, Profile, Task, or Scene...or the entire XML configuration.
 - Include/exclude Profile and Task conditions: States, Events, etc.
 - Just stream everything or make the output "pretty" by aligning all of the fields.
-- Change the appearance: select 'light', or 'dark' modes.
-- Output using your favorite font, and accent Project, Profile and Task names by making them italicized, bold, highlighted and/or underscored.
-- Modify the colors associated with various aspects of the output to suit your mood.
+- Display a diagram of your entire Tasker configuration as well as a Task Flow.
+- Change the appearance: select 'light', or 'dark' modes, your favorite font, and the colors of the various parts of the output.
+- Accent Project, Profile and Task names by making them italicized, bold, highlighted and/or underscored.
 - Include TaskerNet descriptions and/or Tasker preferences.
 - For complex configurations, optionally include a dictionary of hotlinks to your Projects, Profiles, Tasks and Scenes.
-- Display a diagram of your entire Tasker configuration as well as a Task Flow.
-- Command line or GUI interface.
+- Enhanced search and structured 'Find/Replace'.
+- Add notes and tags to your Projects, Profiles, Tasks and Scenes.
+- Determine 'what fires when', based on a specific condition (state or event).
+
+### Edit and change
+
+- Add and Edit Projects, Profiles, Tasks, and Scenes.
+- Import a Tasker object from another XML file, along with all of its dependencies.
+- Convert a legacy Scene into a Scenes V2 draft.
+- Manage the global variables: see where each is set and read, rename one everywhere, change its value, and send it to your phone.
+- Pull out every piece of text a person reads (Flash, Notify, Say, dialogs, Scene labels) as a table to translate or edit, and put the edited text back.
+- Apply naming and structure rules, and split a large Project into smaller ones.
+- Project Dependencies: see which Projects use Tasks, Scenes and global variables that live in other Projects, and which can only be split out together.
+
+### Analyze and check
+
+- Analyze the health of the Tasker XML as well as the numerous variables throughout the configuration.
+- Identify Tasks that have too many 'actions', and which should potentially be broken up into multiple Tasks, and find Tasks that are near-duplicates of one another.
+- Compatibility Check: see which of the actions, events and states your configuration uses came in with a newer Tasker than the one you target, and every place each is used.
+- Missing Resources: find the files, folders, images, sounds, Scenes and apps your Tasks refer to that are not on your phone.
+- Take an inventory of everything a Task uses outside of the Android device, and of what comes in from outside.
+- Plugin Retirement Advisor: find the plugins you use that Tasker now does itself, which built-in replaces each, and where the plugin is used.
+- New-Phone Checklist: everything to install, grant, enter and enable on a new phone, checked against the phone you have set up, with your progress saved.
+- Ai Analysis option to analyze a specific Project, Profile, Task or Scene using either the server-based ChatGPT/Claude/Gemini or the local-based Llama (via Ollama) supported models.
+- Compare an XML file against the loaded XML, list changes since a specific date, and perform a trend analysis to see if your code is improving (or not).
+- Step through the logic of a Task, and compare one run against another.
+- Identify what is hard on your battery.
+
+### Work with your Android device
+
 - Use exported XML or fetch the XML directly from your Android device for the configuration mapping.
 - Send Projects, Profiles, Tasks and Scenes back to Tasker on your Android device.
-- Save and restore runtime settings.
-- Identify Tasks that have too many 'actions', and which should potentially be broken up into multiple Tasks.
-- Ai Analysis option to analyze a specific Project, Profile, Task or Scene using either the server-based ChatGPT/Claude/Gemini or the local-based Llama (via Ollama) supported models.
-- Automatic update detection and optional installation of new versions.
-- Enhanced search and structured 'Find/Replace'.
-- Add and Edit Projects, Profiles, Tasks, and Scenes (see [Note 6](#6))
-- List changes since a specific date.
-- Analyze the health of the Tasker XML as well as the numerous variables throughout the configuration.
-- Compare an XML file against the loaded XML.
-- Check TaskerNet for updates to Projects, Profiles, and Tasks, and apply them if available.
-- Import a Tasker object from another XML file, along with all of its dependencies.
-- Perform a trend analysis to see if your code is improving (or not).
-- Take an inventory of everything a Task uses outside of the Android device.
-- Determine 'what fires when', based on a specific condition (state or event).
-- Step through the logic of a Task, and compare one run against another.
 - Run a live monitor on the Android device to see which Profiles and Tasks fire.
-- Identify what is hard on your battery.
-- Pull out every piece of text a person reads (Flash, Notify, Say, dialogs, Scene labels) as a table to translate or edit, and put the edited text back.
-- Manage the global variables: see where each is set and read, rename one everywhere, change its value, and send it to your phone.
-- Add notes and tags to your Projects, Profiles, Tasks and Scenes.
+- Check TaskerNet for updates to Projects, Profiles, and Tasks, and apply them if available.
+- With Tasker 6.8.1 beta or later, pair this computer with your phone for Tasker's Control over LAN (MCP), and run its tools from a console that asks before anything that could change your phone.
+
+### Run it your way
+
+- Command line or GUI interface.  Health Check, Compare, Changes Since, Trend and Export also run with no window, for a nightly check (see [Reports from the command line](#reports-from-the-command-line)).
+- Save and restore runtime settings.
+- Automatic update detection and optional installation of new versions.
+- Copy Diagnostics, under Report Issue, puts the version, system and recent problems on your clipboard with your paths, names and keys removed, so a bug report arrives with what is needed to find the cause.
 
 ## Program Dependencies
 
@@ -109,47 +129,51 @@ The Tasker backup or other Tasker exported XML can either be manually uploaded t
 
 ## Installation
 
-This program and all of its prerequisites will take about 230MBs of space.  It is recommended that you install it into a virtual environment (option 2).
+It is recommended that you install MapTasker into a virtual environment (see below).  Enter one of the following into the Terminal/Command Prompt:
 
-1- Install MapTasker by entering one of the following commands into the Terminal/Command Prompt:
+| | pip | uv |
+|---|---|---|
+| Install | `python -m pip install maptasker -U` | `uv add maptasker` |
+| Install with AI Analysis | `python -m pip install "maptasker[ai]" -U` | `uv add "maptasker[ai]"` |
+| Run | `maptasker` | `uv run maptasker` |
 
-     ```python -m pip install maptasker -U```
-                 ...OR...
-     ```uv add maptasker```
+The AI analysis features need extra libraries (OpenAI, Anthropic, Google and Ollama).  MapTasker does not install them for you; if you want them, install MapTasker with the `ai` extra, as in the second row.
 
-2- To install it into a virtual environment, enter the following command into Terminal/command prompt:
+### Installing into a virtual environment
 
-    via pip...
-  - `cd xxx`, where 'xxx' is a directory into which you want to set up the virtual environment.
-  - `python -m venv venv`
-  - Activate the virtual environment...
-    MAC/linux: `source {directory path to 'xxx'}/venv/bin/activate`
-    Windows: `venv\Scripts\activate`
-  - `pip install maptasker`
+`xxx` is a directory into which you want to set up the virtual environment.
 
-  ...or...
-  
-    via uv...
-  - `cd xxx`, where 'xxx' is a directory into which you want to set up the virtual environment.
-  - `uv venv`
-  - Activate the virtual environment...
-    MAC/linux: `source {directory path to 'xxx'}/.venv/bin/activate`
-    Windows: `.venv\Scripts\activate`
-  - `uv pip install maptasker`
+via pip...
 
-- The AI analysis features need extra libraries (OpenAI, Anthropic, Google and Ollama).  MapTasker does not install them for you; if you want them, install MapTasker with the `ai` extra instead:
+```
+cd xxx
+python -m venv venv
+source venv/bin/activate          # macOS/Linux
+venv\Scripts\activate             # Windows
+pip install maptasker
+```
 
-     ```python -m pip install "maptasker[ai]" -U```
-                 ...OR...
-     ```uv add "maptasker[ai]"```
-  
+...or via uv...
+
+```
+cd xxx
+uv venv
+source .venv/bin/activate         # macOS/Linux
+.venv\Scripts\activate            # Windows
+uv pip install maptasker
+```
+
 ## Usage
 
-- Enter the command:
+### Quick start
 
-     ```maptasker```
-     ...or if using uv to manage the virtual environment...
-     ```uv run maptasker```
+1. Run `maptasker` (or `uv run maptasker`).  A browser tab opens on the MapTasker window, at `http://127.0.0.1:8080`, or the next free port if 8080 is in use.
+2. Load a configuration, under **Execution** in the panel on the right:
+   - **Get Local XML File**: pick a Tasker backup or exported XML file on this computer.
+   - **Load Demo Configuration**: a made-up backup to look around with, if you have none to hand.
+   - **Get XML from Android Device**: fetch it from your phone (see [Note 2](#2)).
+3. Click **Map**, **Diagram** or **Tree** under **Display Views**.  The options on the left (detail level, conditions, names, font) shape what is shown.
+4. Type in **Find a command...** at the top of the right-hand panel to find any of the other tools, such as Health Check, Compatibility Check or Missing Resources.
 
 ### Reports from the command line
 
@@ -263,7 +287,7 @@ Further details are available in the [Note 2](#2) section of this README.
 
 A: This is a known issue related to font metrics for these languages in the diagramming library.
 
-**Q: Why are some Task actions and Profile states/events not available for edit/addition?
+**Q: Why are some Task actions and Profile states/events not available for edit/addition?**
 
 A: In some cases, these actions, events, or states require information that is only available on Android and/or within Tasker, itself.  Allowing an edit for these would result in an incomplete Task or Profile, causing a Tasker failure. 
 
@@ -305,23 +329,7 @@ The supporting AI libraries (OpenAI, Anthropic, Google and Ollama) are not insta
 Refer to the [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveats.md) document for details.
 
 
-## To-Do List (in no particular order)
-
-- [x] Near-duplicate Finder to find Tasks that were copy/pasted with minor differences and offer to merge
-
-- [x] Project Dependency Graph
-
-- [x] New Phone Migration Checklist
- 
-- [x] Split-up Project
-
-- [x] Plugin Retirement Advisor
-
-- [x] Heat Map to capture live runs over a period show what fires when
-
-- [x] Inbound Inventory, similar to the Outbound Inventory but for incoming items
-
-- [x] Naming and Structure Rules
+## Planned (in no particular order)
 
 - [ ] Personal snippet library: save reusable action sequences, Tasks and Profile templates and insert them with parameters
 
@@ -331,12 +339,12 @@ Refer to the [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveat
 
 - [ ] Three-way merge to merge two divergent backups
 
-- [x] Scene V1 to V2 Migration: Convert a legacy Scene into a Scenes V2 draft
-
 
 ## Privacy Statement
 
 No information whatsoever is captured and sent via the network to myself or any other third party, other than that listed below (Network Traffic).
+
+Your AI API keys are kept in your operating system's keychain (Keychain on macOS, Credential Manager on Windows, the Secret Service on Linux).  Only a machine with no keychain gets a file instead, in your own configuration folder and readable by you alone.
 
 When reporting an error, you will most likely be asked to provide the output log file from the error and your XML file, both of which will be solely used to debug the program and then immediately deleted.
 
@@ -346,6 +354,10 @@ Network traffic is as follows:
 - On startup once a day, check against pypi.org to determine if a new release is available.
 - Update the program from pypi.org (via `pip`) if 'Upgrade' is selected in the GUI.
 - Read file 'Changelog.md' from '<https://github.com/mctinker/Map-Tasker>' if "What's New" is selected in the GUI.
+- Ask 'taskernet.com' about a shared Project, Profile or Task when you check TaskerNet for updates.  The request carries the share's address and MapTasker's name and version, and nothing from your configuration.
+- Ask 'ipinfo.io' for your time zone when an AI analysis is saved, so the file can be dated.  ipinfo.io sees your public IP address, as any web site you visit does.
+- 'Report Issue' opens the GitHub Issues page in your browser.  'Copy Diagnostics' only puts a report on your clipboard, with paths, names and keys removed; nothing is sent, and you read it and paste it yourself.
+- Control over LAN (MCP) talks only to your phone, on your local network.
 - Use api.openai.com when using AI analysis with any of the OpenAi models.  The output of MapTasker is sent to the server via the standard API call for analysis.  Likewise for Claude (Anthropic), and Gemini (Google).
 - New and updated local AI models will be loaded from '<https://ollama.com/library>' when running the AI Analysis feature.
 - Image and video source hotlinks as defined via the '<img src=https://...>' HTML tag in Task action labels and TaskerNet descriptions will be accessed when clicked.  Examples: imgur.com, Youtube, Dropbox, Google Drive, etc.
@@ -387,12 +399,7 @@ Contributions are welcome! Here are some ways you can contribute to MapTasker:
 
 We appreciate your help in making MapTasker better!
 
-## Known Issues
-
-- Diagram connectors are misaligned if names are in Chinese, Korean or Japanese.
-- Not all Task actions and Profile state/event editing are supported, since some require information which is only available on an Android device.
-
-## Contributions
+## Acknowledgements
 
 [Taskometer](https://github.com/Taskomater/Tasker-XML-Info)
 
