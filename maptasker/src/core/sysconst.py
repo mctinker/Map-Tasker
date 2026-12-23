@@ -383,6 +383,9 @@ DEMO_FILE = "MapTasker_Demo.xml"
 # beside the settings and the Task tests, and never in the backup, so that Tasker never sees them.
 NOTES_FILE = "MapTasker_Notes.json"
 
+# The "what this does" line for each Profile and Task (core.explanations).  Beside the notes, never in the backup.
+EXPLANATIONS_FILE = "MapTasker_Explanations.json"
+
 # The user's naming and structure rules, and the report of what breaks them -- see namerules.py.  Kept in the current
 # directory beside the settings and never in the backup.
 NAMING_RULES_FILE = "MapTasker_NamingRules.json"

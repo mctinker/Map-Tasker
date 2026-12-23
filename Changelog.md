@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file!
 - Added: Tasker 6.8.3-beta support. The Compatibility Check now knows the new Interact With Widget action, so it flags a configuration that uses it when you target an older Tasker. It also reports that Java Code now leaves out Tasker's own notifications.
 - Added: A new __Action History__ button lists, for one Task or Profile, every saved configuration in which it changed, with the differences in its actions. It also shows which configuration introduced each action it has now.
 - Added: A new __Secrets To Variables__ button moves each API key, token and password typed into an action into one global variable, such as %OpenAI_Key, with a preview and one Undo. Your Projects can then be shared without them, and it lists every place that still holds one.
+- Added: A new __Explain In Plain English__ button has the AI you use for Analyze write one line saying what each Profile and Task does, shown in the Map and rewritten only when the object changes. You can edit any line or save it as a tagged note, and keys, passwords and personal details are removed before anything is sent.
 - Added: Resting the mouse on the coffee cup or the __Buy Me A Coffee__ button in the right-hand panel now explains that MapTasker is free and has no ads, and invites you to support its development.
 
 ### Changed

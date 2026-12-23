@@ -351,6 +351,8 @@ class RunState:
         # that build.  None until then; thrown away with the rest of a build's output, so the next build reads the file
         # again and shows a note added in between.
         self.object_notes: Any = None
+        # The explanations of Profiles and Tasks (explanations.ExplanationBook), held for one build as the notes are.
+        self.object_explanations: Any = None
         # Where each object ended up in the Diagram that was last built: {mapjump anchor id:
         # (line, column, length)}, in the coordinates of the rendered diagram file, with column
         # and length counted in UTF-16 code units so the browser can use them as given.  Filled
@@ -511,6 +513,7 @@ MAP_OUTPUT_ATTRIBUTES = (
     "directory_items",
     "emitted_anchors",
     "grand_totals",
+    "object_explanations",
     "object_notes",
     "task_action_warnings",
 )

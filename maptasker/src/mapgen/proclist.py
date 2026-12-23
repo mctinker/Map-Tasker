@@ -32,6 +32,7 @@ from maptasker.src.core.sysconst import (
     logger,
 )
 from maptasker.src.core.xmldata import tag_in_type
+from maptasker.src.mapgen.explainout import explanation_html
 from maptasker.src.mapgen.notesout import note_lines
 from maptasker.src.mapgen.taskactn import get_task_actions_and_output
 from maptasker.src.mapgen.tasks import INDENT_IN_CODES, INDENT_OUT_CODES
@@ -505,11 +506,17 @@ def item_anchor(list_type: str, the_item: str, the_task: Element | None, state: 
 # The user's note on a Task, to go with the Task's line.
 # ################################################################################
 def _task_note(list_type: str, the_task: Element | None, state: RunState) -> str:
-    """The html of the user's note and tags on the Task being listed, or "" -- see notesout.note_lines."""
+    """The html of what goes under the Task being listed: what it does, then the user's note and tags, or "".
+
+    See explainout.explanation_html and notesout.note_lines.
+    """
     if list_type != "Task:" or the_task is None:
         return ""
     listed = state.tasker_root_elements["all_tasks"].get(the_task.attrib.get("sr", "")[4:])
-    return note_lines(TASK, listed["name"], state) if listed else ""
+    if not listed:
+        return ""
+    lines = (explanation_html(TASK, the_task, state), note_lines(TASK, listed["name"], state))
+    return "<br>".join(line for line in lines if line)
 
 
 # ################################################################################

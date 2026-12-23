@@ -256,6 +256,7 @@ def _format_task(
     monkeypatch.setattr(proclist, "item_anchor", lambda *_args, **_kwargs: "")
     output = _TaskOutput()
     state: Any = fake_state(
+        object_explanations=None,
         object_notes=None,
         output_lines=output,
         tasker_root_elements={"all_tasks": {"101": {"name": "Remind Me"}}},

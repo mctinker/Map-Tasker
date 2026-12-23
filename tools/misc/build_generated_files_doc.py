@@ -313,6 +313,12 @@ DESCRIPTIONS: dict[str, dict[str, str]] = {
         "produced_by": "'App not listed?'",
         "note": "The Application list fetched from the device, kept between runs and keyed by device.  Nothing is lost if you delete it; it is fetched again.",
     },
+    "MapTasker_Explanations.json": {
+        "section": "Settings and remembered state",
+        "location": HOME,
+        "produced_by": "'Explain In Plain English' > Write",
+        "note": "The 'what this does' line for each Profile and Task.  Never part of the backup, so Tasker never sees them.",
+    },
     "MapTasker_Notes.json": {
         "section": "Settings and remembered state",
         "location": HOME,

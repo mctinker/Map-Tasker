@@ -4,7 +4,7 @@ MapTasker displays your Android Tasker configuration based on your uploaded Task
 
 Once the XML file is loaded, you can optionally edit your Projects, Profiles, Tasks, and Scenes.
 
-This page describes each of the **101** commands, options and tabs in MapTasker's Help screen, in the same order, with more detail on each and the caveats that go with it.
+This page describes each of the **102** commands, options and tabs in MapTasker's Help screen, in the same order, with more detail on each and the caveats that go with it.
 
 _Generated from the MapTasker 16.1.2 source by `build_command_wiki.py`._ _Do not edit this page by hand -- rerun that program instead._
 
@@ -43,6 +43,7 @@ _Generated from the MapTasker 16.1.2 source by `build_command_wiki.py`._ _Do not
 * [Display TaskerNet Info](#cmd-display-taskernet-info)
 * [Display Views](#cmd-display-views)
 * [Exit](#cmd-exit)
+* [Explain In Plain English](#cmd-explain-in-plain-english)
 * [Fix Findings](#cmd-fix-findings)
 * [Font To Use](#cmd-font-to-use)
 * [Get Android Help](#cmd-get-android-help)
@@ -1522,6 +1523,21 @@ Finds the API keys, tokens and passwords typed into actions and moves each into 
 **Caveats:**
 
 * Afterwards send the values to your phone, or restore the whole configuration, or the changed Tasks will not have them.
+
+<a id="cmd-explain-in-plain-english"></a>
+### Explain In Plain English
+
+**Type:** Command  
+**Where:** Right Drawer
+
+The AI chosen on the Analyze tab writes one line saying what each Profile and Task does, and the Map shows it under the name. Nothing is sent until you press Write, What Will Be Sent shows it first, and passwords, keys and personal details are removed from it. Edit any of them, or save them as notes with a tag. With one Project, Profile or Task selected, only that one's are listed.
+
+**Hover text:** Have the AI chosen on the Analyze tab write one line saying what each Profile and Task does, shown in the Map under its name.
+
+**Caveats:**
+
+* Each line is kept and written again only when its Profile or Task changes.
+* Each is kept, written again only when the object changes, and yours to edit or save as a note.
 
 ## Command-Line Arguments
 

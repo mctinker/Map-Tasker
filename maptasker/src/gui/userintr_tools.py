@@ -24,6 +24,7 @@ from maptasker.src.gui.guiutils import (
 )
 from maptasker.src.gui.guiwins_acthistory import build_history_dialog
 from maptasker.src.gui.guiwins_compat import build_compatibility_window
+from maptasker.src.gui.guiwins_explain import build_explain_window
 from maptasker.src.gui.guiwins_firesim import build_firesim_dialog
 from maptasker.src.gui.guiwins_fix import build_fix_dialog
 from maptasker.src.gui.guiwins_monitor import build_monitor_dialog
@@ -165,6 +166,23 @@ class ToolEventHandlers(HandlerGroup):
             return go
 
         dialog = build_secrets_dialog(self.gui, make_jump, self.hub.save_whole_configuration, state=self.state)
+        if dialog is not None:
+            dialog.open()
+
+    def explain_event(self) -> None:
+        """Open Plain-English Explanations: one line on what each Profile and Task does.
+
+        Rebuilt on every press, and its Show In Map opens a window of its own, for variable_manager_event's reasons.
+        """
+
+        def make_jump(target: mapjump.Target) -> Callable[[], Coroutine[Any, Any, None]]:
+            async def go() -> None:
+                with opening_view_in_a_new_window(self.gui):
+                    await go_to_target(self.gui, target)
+
+            return go
+
+        dialog = build_explain_window(self.gui, make_jump, state=self.state)
         if dialog is not None:
             dialog.open()
 

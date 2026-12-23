@@ -910,6 +910,7 @@ def _create_structure_buttons(self: MyGui) -> None:
     _create_project_dependencies_button(self)
     _create_naming_rules_button(self)
     _create_notes_button(self)
+    _create_explain_button(self)
 
 
 def _create_exposure_buttons(self: MyGui) -> None:
@@ -1066,6 +1067,28 @@ def _create_notes_button(self: MyGui) -> None:
                 "under each object in the Map, and in the Diagram, where a tag can be followed from the toolbar.  "
                 "They are kept in a file of their own beside MapTasker's settings and never in the backup, so "
                 "Tasker never sees them.",
+            ),
+        ).style("white-space: pre-wrap")
+
+
+def _create_explain_button(self: MyGui) -> None:
+    """The Plain-English Explanations button, under the Notes & Tags it can save into."""
+    explain_button = (
+        ui.button(
+            translate_string("Explain In Plain English"),
+            color="teal",
+            on_click=self.event_handlers.tools.explain_event,
+            icon="auto_awesome",
+        )
+        .classes("w-full justify-center")
+        .style("margin-top:-6px")
+    )
+    with explain_button:
+        ui.tooltip(
+            translate_string(
+                "Have the AI chosen on the Analyze tab write one line saying what each Profile and Task does, shown "
+                "in the Map under its name."
+                "\n\nEach is kept, written again only when the object changes, and yours to edit or save as a note.",
             ),
         ).style("white-space: pre-wrap")
 

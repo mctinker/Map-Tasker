@@ -53,7 +53,7 @@ import hashlib
 import os
 from typing import TYPE_CHECKING, Any
 
-from maptasker.src.core import caches, objnotes
+from maptasker.src.core import caches, explanations, objnotes
 from maptasker.src.core.primitem import RunState
 
 if TYPE_CHECKING:
@@ -143,6 +143,9 @@ def settings_digest(state: RunState) -> str:
         digest.update(SEPARATOR)
     # The user's notes and tags are written into the Map, so a note added since is a Map that has to be built again.
     digest.update(f"notes={objnotes.fingerprint()}".encode())
+    digest.update(SEPARATOR)
+    # So are the explanations of Profiles and Tasks.
+    digest.update(f"explanations={explanations.cache_fingerprint()}".encode())
     digest.update(SEPARATOR)
     return digest.hexdigest()
 
