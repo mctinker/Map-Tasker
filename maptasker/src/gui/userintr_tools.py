@@ -36,6 +36,7 @@ from maptasker.src.gui.guiwins_refactor import build_refactor_dialog
 from maptasker.src.gui.guiwins_resources import build_resources_dialog
 from maptasker.src.gui.guiwins_restore import build_restore_dialog
 from maptasker.src.gui.guiwins_retire import build_retirement_window
+from maptasker.src.gui.guiwins_secrets import build_secrets_dialog
 from maptasker.src.gui.guiwins_taskstep import build_taskstep_dialog
 from maptasker.src.gui.guiwins_tnupdate import build_tnupdate_dialog
 from maptasker.src.gui.guiwins_trend import build_trend_dialog
@@ -147,6 +148,23 @@ class ToolEventHandlers(HandlerGroup):
             return go
 
         dialog = build_variable_manager(self.gui, make_jump, self.hub.save_whole_configuration, state=self.state)
+        if dialog is not None:
+            dialog.open()
+
+    def secrets_event(self) -> None:
+        """Open Secrets To Variables: the keys typed into actions, and moving them into global variables.
+
+        Rebuilt on every press, and its lines open in a window of their own, for variable_manager_event's reasons.
+        """
+
+        def make_jump(target: mapjump.Target) -> Callable[[], Coroutine[Any, Any, None]]:
+            async def go() -> None:
+                with opening_view_in_a_new_window(self.gui):
+                    await go_to_target(self.gui, target)
+
+            return go
+
+        dialog = build_secrets_dialog(self.gui, make_jump, self.hub.save_whole_configuration, state=self.state)
         if dialog is not None:
             dialog.open()
 

@@ -803,6 +803,29 @@ def _create_variable_manager_button(self: MyGui) -> None:
         ).style("white-space: pre-wrap")
 
 
+def _create_secrets_button(self: MyGui) -> None:
+    """The Secrets To Variables button, under the Variable Manager it puts variables into."""
+    secrets_button = (
+        ui.button(
+            translate_string("Secrets To Variables"),
+            color="teal",
+            on_click=self.event_handlers.tools.secrets_event,
+            icon="key",
+        )
+        .classes("w-full justify-center")
+        .style("margin-top:-6px")
+    )
+    with secrets_button:
+        ui.tooltip(
+            translate_string(
+                "Find the API keys, tokens and passwords typed into actions, move each into one global variable, and "
+                "point the actions at it.  A Project can then be shared without them, and a key is changed in one "
+                "place."
+                "\n\nThe change is previewed first and is one press of Undo.",
+            ),
+        ).style("white-space: pre-wrap")
+
+
 def _create_variable_xref_row(self: MyGui) -> None:
     """Variable Xref and its live twin, side by side."""
     # Full width and coloured through "color" for the same two reasons the two buttons
@@ -883,6 +906,7 @@ def _create_structure_buttons(self: MyGui) -> None:
     _create_task_flow_button(self)
     _create_variable_xref_row(self)
     _create_variable_manager_button(self)
+    _create_secrets_button(self)
     _create_project_dependencies_button(self)
     _create_naming_rules_button(self)
     _create_notes_button(self)

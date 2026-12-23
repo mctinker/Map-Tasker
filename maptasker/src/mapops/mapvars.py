@@ -314,21 +314,26 @@ def _adder(name: str, value: str, state: RunState) -> Callable[[], list[str]]:
     """The closure that adds a new <Variable> to the end of the file's Variables tab entries."""
 
     def run() -> list[str]:
-        root = _root(state)
-        if root is None:
-            return ["No XML file has been loaded."]
-        existing = root.findall("Variable")
-        cls = type(root)
-        entry = cls("Variable", {"sr": f"vars{len(existing)}"})
-        for tag, text in (("n", name), ("v", value)):
-            child = cls(tag)
-            child.text = text
-            entry.append(child)
-        position = list(root).index(existing[-1]) + 1 if existing else len(root)
-        root.insert(position, entry)
-        return []
+        return [] if add_declaration(name, value, state) else ["No XML file has been loaded."]
 
     return run
+
+
+def add_declaration(name: str, value: str, state: RunState) -> bool:
+    """Add a <Variable> to the end of the file's Variables tab entries.  False when no file is loaded."""
+    root = _root(state)
+    if root is None:
+        return False
+    existing = root.findall("Variable")
+    cls = type(root)
+    entry = cls("Variable", {"sr": f"vars{len(existing)}"})
+    for tag, text in (("n", name), ("v", value)):
+        child = cls(tag)
+        child.text = text
+        entry.append(child)
+    position = list(root).index(existing[-1]) + 1 if existing else len(root)
+    root.insert(position, entry)
+    return True
 
 
 def _names_shown(names: list[str], limit: int = _USES_NAMED) -> str:

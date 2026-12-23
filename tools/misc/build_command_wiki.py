@@ -1431,6 +1431,7 @@ HELP_PIECES = (
     "DESCRIBE_HELP_TEXT",
     "BATTERY_HELP_TEXT",
     "VARMAN_HELP_TEXT",
+    "SECRETS_HELP_TEXT",
 )
 
 # The longer help texts that go with one command: what the command is called in the Help

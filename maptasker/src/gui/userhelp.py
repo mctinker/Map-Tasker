@@ -535,6 +535,14 @@ BATTERY_HELP_TEXT = (
     " Task runs -- and the weights are printed in the report.  Click a finding to see it in the Map view.  Nothing is"
     " changed and nothing is sent.  \n"
 )
+SECRETS_HELP_TEXT = (
+    "- Secrets To Variables: Finds the API keys, tokens and passwords typed into actions and moves each into one global"
+    " variable, such as %OpenAI_Key, that the actions then read.  A Project can be shared without them, and a key is"
+    " changed in one place.  Every field that would change is previewed, with every place that would keep the value,"
+    " and the whole move is one press of Undo.  Afterwards send the values to your phone, or restore the whole"
+    " configuration, or the changed Tasks will not have them.  The values stay in the Variables tab of the whole file,"
+    " so do not share a copy of that.  \n"
+)
 VARMAN_HELP_TEXT = (
     "- Variable Manager: A table of every global variable in the loaded configuration: its value in Tasker's Variables"
     " tab, its type, how many places set it and how many read it, and -- once you press Get From Phone -- what the"
@@ -596,5 +604,5 @@ def build_help(translate: Callable[[str], str] | None = None) -> str:
     lookup: Callable[[str], str] = translate or (lambda text: text)
     return (
         f"MapTasker {VERSION} {lookup(HELP_HEADING)}  \n{lookup(COMMAND_REFERENCE_TEXT)}{lookup(INFO_TEXT)}"
-        f"{lookup(OUTPUT_FOLDER_HELP_TEXT)}{lookup(TASKERNET_UPDATES_HELP_TEXT)}{lookup(TASKSTEP_HELP_TEXT)}{lookup(TREND_HELP_TEXT)}{lookup(VARIABLE_HELP_TEXT)}{lookup(SIMILAR_HELP_TEXT)}{lookup(SPLIT_HELP_TEXT)}{lookup(RESOURCES_HELP_TEXT)}{lookup(MONITOR_HELP_TEXT)}{lookup(PREBUILD_HELP_TEXT)}{lookup(CARRY_HELP_TEXT)}{lookup(TASKTESTS_HELP_TEXT)}{lookup(OUTBOUND_HELP_TEXT)}{lookup(INBOUND_HELP_TEXT)}{lookup(NAMERULES_HELP_TEXT)}{lookup(TNDESC_HELP_TEXT)}{lookup(LAUNCHER_HELP_TEXT)}{lookup(DESCRIBE_HELP_TEXT)}{lookup(BATTERY_HELP_TEXT)}{lookup(VARMAN_HELP_TEXT)}{lookup(NOTES_HELP_TEXT)}{lookup(PROJDEPS_HELP_TEXT)}{lookup(COMPAT_HELP_TEXT)}{lookup(NEWPHONE_HELP_TEXT)}{lookup(RETIRE_HELP_TEXT)}"
+        f"{lookup(OUTPUT_FOLDER_HELP_TEXT)}{lookup(TASKERNET_UPDATES_HELP_TEXT)}{lookup(TASKSTEP_HELP_TEXT)}{lookup(TREND_HELP_TEXT)}{lookup(VARIABLE_HELP_TEXT)}{lookup(SIMILAR_HELP_TEXT)}{lookup(SPLIT_HELP_TEXT)}{lookup(RESOURCES_HELP_TEXT)}{lookup(MONITOR_HELP_TEXT)}{lookup(PREBUILD_HELP_TEXT)}{lookup(CARRY_HELP_TEXT)}{lookup(TASKTESTS_HELP_TEXT)}{lookup(OUTBOUND_HELP_TEXT)}{lookup(INBOUND_HELP_TEXT)}{lookup(NAMERULES_HELP_TEXT)}{lookup(TNDESC_HELP_TEXT)}{lookup(LAUNCHER_HELP_TEXT)}{lookup(DESCRIBE_HELP_TEXT)}{lookup(BATTERY_HELP_TEXT)}{lookup(VARMAN_HELP_TEXT)}{lookup(SECRETS_HELP_TEXT)}{lookup(NOTES_HELP_TEXT)}{lookup(PROJDEPS_HELP_TEXT)}{lookup(COMPAT_HELP_TEXT)}{lookup(NEWPHONE_HELP_TEXT)}{lookup(RETIRE_HELP_TEXT)}"
     )

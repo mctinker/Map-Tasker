@@ -4,7 +4,7 @@ MapTasker displays your Android Tasker configuration based on your uploaded Task
 
 Once the XML file is loaded, you can optionally edit your Projects, Profiles, Tasks, and Scenes.
 
-This page describes each of the **100** commands, options and tabs in MapTasker's Help screen, in the same order, with more detail on each and the caveats that go with it.
+This page describes each of the **101** commands, options and tabs in MapTasker's Help screen, in the same order, with more detail on each and the caveats that go with it.
 
 _Generated from the MapTasker 16.1.2 source by `build_command_wiki.py`._ _Do not edit this page by hand -- rerun that program instead._
 
@@ -84,6 +84,7 @@ _Generated from the MapTasker 16.1.2 source by `build_command_wiki.py`._ _Do not
 * [Requirements and Draft with AI](#cmd-requirements-and-draft-with-ai)
 * [Reset Options](#cmd-reset-options)
 * [Restore From History](#cmd-restore-from-history)
+* [Secrets To Variables](#cmd-secrets-to-variables)
 * [Specific Name tab](#cmd-specific-name-tab)
   * [Project Name](#cmd-project-name)
   * [Profile Name](#cmd-profile-name)
@@ -799,7 +800,7 @@ Make a copy of the selected Scene element.
 _Part of [Add, Edit and Save](#cmd-add-edit-and-save)._
 
 **Type:** Command  
-**Where:** Build; Buttons; Draw Row (and 9 more)
+**Where:** Build; Buttons; Draw Choices (and 10 more)
 
 Display the Scene being edited as it will appear.
 
@@ -823,7 +824,7 @@ Write the object out to a standalone XML file of your choosing.
 _Part of [Add, Edit and Save](#cmd-add-edit-and-save)._
 
 **Type:** Command  
-**Where:** Add Profile Buttons; Build; Buttons (and 6 more)
+**Where:** Add Profile Buttons; Build; Buttons (and 7 more)
 
 Write the entire configuration to a new, timestamped file beside the loaded one.
 
@@ -1507,6 +1508,20 @@ A table of every global variable in the loaded configuration: its value in Taske
 * The Health Check reports the same names.
 
 **Hover text:** A table of every global variable: its value, its type, how often it is set and read, and what the phone holds for it. The ones set but never read, or read but never set, are marked. Rename one everywhere it is used, change or delete the value in the Variables tab, or push a value to the phone. Each change is previewed first and is one press of Undo.
+
+<a id="cmd-secrets-to-variables"></a>
+### Secrets To Variables
+
+**Type:** Command  
+**Where:** Right Drawer
+
+Finds the API keys, tokens and passwords typed into actions and moves each into one global variable, such as %OpenAI_Key, that the actions then read. A Project can be shared without them, and a key is changed in one place. Every field that would change is previewed, with every place that would keep the value, and the whole move is one press of Undo. The values stay in the Variables tab of the whole file, so do not share a copy of that.
+
+**Hover text:** Find the API keys, tokens and passwords typed into actions, move each into one global variable, and point the actions at it. A Project can then be shared without them, and a key is changed in one place. The change is previewed first and is one press of Undo.
+
+**Caveats:**
+
+* Afterwards send the values to your phone, or restore the whole configuration, or the changed Tasks will not have them.
 
 ## Command-Line Arguments
 

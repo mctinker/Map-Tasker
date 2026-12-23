@@ -259,7 +259,9 @@ _RULES: tuple[Rule, ...] = (
         "SECRET-TOKEN",
         "TOKEN",
         WARNING,
-        re.compile(r"\b\d{8,12}:[A-Za-z0-9_-]{35}\b"),
+        # The address a bot is called by runs the word 'bot' straight into the token, with no word
+        # boundary between them: api.telegram.org/bot123456789:AAH.../sendMessage.
+        re.compile(r"(?:\b|(?<=/bot))\d{8,12}:[A-Za-z0-9_-]{35}\b"),
         "A Telegram bot token.",
     ),
     Rule(
@@ -534,6 +536,25 @@ def _argument_names(code: str) -> dict[str, str]:
 def _credential_field(code: str, argument: str) -> tuple[str, str, str, str] | None:
     """The credential this action's argument is, or None if it is an ordinary field."""
     return _CREDENTIAL_FIELDS.get(_argument_names(code).get(argument, "").lower())
+
+
+def argument_label(code: str, argument: str) -> str:
+    """The name Tasker gives one argument of an action code, or "argument N" when it gives none."""
+    return _argument_names(code).get(argument) or f"argument {argument.removeprefix('arg')}"
+
+
+def is_name_argument(code: str, argument: str) -> bool:
+    """Whether this argument holds a name (a Task's, a Scene's, a widget's) that must never be rewritten."""
+    return (code, argument) in _NAME_ARGUMENTS
+
+
+def secret_field_label(code: str, argument: str) -> str:
+    """The placeholder label of a field Tasker itself calls a password or a key, or "" for an ordinary field.
+
+    Only the fields whose value would let somebody else act as you: a user name is not one.
+    """
+    credential = _credential_field(code, argument)
+    return credential[1] if credential and credential[2] == WARNING else ""
 
 
 def _is_empty_or_variable(value: str) -> bool:
