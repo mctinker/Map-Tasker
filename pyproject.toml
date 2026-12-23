@@ -941,6 +941,7 @@ strict = [
     "tests/test_android_panel_reopens.py",
     "tests/test_apikeys_exact.py",
     "tests/test_diagnostics.py",
+    "tests/test_coffee_tooltip.py",
     "tests/test_condition_exact.py",
     "tests/test_condjoin.py",
     "tests/test_dead_code_check.py",

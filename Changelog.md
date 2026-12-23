@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file!
 
 - Added: Tasker 6.8.3-beta support. The Compatibility Check now knows the new Interact With Widget action, so it flags a configuration that uses it when you target an older Tasker. It also reports that Java Code now leaves out Tasker's own notifications.
 - Added: A new __Action History__ button lists, for one Task or Profile, every saved configuration in which it changed, with the differences in its actions. It also shows which configuration introduced each action it has now.
+- Added: Resting the mouse on the coffee cup or the __Buy Me A Coffee__ button in the right-hand panel now explains that MapTasker is free and has no ads, and invites you to support its development.
 
 ### Changed
 

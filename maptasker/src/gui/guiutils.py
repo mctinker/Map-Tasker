@@ -1148,12 +1148,16 @@ def add_logo(self: "MyGui", logo_name: str) -> None:
                 # The coffee logo and its button belong side by side, so both live in the same
                 # row: logo first, button next to it, the pair centered at the bottom of the
                 # right drawer.  Coffee does not change based on dark mode status.
+                # The same words for the cup and the button, shown when the mouse rests on either.
+                support_text = translate_string(
+                    "MapTasker is free and has no ads. If you'd like to support continued development then please buy me a coffee or two :o)",
+                )
                 with ui.row().classes("w-full items-center justify-center gap-2 mt-0 mb-2 flex-nowrap"):
-                    ui.image(img_src).classes(f"{size_classes} object-contain shrink-0")
+                    ui.image(img_src).classes(f"{size_classes} object-contain shrink-0").tooltip(support_text)
                     ui.button(
                         translate_string("Buy Me A Coffee"),
                         on_click=self.event_handlers.coffee_event,
-                    ).classes("bg-blue-600 text-white font-bold")
+                    ).classes("bg-blue-600 text-white font-bold").tooltip(support_text)
             else:
                 # Flags do not change based on dark mode status.
                 ui.image(img_src).classes(f"{size_classes} object-contain")
