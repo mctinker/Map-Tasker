@@ -334,17 +334,13 @@ Pour plus de détails, consultez le document [Restrictions](https://github.com/m
 
 ## Liste de tâches à faire (sans ordre particulier)
 
-- [x] Live Run Monitor : diffuser en direct les Profiles et Tasks déclenchés sur le téléphone et les mettre en évidence dans la vue Diagram
+- [ ] Bibliothèque personnelle d'extraits : enregistrer des séquences d'actions, des Tasks et des modèles de Profile réutilisables et les insérer avec des paramètres
 
-- [x] Possibilité d'ajouter/modifier les descriptions des tâches dans TaskerNet.
+- [ ] Export en site de documentation : un ensemble lié de pages Markdown ou HTML, une par Project, Profile, Task et Scene, avec des diagrammes d'appels
 
-- [x] Carte thermique pour visualiser les événements en temps réel sur une période donnée, afin de déterminer quelles sont les sources d'incendie.
+- [ ] Fusion à trois voies pour réunir deux sauvegardes qui ont divergé
 
-- [x] Vérificateur de ressources manquantes : vérifier que les fichiers, dossiers, images, sons, Scenes et applications référencés par vos actions existent toujours
-
-- [ ] Sauvegarder les préférences de Tasker
-
-- [ ] Fusion de trois sauvegardes pour fusionner deux sauvegardes divergentes
+- [ ] Audit des flux de données : suit les valeurs sensibles
 
 ## Déclaration de confidentialité
 

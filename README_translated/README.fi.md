@@ -334,17 +334,13 @@ Lisätietoja on dokumentissa [Caveats](https://github.com/mctinker/Map-Tasker/bl
 
 ## Tehtävälista (ei erityisessä järjestyksessä)
 
-- [x] Tehtävätestit – Tallenna ja vertaile tehtävien vaiheiden sessioita ennen ja jälkeen muutosten tekemisen
+- [ ] Oma koodinpätkäkirjasto: tallenna uudelleenkäytettäviä toimintosarjoja, Task- ja Profile-malleja ja lisää ne parametrien kanssa
 
-- [x] Lämpökartta, joka näyttää reaaliaikaiset tulipalot tietyn ajanjakson aikana, paljastaa, milloin tulipalot tapahtuvat.
+- [ ] Dokumentaatiosivuston vienti: toisiinsa linkitetyt Markdown- tai HTML-sivut, yksi kutakin Projectia, Profilea, Taskia ja Sceneä kohti, kutsukaavioineen
 
-- [x] Tulossa olevan varaston, joka on samanlainen kuin lähtevän varaston, mutta koskee tullessa olevia tuotteita.
+- [ ] Kolmisuuntainen yhdistäminen kahden eriytyneen varmuuskopion yhdistämiseksi
 
-- [x] Muistiinpanot ja tunnisteiden tuki
-
-- [ ] Omat mallikirjastot: Tallenna uudelleenkäytettäviä toimintojaksoja, tehtäviä ja profiilimalleja ja lisää ne parametrien avulla.
-
-- [ ] Kolmen tietojen yhdistäminen, jotta kaksi erillistä varmuuskopioa voidaan yhdistää
+- [ ] Tietovirran tarkastus: seuraa arkaluonteisia arvoja
 
 ## Tietosuojaseloste
 

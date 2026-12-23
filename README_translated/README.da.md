@@ -334,17 +334,13 @@ Se dokumentet [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/cavea
 
 ## To-do-liste (i ingen bestemt rækkefølge)
 
-- [x] Live Run Monitor: strøm live, hvilke Profiles og Tasks der udløses på telefonen, og markér dem i Diagram-visningen
+- [ ] Personligt snippetbibliotek: gem genbrugelige handlingssekvenser, Tasks og Profile-skabeloner, og indsæt dem med parametre
 
-- [ ] Forklaringer i almindeligt sprog i Map'en: en AI-skrevet, cachelagret og redigerbar en-linjes opsummering af hver Profile og Task
+- [ ] Eksport af dokumentationswebsted: et sammenkædet sæt Markdown- eller HTML-sider, én pr. Project, Profile, Task og Scene, med kalddiagrammer
 
-- [x] Indgående lager, der er analogt med det udgående lager, men for varer, der kommer ind.
+- [ ] Trevejsfletning til at flette to sikkerhedskopier, der er gået hver sin vej
 
-- [x] Regler for navngivning og struktur
-
-- [ ] Sammenlægning af tre forskellige sikkerhedskopier for at kombinere dem
-
-- [ ] Varmekort til at visualisere aktuelle brandudbrud over en periode, viser, hvor brandene opstår.
+- [ ] Dataflowrevision: følger følsomme værdier
 
 ## Erklæring om privatliv
 

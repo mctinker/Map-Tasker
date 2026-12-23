@@ -334,17 +334,13 @@ Llama आधारित मॉडल [Ollama](https://ollama.com/) के म�
 
 ## टू-डू लिस्ट (किसी विशेष क्रम में नहीं)
 
-- [x] Live Run Monitor: फ़ोन पर कौन-से Profiles और Tasks ट्रिगर हो रहे हैं इसे लाइव स्ट्रीम करना और उन्हें Diagram view में हाइलाइट करना
+- [ ] निजी स्निपेट लाइब्रेरी: दोबारा इस्तेमाल होने वाले action क्रम, Task और Profile टेम्पलेट सहेजें और उन्हें पैरामीटर के साथ जोड़ें
 
-- [ ] Personal snippet library: पुनः उपयोग किए जा सकने वाले action sequences, Tasks और Profile templates को सहेजें और उन्हें parameters के साथ insert करें
+- [ ] दस्तावेज़ साइट एक्सपोर्ट: आपस में जुड़े Markdown या HTML पेज, हर Project, Profile, Task और Scene के लिए एक, कॉल डायग्राम के साथ
 
-- [ ] Map में सरल भाषा में व्याख्या: हर Profile और Task का एक AI-लिखित, cached और संपादन योग्य एक-लाइन सारांश
+- [ ] अलग-अलग हो चुके दो बैकअप को मिलाने के लिए तीन-तरफ़ा मर्ज
 
-- [x] Missing-resource checker: यह जाँचें कि आपके actions द्वारा संदर्भित फ़ाइलें, फ़ोल्डर, इमेज, साउंड, Scenes और apps अभी भी मौजूद हैं
-
-- [ ] दो अलग-अलग बैकअप को मर्ज करने के लिए तीन-तरफा मर्ज
-
-- [x] जटिलता और trend dashboard: समय के साथ Task की लंबाई, nesting, call-chain depth और findings को ट्रैक करना
+- [ ] डेटा प्रवाह ऑडिट: संवेदनशील मानों का पीछा करता है
 
 ## गोपनीयता विवरण (Privacy Statement)
 

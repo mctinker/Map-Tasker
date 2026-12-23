@@ -334,17 +334,13 @@ Consulte el documento “[Caveats](https://github.com/mctinker/Map-Tasker/blob/M
 
 ## Lista de tareas pendientes (sin un orden particular)
 
-- [x] Herramienta para encontrar tareas que han sido copiadas y pegadas con ligeras diferencias, y que ofrece la posibilidad de fusionarlas.
+- [ ] Biblioteca personal de fragmentos: guardar secuencias de acciones, Tasks y plantillas de Profile reutilizables e insertarlas con parámetros
 
-- [x] Importación con dependencias (Import with Dependencies)
+- [ ] Exportación como sitio de documentación: un conjunto enlazado de páginas Markdown o HTML, una por cada Project, Profile, Task y Scene, con diagramas de llamadas
 
-- [x] Pruebas de tareas: Almacenar y comparar sesiones de "paso" de tareas antes y después de realizar cambios en la tarea.
+- [ ] Fusión a tres bandas para unir dos copias de seguridad que han divergido
 
-- [ ] Mapear las preferencias restantes de Tasker
-
-- [x] Live Run Monitor: transmitir en vivo qué Perfiles y Tareas se activan en el teléfono y resaltarlos en la vista de Diagrama
-
-- [ ] Fusión de tres fuentes para combinar dos copias de seguridad divergentes.
+- [ ] Auditoría de flujo de datos: sigue los valores sensibles
 
 ## Declaración de privacidad
 

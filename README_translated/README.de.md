@@ -334,17 +334,13 @@ Weitere Informationen finden Sie im Dokument [Einschränkungen](https://github.c
 
 ## To-Do-Liste (in keiner bestimmten Reihenfolge)
 
-- [x] Live Run Monitor: live streamen, welche Profiles und Tasks auf dem Telefon ausgelöst werden, und sie in der Diagram-Ansicht hervorheben
-
 - [ ] Persönliche Snippet-Bibliothek: wiederverwendbare Action-Sequenzen, Tasks und Profile-Vorlagen speichern und mit Parametern einfügen
 
-- [ ] Erklärungen in einfacher Sprache in der Map: eine von KI geschriebene, zwischengespeicherte und bearbeitbare Ein-Zeilen-Zusammenfassung jedes Profile und jeder Task
+- [ ] Export als Dokumentationswebsite: verlinkte Markdown- oder HTML-Seiten, je eine pro Project, Profile, Task und Scene, mit Aufrufdiagrammen
 
-- [x] Fehlende-Ressourcen-Prüfer: überprüfen, ob die Dateien, Ordner, Bilder, Töne, Scenes und Apps, auf die Ihre Actions verweisen, noch existieren
+- [ ] Drei-Wege-Merge, um zwei auseinandergelaufene Sicherungen zusammenzuführen
 
-- [ ] Aufgaben-Einstellungen für Tasker speichern/festlegen
-
-- [x] Komplexitäts- und Trend-Dashboard: Verfolgen von Task-Länge, Verschachtelung, Aufruf-Kettentiefe und Befunden im Zeitverlauf
+- [ ] Datenfluss-Audit: verfolgt sensible Werte
 
 ## Datenschutzerklärung
 
