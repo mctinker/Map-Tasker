@@ -339,15 +339,11 @@ Refer to the [Caveats](https://github.com/mctinker/Map-Tasker/blob/Master/caveat
 
 - [ ] Personal snippet library: save reusable action sequences, Tasks and Profile templates and insert them with parameters
 
-- [ ] Plain-English explanations in the Map: an AI-written, cached and editable one-line summary of each Profile and Task
-
 - [ ] Documentation site export: a linked set of Markdown or HTML pages, one per Project, Profile, Task and Scene, with call diagrams
 
 - [ ] Three-way merge to merge two divergent backups
 
 - [ ] Data Flow Audit: follows sensitive values
-
-- [ ] Pull Secrets Into Variables: provide a more secure method for handling sensitive data
 
 
 ## Privacy Statement
