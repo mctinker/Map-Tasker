@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file!
 ### Changed
 
 - Changed: The Compatibility Check now lists every place a finding applies to, and every item that needs a newer Tasker, instead of cutting the list short with "... and N more".
+- Changed: __Show In Map__ in Plain-English Explanations now says at once that the Map is being built, since that can take a number of seconds. It also follows __Open View In New Window__ instead of always opening another tab.
 - Changed: README has been cleaned up.
 
 ### Removed

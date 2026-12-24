@@ -386,5 +386,19 @@ class _ExplainWindow:
 
     async def show(self) -> None:
         """Take the person to the ticked object in the Map."""
-        if chosen := self._picked_items():
+        chosen = self._picked_items()
+        if not chosen:
+            return
+        # At once, and beside the button: a large configuration takes a number of seconds to map.
+        notice = ui.notification(
+            f"{translate_string('Building the')} Map View.  {translate_string('Please stand by ...')}",
+            type="ongoing",
+            spinner=True,
+            timeout=None,
+        )
+        try:
+            # Building starts with work that holds the loop, so let the notification reach the browser first.
+            await asyncio.sleep(0.1)
             await self.make_jump(chosen[0].where)()
+        finally:
+            notice.dismiss()

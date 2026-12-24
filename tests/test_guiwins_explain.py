@@ -6,6 +6,7 @@ in-process user simulation, with a function standing in for the model.
 
 from __future__ import annotations
 
+import asyncio
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
 
@@ -13,12 +14,13 @@ import pytest
 from maptasker.src.analysis import mapask
 from maptasker.src.core import explanations
 from maptasker.src.gui import guiwins_explain
-from nicegui import ui
+from nicegui import events, ui
 
 from tests.nicegui_harness import button, found, open_page, press, until
 from tests.test_explain import answering, load
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Coroutine
     from contextlib import AbstractAsyncContextManager
 
     from maptasker.src.core.mapjump import Target
@@ -36,12 +38,12 @@ def _loaded(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(mapask, "ask_model", answering())
 
 
-def _open() -> AbstractAsyncContextManager[User]:
-    def make_jump(_target: Target) -> Any:
-        async def go() -> None:
-            return None
+def _open(jump: Callable[[], Coroutine[Any, Any, None]] | None = None) -> AbstractAsyncContextManager[User]:
+    async def stay() -> None:
+        return None
 
-        return go
+    def make_jump(_target: Target) -> Any:
+        return jump or stay
 
     def page() -> None:
         from maptasker.src.core.primitem import PrimeItems
@@ -82,3 +84,39 @@ async def test_what_will_be_sent_shows_it_without_sending(monkeypatch: pytest.Mo
         await press(user, button(user, "What Will Be Sent"))
 
         assert any("--- item 1 ---" in label.text for label in found(user, ui.label))
+
+
+def _tick(table: Any, row: dict[str, Any]) -> None:
+    """Tick one row, as the browser says it was."""
+    (listener,) = [each for each in table._event_listeners.values() if each.type == "selection"]
+    arguments = {"added": True, "rows": [row], "keys": [row["key"]]}
+    events.handle_event(
+        listener.handler, events.GenericEventArguments(sender=table, client=table.client, args=arguments)
+    )
+
+
+@pytest.mark.asyncio
+async def test_show_in_map_says_at_once_that_the_map_is_being_built(monkeypatch: pytest.MonkeyPatch) -> None:
+    built = asyncio.Event()
+    dismissed: list[str] = []
+    # With no browser to take it down, a dismissed notification stays on the simulated page.
+
+    def dismiss(notice: ui.notification) -> None:
+        dismissed.append(notice.message)
+
+    monkeypatch.setattr(ui.notification, "dismiss", dismiss)
+
+    async def jump() -> None:
+        await built.wait()
+
+    async with _open(jump) as user:
+        table: Any = found(user, ui.table)[0]
+        _tick(table, table.rows[0])
+        await press(user, button(user, "Show In Map"), wait=False)
+
+        await until(lambda: found(user, ui.notification))
+        assert found(user, ui.notification)[0].message.startswith("Building the Map View.")
+        assert not dismissed
+
+        built.set()
+        await until(lambda: dismissed)

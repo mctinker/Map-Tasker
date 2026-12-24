@@ -172,13 +172,13 @@ class ToolEventHandlers(HandlerGroup):
     def explain_event(self) -> None:
         """Open Plain-English Explanations: one line on what each Profile and Task does.
 
-        Rebuilt on every press, and its Show In Map opens a window of its own, for variable_manager_event's reasons.
+        Rebuilt on every press.  Its Show In Map follows "Open View In New Window", for project_dependencies_event's
+        reasons: it is only ever opened from the main window, which no Map reuses.
         """
 
         def make_jump(target: mapjump.Target) -> Callable[[], Coroutine[Any, Any, None]]:
             async def go() -> None:
-                with opening_view_in_a_new_window(self.gui):
-                    await go_to_target(self.gui, target)
+                await go_to_target(self.gui, target)
 
             return go
 

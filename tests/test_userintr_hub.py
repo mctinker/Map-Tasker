@@ -183,12 +183,13 @@ async def test_a_row_click_opens_what_it_names_in_a_window_of_its_own_and_keeps_
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    ("event", "builder"),
+    ("event", "builder", "jump_at"),
     [
-        ("project_dependencies_event", "build_project_dependencies_window"),
-        ("notes_event", "build_notes_window"),
-        ("compatibility_event", "build_compatibility_window"),
-        ("new_phone_event", "build_new_phone_window"),
+        ("project_dependencies_event", "build_project_dependencies_window", 0),
+        ("notes_event", "build_notes_window", 0),
+        ("compatibility_event", "build_compatibility_window", 0),
+        ("new_phone_event", "build_new_phone_window", 0),
+        ("explain_event", "build_explain_window", 1),
     ],
 )
 async def test_a_main_window_only_dialogs_row_click_follows_open_view_in_new_window(
@@ -196,6 +197,7 @@ async def test_a_main_window_only_dialogs_row_click_follows_open_view_in_new_win
     monkeypatch: pytest.MonkeyPatch,
     event: str,
     builder: str,
+    jump_at: int,
 ) -> None:
     """These windows are only opened from the main window, which no Map reuses, so their links do not force a new tab.
 
@@ -206,7 +208,7 @@ async def test_a_main_window_only_dialogs_row_click_follows_open_view_in_new_win
     getattr(_handlers().tools, event)()
     target = mapjump.Target(kind=mapjump.TASK, key="1", name="Wake Up")
 
-    await build.call_args.args[0](target)()
+    await build.call_args.args[jump_at](target)()
 
     assert seen.jumped == [target]
     assert seen.new_window == [], "the jump is left to the user's setting"
