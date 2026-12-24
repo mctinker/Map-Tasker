@@ -32,7 +32,12 @@ cd "$(dirname "$0")/.."
 #                    does not and NiceGUI does not.
 #   PYSEC-2026-4406  dumps() of deeply nested arrays can write past its buffer: what NiceGUI serializes is its own page
 #                    updates, to the person's own browser.
-ignored=(PYSEC-2026-4403 PYSEC-2026-4405 PYSEC-2026-4406)
+#
+# pillow is used only for its color names (ImageColor).  Revisit when it publishes a release past 13.0.0 (the newest, and still
+# affected, on 2026-12-24).
+#   CVE-2026-137940  ImageMath integer division and modulo can trigger a hardware exception: it takes an expression for ImageMath
+#                    to evaluate, and neither MapTasker nor anything it installs uses ImageMath.
+ignored=(PYSEC-2026-4403 PYSEC-2026-4405 PYSEC-2026-4406 CVE-2026-137940)
 ignore_args=()
 for id in "${ignored[@]}"; do
     ignore_args+=(--ignore-vuln "$id")
