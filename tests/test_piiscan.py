@@ -191,12 +191,12 @@ def _tagged(problems: list[piiscan.Problem], tag: str) -> list[str]:
     ("value", "tag"),
     [
         ("AKIAIOSFODNN7EXAMPLE", "SECRET-API-KEY"),
-        ("AIzaSyD0123456789abcdefghijklmnopqrstuv", "SECRET-API-KEY"),
+        ("AIza" + "SyD0123456789abcdefghijklmnopqrstuv", "SECRET-API-KEY"),
         ("sk-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789", "SECRET-API-KEY"),
         ("sk_live_0123456789abcdefghij", "SECRET-API-KEY"),
         ("xoxb-0123456789-abcdefghijkl", "SECRET-TOKEN"),
         ("ghp_0123456789abcdefghijklmnopqrstuvwxyzAB", "SECRET-TOKEN"),
-        ("123456789:AAHqwertyuiopasdfghjklzxcvbnm123456", "SECRET-TOKEN"),
+        ("123456789:AA" + "Hqwertyuiopasdfghjklzxcvbnm123456", "SECRET-TOKEN"),
         ("Authorization: Bearer abcdefghij0123456789KLMNOP", "SECRET-TOKEN"),
         ("api_key=0123456789abcdef", "SECRET-API-KEY"),
         ("password: correct-horse", "SECRET-PASSWORD"),
@@ -255,7 +255,7 @@ def test_the_longest_match_wins() -> None:
     The rules overlap on purpose -- 'api_key=AIza...' matches both -- and counting it twice
     would double the size of a finding that is one problem.
     """
-    found = piiscan.find_in_text("api_key=AIzaSyD0123456789abcdefghijklmnopqrstuv")
+    found = piiscan.find_in_text("api_key=AIza" + "SyD0123456789abcdefghijklmnopqrstuv")
     assert [finding.rule.tag for finding in found] == ["SECRET-API-KEY"]
     assert found[0].text.startswith("AIza")
 
