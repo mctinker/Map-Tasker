@@ -44,7 +44,7 @@ dependencies = [
     'nicegui>=4.2.0',
     'packaging>=26.4',
     'pillow>=13.0.0',
-    "platformdirs>=4.15.1",
+    "platformdirs>=4.16.0",
     'requests>=2.34.2',
     'tomli_w>=1.2.0',
     # Windows has no system time-zone database, so zoneinfo (maputils' time-zone lookup) finds no
@@ -57,10 +57,10 @@ dependencies = [
 # them itself: `pip install "maptasker[ai]"` (or `uv add "maptasker[ai]"`) is how they arrive,
 # and maputil3.AI_EXTRA_INSTALL_COMMAND is what the program tells the user to run.
 ai = [
-    'anthropic>=2.22.0',
-    'google-genai>=3.11.1',
+    'anthropic>=2.25.0',
+    'google-genai>=3.12.0',
     'ollama>=0.6.5',
-    'openai>=3.72.0',
+    'openai>=3.76.1',
 ]
 
 [project.urls]
@@ -127,7 +127,7 @@ test = [
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
     "pytest-xdist>=3.9.0",
-    "hypothesis>=6.177.1",
+    "hypothesis>=6.178.0",
 ]
 # 'black' was removed: [tool.ruff.format] is the formatter for this project, and
 # running both against the same files makes them fight over the same lines.
@@ -143,7 +143,7 @@ dev = [
     "pyright[nodejs]>=1.1.414",
     "pytest>=9.2.0",
     "rich>=15.0.0",
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
     "vulture>=2.16",
 ]
 
