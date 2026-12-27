@@ -24,6 +24,7 @@ All notable changes to this project will be documented in this file!
 
 - Fixed: Compare Files, Changes Since and Restore From History now read a Task's actions in the order Tasker shows them. In Tasks with more than ten actions, one inserted line could be reported as several changes, with the wrong action numbers.
 - Fixed: A Telegram bot token written into the bot's web address is now found. The Health Check did not report it, and an export with Redact Secrets still carried it.
+- Fixed: __Show In Map__ in Plain-English Explanations no longer brings up an open Map from before __Show Explanations In Map__ was turned on or off, or an explanation changed. It builds the Map again so that it shows what you have now.
 
 ### Known Issues
 

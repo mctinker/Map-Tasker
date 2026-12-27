@@ -68,6 +68,7 @@ class NiceGuiTextView(TextViewSearch):
         jump_to: str = "",
         map_scope: str = "",
         built_for: str = "",
+        map_explained: str = "off",
     ) -> None:
         """Initialize the NiceGuiTextView.
 
@@ -94,6 +95,7 @@ class NiceGuiTextView(TextViewSearch):
         self.external_container = container
         self.jump_to = jump_to
         self.map_scope = map_scope
+        self.map_explained = map_explained
         self.built_for = built_for
         # The toolbar's "built for" line and the "the selection has moved on" line beside it.
         # Held on the view so refresh_scope_badges can update them later without a slot: an

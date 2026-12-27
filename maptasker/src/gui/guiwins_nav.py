@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING, Any, TypeGuard, cast
 
 from nicegui import context, ui
 
-from maptasker.src.core import mapjump
+from maptasker.src.core import explanations, mapjump
 from maptasker.src.core.maputil2 import translate_string
 from maptasker.src.core.sysconst import logger
 
@@ -143,6 +143,9 @@ async def jump_map_view(master_gui: MyGui, target: mapjump.Target) -> bool:
     first time this shipped.  Nothing is reused across scopes, so the Map on screen after a
     click is always the one that click would have built.
 
+    Nor is a Map built with other Plain-English Explanations than are wanted now: turned on or off since, or written
+    or edited.  Scrolling it would show the old ones, so it is passed over and the Map is built again.
+
     Tries the most recently opened Map view first.  With "Open View In New Window" on,
     several can be up at once, showing different runs, and the one the user is most likely
     looking at is the last one they asked for.  Any that turns out not to hold this object
@@ -154,10 +157,11 @@ async def jump_map_view(master_gui: MyGui, target: mapjump.Target) -> bool:
     report.
     """
     wanted = mapjump.scope_for(target)
+    explained = explanations.cache_fingerprint()
     for view in reversed(live_views(master_gui)):
         if not str(getattr(view, "title", "")).startswith("Map"):
             continue
-        if getattr(view, "map_scope", "") != wanted:
+        if getattr(view, "map_scope", "") != wanted or getattr(view, "map_explained", "off") != explained:
             continue
         try:
             landed = cast(

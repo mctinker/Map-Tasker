@@ -156,7 +156,9 @@ def _register_popout_page(state: RunState) -> None:
     """
 
     @ui.page("/popout/{view_type}")
-    def popout_view(view_type: str, goto: str = "", scope: str = "", built_for: str = "") -> None:
+    def popout_view(
+        view_type: str, goto: str = "", scope: str = "", built_for: str = "", explained: str = "off"
+    ) -> None:
         """The Map, the Diagram or a Task's flowchart in its own window.
 
         'goto' is a mapjump token, put on the URL by a clicked report finding that needed a
@@ -232,6 +234,7 @@ def _register_popout_page(state: RunState) -> None:
             jump_to=goto,
             map_scope=scope,
             built_for=built_for,
+            map_explained=explained,
         )
 
 

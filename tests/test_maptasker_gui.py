@@ -608,7 +608,7 @@ async def test_view_event_map_execution_flow(
     mock_popout.assert_called_once()
     opened = urlparse(mock_popout.call_args.args[0])
     assert opened.path == "/popout/map"
-    assert parse_qs(opened.query, keep_blank_values=True) == {"goto": [""], "scope": [""]}
+    assert parse_qs(opened.query, keep_blank_values=True) == {"goto": [""], "scope": [""], "explained": ["off"]}
 
 
 @pytest.mark.asyncio

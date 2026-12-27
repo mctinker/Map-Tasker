@@ -338,12 +338,13 @@ def popout(monkeypatch: pytest.MonkeyPatch, pages: dict[str, Any]):
 
 
 def test_the_map_opens_in_a_window_of_its_own_with_where_it_was_built_for(popout: SimpleNamespace) -> None:
-    popout.open("map", goto="task:5", scope="Home", built_for="Project 'Home'")
+    popout.open("map", goto="task:5", scope="Home", built_for="Project 'Home'", explained="a1b2")
 
     [view] = popout.views
     assert view["title"] == rungui.POPOUT_TITLES["map"]
     assert view["the_data"] == {}, "a dict is what tells the view it is the Map"
     assert (view["jump_to"], view["map_scope"], view["built_for"]) == ("task:5", "Home", "Project 'Home'")
+    assert view["map_explained"] == "a1b2"
     assert popout.run.mygui.textview == "the view"
 
 

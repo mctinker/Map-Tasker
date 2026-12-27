@@ -184,7 +184,7 @@ async def test_a_map_is_built_opened_with_its_jump_and_scope_and_the_banner_come
     await handlers.views._view_map("Map View", "T7")
 
     assert seen.built == [""] and seen.front == ["config"]
-    assert seen.popped == [("/popout/map?goto=T7&scope=Home", False)]
+    assert seen.popped == [("/popout/map?goto=T7&scope=Home&explained=off", False)]
     assert handlers.state.output_lines.output_lines == [], "the memory is freed once the Map is on its way"
     assert ("Map View opened in a new browser window.", "Green") in _said(handlers)
     assert ("Map saved to /out/MapTasker.html", "Green") in _said(handlers)

@@ -13,7 +13,7 @@ from maptasker.src.analysis.taskflow import (
     flowchart,
     write_flowchart,
 )
-from maptasker.src.core import assettext, mapjump
+from maptasker.src.core import assettext, explanations, mapjump
 from maptasker.src.core.maputil2 import (
     suppress_logged,
     translate_string,
@@ -43,6 +43,7 @@ from maptasker.src.mapgen.frontmtr import output_the_front_matter
 from maptasker.src.mapgen.outline import outline_the_configuration
 
 if TYPE_CHECKING:
+    from maptasker.src.core.primitem import RunState
     from maptasker.src.gui.userintr import MyGui
 
 
@@ -116,6 +117,30 @@ def _clear_busy_banner(banner: ui.element | None) -> None:
     if banner is not None:
         with suppress_logged("Deleting the busy banner"):
             banner.delete()
+
+
+def _map_address(goto: str, state: RunState) -> str:
+    """Where the window for the Map just built is to go, carrying what that window has to know about it.
+
+    A "goto" rides along on the URL rather than being pushed into the window afterwards: the popout is its own page with
+    its own timing, and only it knows when the Map has finished streaming in and is therefore scrollable.
+
+    "scope" says which Project this Map was built for -- always, not just for a jump -- so that a later clicked finding
+    can tell whether the Map already on screen is one that can show what it points at, or whether it has to build its
+    own.  Read here rather than remembered on PrimeItems because the popout is constructed after this call returns, by
+    which time any overrides for this one build have been put back.
+
+    "explained" says which Plain-English Explanations this Map was built with, so that a Map from before they were turned
+    on or off, written or edited is not the one a later jump lands in.
+    """
+    query = urlencode(
+        {
+            "goto": goto,
+            "scope": state.program_arguments.single_project_name or "",
+            "explained": explanations.cache_fingerprint(),
+        }
+    )
+    return f"/popout/map?{query}"
 
 
 def _open_popout_window(path: str, new_window: bool = False) -> None:
@@ -331,18 +356,7 @@ class ViewEventHandlers(HandlerGroup):
             self.state.output_lines.output_lines.clear()
 
             # Display the map in its own browser window/tab rather than the main window.
-            # A "goto" rides along on the URL rather than being pushed into the window
-            # afterwards: the popout is its own page with its own timing, and only it knows
-            # when the Map has finished streaming in and is therefore scrollable.
-            #
-            # "scope" says which Project this Map was built for -- always, not just for a
-            # jump -- so that a later clicked finding can tell whether the Map already on
-            # screen is one that can show what it points at, or whether it has to build its
-            # own.  Read here rather than remembered on PrimeItems because the popout is
-            # constructed after this call returns, by which time any overrides for this one
-            # build have been put back.
-            query = urlencode({"goto": goto, "scope": self.state.program_arguments.single_project_name or ""})
-            _open_popout_window(f"/popout/map?{query}", getattr(gui, "open_view_in_new_window", False))
+            _open_popout_window(_map_address(goto, self.state), getattr(gui, "open_view_in_new_window", False))
 
             # Check for hard stop limit and notify user if output was truncated
             if output_length > gui.view_limit:

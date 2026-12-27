@@ -106,10 +106,10 @@ class _Client:
         return self.answer
 
 
-def _view(title: str, *, scope: str = "", client: _Client | None = None) -> SimpleNamespace:
+def _view(title: str, *, scope: str = "", client: _Client | None = None, explained: str = "off") -> SimpleNamespace:
     page = client or _Client()
     area = SimpleNamespace(client=page, id=7, is_deleted=False)
-    return SimpleNamespace(title=title, map_scope=scope, scroll_area=area)
+    return SimpleNamespace(title=title, map_scope=scope, map_explained=explained, scroll_area=area)
 
 
 @pytest.fixture
@@ -141,6 +141,25 @@ def test_a_map_of_a_different_project_is_passed_over(windows) -> None:
     view = _view("Map View", scope="")
     assert asyncio.run(guiwins_nav.jump_map_view(windows(view), _TASK)) is False
     assert view.scroll_area.client.scripts == []
+
+
+@pytest.mark.parametrize(("built", "wanted"), [("off", "a1b2"), ("a1b2", "off"), ("a1b2", "c3d4")])
+def test_a_map_built_with_other_explanations_is_passed_over(
+    windows, monkeypatch: pytest.MonkeyPatch, built: str, wanted: str
+) -> None:
+    """Turned on, turned off, or rewritten since: scrolling that Map would show what is no longer wanted."""
+    monkeypatch.setattr(guiwins_nav.explanations, "cache_fingerprint", lambda: wanted)
+    view = _view("Map View", scope="Home", explained=built)
+
+    assert asyncio.run(guiwins_nav.jump_map_view(windows(view), _TASK)) is False
+    assert view.scroll_area.client.scripts == []
+
+
+def test_a_map_built_with_the_explanations_wanted_now_takes_the_jump(windows, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(guiwins_nav.explanations, "cache_fingerprint", lambda: "a1b2")
+    view = _view("Map View", scope="Home", explained="a1b2")
+
+    assert asyncio.run(guiwins_nav.jump_map_view(windows(view), _TASK)) is True
 
 
 def test_a_window_that_is_not_a_map_is_passed_over(windows) -> None:
